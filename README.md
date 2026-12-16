@@ -70,6 +70,10 @@ python3 -m unittest tests_phase3 tests_phase4 tests_phase5 tests_phase6
 
 Behind a reverse proxy, set `TRUST_PROXY=1` so rate limiting sees the visitor's address.
 
+### Without an API key
+
+The five example messages on the check page work with no key and after the hackathon's API access ends: their Param 2 vectors are precomputed in `data/demo_vectors.json`. Skip `.env.local`, run `python3 server.py` and tap an example. Any other message needs a key.
+
 ## Privacy
 
 - Checked messages are sent to Param 2 and their vectors are cached locally by the server. They are not published.

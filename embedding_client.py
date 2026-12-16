@@ -22,14 +22,15 @@ def _load_env() -> None:
                 os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
+DEMO_VECTORS = Path(__file__).resolve().parent / "data" / "demo_vectors.json"
+
+
 class Param2Client:
     def __init__(self, cache_path: str = ".cache/embeddings.json", timeout: float = 45,
                  retries: int = 2) -> None:
         _load_env()
         self.url = os.environ.get("PARAM_API_URL", "")
         self.key = os.environ.get("PARAM_API_KEY", "")
-        if not self.url or not self.key:
-            raise RuntimeError("PARAM_API_URL and PARAM_API_KEY must be set in .env.local")
         self.timeout, self.retries = timeout, retries
         self.cache_path = Path(cache_path)
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
@@ -37,6 +38,9 @@ class Param2Client:
             self.cache: dict[str, list[float]] = json.loads(self.cache_path.read_text())
         except (FileNotFoundError, json.JSONDecodeError):
             self.cache = {}
+        # Param 2 vectors for the built-in examples, so the demo works without a key or after API access ends.
+        if DEMO_VECTORS.exists():
+            self.cache = {**json.loads(DEMO_VECTORS.read_text()), **self.cache}
         self.api_calls = 0
         self.last_cost: Any = None
         self.last_latency_seconds: float | None = None
@@ -55,6 +59,8 @@ class Param2Client:
             if digest not in self.cache:
                 missing.setdefault(digest, text)
         if missing:
+            if not self.url or not self.key:
+                raise RuntimeError("PARAM_API_URL and PARAM_API_KEY must be set in .env.local to check new messages")
             started = time.perf_counter()
             payload = json.dumps({"model": "param2-embedding", "input": list(missing.values())}).encode()
             request = urllib.request.Request(self.url, data=payload, headers={
