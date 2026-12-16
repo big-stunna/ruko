@@ -10,6 +10,7 @@ from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 from socketserver import ThreadingMixIn
 
 import madad
+import nazar
 from jaanch_engine import JaanchEngine
 
 ROOT = Path(__file__).parent
@@ -37,6 +38,13 @@ def respond(start_response, status, payload, content_type="application/json; cha
                             ("Cache-Control", "no-store")])
     return [body]
 
+def public_campaign(campaign):
+    # Redaction can miss names, so report text is shown only once several people sent the same scam.
+    show = campaign.get("demo") or campaign["count"] >= 3
+    return {"id": campaign["id"], "count": campaign["count"], "scripts": campaign["scripts"],
+            "last_seen": campaign["last_seen"], "demo": campaign.get("demo", False),
+            "example": campaign["examples"][0] if show and campaign["examples"] else None}
+
 def application(environ, start_response):
     method, path = environ.get("REQUEST_METHOD"), environ.get("PATH_INFO", "/")
     if method == "GET" and path == "/":
@@ -48,7 +56,9 @@ def application(environ, start_response):
         return respond(start_response, "200 OK", (ROOT / "web" / path.lstrip("/")).read_bytes(), "font/woff2")
     if method == "GET" and path == "/health":
         return respond(start_response, "200 OK", {"status":"ok"})
-    if method != "POST" or path not in ("/api/check", "/api/help"):
+    if method == "GET" and path == "/api/campaigns":
+        return respond(start_response, "200 OK", [public_campaign(c) for c in nazar.campaigns()])
+    if method != "POST" or path not in ("/api/check", "/api/help", "/api/report"):
         return respond(start_response, "404 Not Found", {"error":"Not found."})
     try:
         size = int(environ.get("CONTENT_LENGTH") or "0")
@@ -72,6 +82,8 @@ def application(environ, start_response):
         language = payload.get("language", "en")
         if path == "/api/check":
             result = ENGINE.check(payload.get("text"), language)
+        elif path == "/api/report":
+            result = public_campaign(nazar.add_report(payload.get("text"), client=ENGINE.client))
         elif payload.get("incident_id"):
             result = madad.respond_for_incident(str(payload["incident_id"]), language)
         else:

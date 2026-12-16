@@ -203,7 +203,7 @@ body.app main{animation:page var(--slow) var(--ease) both}
 [data-theme=dark] .bubble{background:#4a5bdc}
 [data-theme=dark] ::selection{background:#4a5bdc}
 
-@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr);text-align:center;gap:10px;padding-top:26px}.pitch p{margin-inline:auto}.cta{justify-content:center}.phone{width:min(300px,76vw)}header a.help{display:none}}
+@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr);text-align:center;gap:10px;padding-top:26px}.pitch p{margin-inline:auto}.cta{justify-content:center}.phone{width:min(300px,76vw)}header a.help:not(.navlink){display:none}}
 @media(prefers-reduced-motion:reduce){.phone{transform:rotate(-3deg)}}
 .helpbtn{align-self:flex-start;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--btn);color:var(--btn-ink);font-weight:500;transition:transform var(--fast) var(--ease)}
 .helpbtn:hover{transform:translateY(-2px)}
@@ -219,6 +219,21 @@ body.app main{animation:page var(--slow) var(--ease) both}
 .block .note{margin:14px 0 0;color:var(--soft);font-size:15px}
 .srcs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
 .srcs a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--soft)}
+.radar{display:none;width:min(820px,100% - 28px);margin:0 auto;padding:34px 0 50px;min-height:calc(100dvh - 180px)}
+body.radar-on .radar{display:block;animation:page var(--slow) var(--ease) both}
+body.radar-on :is(.home,.more,main){display:none}
+.radar h1{text-align:center;font-size:clamp(36px,5.4vw,56px)}
+.radar>p{text-align:center;color:var(--soft);font-size:19px;margin:14px auto 34px;max-width:30em;text-wrap:balance}
+.camps{display:grid;gap:14px}
+.camp{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;padding:20px 22px;border-radius:28px;animation:arrive var(--slow) var(--ease) both}
+.camp .n{text-align:center;font-size:50px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
+.camp .n small{display:block;margin-top:6px;font-size:13px;font-weight:400;color:var(--soft)}
+.camp q{display:block;overflow-wrap:anywhere;quotes:none}
+.camp .hidden-text{color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{padding:3px 11px;border-radius:99px;background:var(--glass-hi);font-size:14px}
+.empty{padding:34px;border-radius:28px;text-align:center;color:var(--soft)}
+@media(max-width:520px){.camp{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px}.camp .n{font-size:38px}}
 </style>
 </head>
 <body>
@@ -229,6 +244,7 @@ body.app main{animation:page var(--slow) var(--ease) both}
     Jaanch
   </a>
   <div class="actions">
+    <a class="help navlink" href="#radar">Scam radar</a>
     <a class="help" href="tel:1930">Lost money? Call 1930</a>
     <button type="button" class="help theme" id="theme" aria-label="Switch between light and dark">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
@@ -254,6 +270,11 @@ body.app main{animation:page var(--slow) var(--ease) both}
     </div>
   </div>
 </div>
+<section class="radar">
+  <h1>What's going around</h1>
+  <p>The same scam, sent in different languages, shows up here as one. Message text appears once three people have reported it.</p>
+  <div class="camps" id="camps" aria-live="polite"></div>
+</section>
 <main>
   <div class="spacer"></div>
   <div class="hero">
@@ -330,6 +351,12 @@ const M={
  ta:{open:"இப்போது நான் என்ன செய்ய?",ask:"என்ன நடந்தது? பொருத்தமானதைத் தேர்ந்தெடுங்கள்.",own:"அல்லது உங்கள் வார்த்தைகளில் சொல்லுங்கள்",send:"அனுப்பு",steps:"இவற்றை வரிசையாகச் செய்யுங்கள்",wait:"ஒரு நிமிடம்.",fail:"இதை ஏற்ற முடியவில்லை. பணம் ஆபத்தில் இருந்தால் 1930 ஐ அழையுங்கள்.",o:["OTP அல்லது PIN சொல்லிவிட்டேன்","பணம் அனுப்பிவிட்டேன்","அவர்கள் அனுப்பிய செயலியை நிறுவினேன்","என் திரையைக் காட்டினேன்","நான் எதுவும் செய்யாமல் பணம் போனது","இணைப்பை மட்டும் திறந்தேன்"]},
  hinglish:{open:"Ab main kya karun?",ask:"Kya hua tha? Jo sabse close ho, chuno.",own:"Ya apne words mein batao",send:"Bhejo",steps:"Yeh karo, isi order mein",wait:"Ek second.",fail:"Yeh load nahi hua. Paison ka risk hai to 1930 call karein.",o:["Maine OTP ya PIN bata diya","Maine paise bhej diye","Maine unka bheja app daala","Maine apni screen dikhayi","Paise kate, maine kuch nahi kiya","Maine bas link khola"]}
 };
+const R={
+ en:["Warn others, anonymously","One moment.","Added to the scam radar","# reports of this scam. See the radar","Couldn't add it. Tap to retry"],
+ hi:["दूसरों को सावधान करें, बिना नाम के","एक पल।","स्कैम रडार में जुड़ गया","इस स्कैम की # रिपोर्ट। रडार देखें","नहीं जुड़ा। फिर से दबाएँ"],
+ ta:["பெயரின்றி மற்றவர்களை எச்சரிக்கவும்","ஒரு நிமிடம்.","ரேடாரில் சேர்க்கப்பட்டது","இந்த மோசடிக்கு # புகார்கள். ரேடாரைப் பார்க்க","சேர்க்க முடியவில்லை. மீண்டும் தட்டவும்"],
+ hinglish:["Dusron ko warn karo, anonymously","Ek second.","Scam radar mein add ho gaya","Is scam ki # reports. Radar dekho","Add nahi hua. Dobara tap karo"]
+};
 const IDS=['otp_shared','money_sent','apk_installed','remote_access','unauthorized_debit','phishing_link'];
 function madad(m,lg){
   const box=el(sheet,'div','madad');
@@ -389,6 +416,11 @@ function render(data,text,t){
     if(/^https:\/\//i.test(data.source_url||'')){const a=el(b,'a','source',t.source);a.href=data.source_url;a.target='_blank';a.rel='noopener noreferrer'}}
   if(state!=='official'){const u=step('div','block urgent');el(u,'span','',t.urgent);const a=el(u,'a','call',t.call);a.href='tel:1930'}
   if(state!=='official'){const b=el(step('div',''),'button','helpbtn',M[lang.value].open);b.type='button';b.onclick=()=>{b.parentElement.remove();madad(M[lang.value],lang.value)}}
+  if(state==='red'){const lg=lang.value,b=el(step('div',''),'button','again',R[lg][0]);b.type='button';
+    b.onclick=async()=>{b.disabled=true;b.textContent=R[lg][1];
+      try{const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw 0;const c=await r.json();
+        b.textContent=c.count>1?R[lg][3].replace('#',c.count):R[lg][2];b.disabled=false;b.onclick=()=>location.hash='#radar'}
+      catch(e){b.textContent=R[lg][4];b.disabled=false}}}
   if(data.top_matches?.length){const d=step('details','');el(d,'summary','',t.similar);data.top_matches.forEach(m=>{const r=el(d,'div','match',m.example);el(r,'small','',m.label+', similarity '+m.score)})}
   const again=el(step('div',''),'button','again',t.again);again.type='button';
   again.onclick=()=>{input.value='';count();ctrl?.abort();chatting(false);window.scrollTo({top:0,behavior:'smooth'});input.focus({preventScroll:true})};
@@ -423,7 +455,18 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||go.disabled)return;input.value=c.dataset.text;lang.value=c.dataset.lang;count();form.requestSubmit()});
 
-const route=()=>{const app=location.hash==='#check';document.body.classList.toggle('app',app);window.scrollTo(0,0)};
+async function loadRadar(){
+  const box=$('camps');
+  try{const list=await (await fetch('/api/campaigns')).json();box.replaceChildren();
+    if(!list.length){el(box,'div','glass empty','Nothing reported yet. Check a suspicious message, then tap "Warn others".');return}
+    list.sort((a,b)=>b.count-a.count).forEach(c=>{const d=el(box,'div','glass camp');
+      const n=el(d,'div','n',String(c.count));el(n,'small','',c.count===1?'report':'reports');
+      const t=el(d,'div');
+      if(c.example){const q=el(t,'q','',c.example);q.dir='auto'}else el(t,'span','hidden-text','Message text is hidden until three people report this.');
+      const g=el(t,'div','tags');c.scripts.forEach(x=>el(g,'span','',x));if(c.demo)el(g,'span','','demo data')});
+  }catch(e){box.replaceChildren();el(box,'div','glass empty',"Couldn't load the radar. Refresh to try again.")}
+}
+const route=()=>{const app=location.hash==='#check',rad=location.hash==='#radar';document.body.classList.toggle('radar-on',rad);if(rad)loadRadar();document.body.classList.toggle('app',app);window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 $('theme').onclick=()=>{const d=document.documentElement.dataset,t=d.theme==='dark'?'light':'dark';d.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
 const hellos=[['English','Got a weird message?'],['हिन्दी','कोई अजीब मैसेज आया?'],['தமிழ்','சந்தேகமான செய்தியா?'],['বাংলা','অদ্ভুত মেসেজ এসেছে?'],['తెలుగు','వింత మెసేజ్ వచ్చిందా?'],['मराठी','विचित्र मेसेज आला?'],['ગુજરાતી','અજીબ મેસેજ આવ્યો?'],['ಕನ್ನಡ','ವಿಚಿತ್ರ ಮೆಸೇಜ್ ಬಂತೆ?'],['മലയാളം','സംശയമുള്ള മെസേജ്?'],['ਪੰਜਾਬੀ','ਅਜੀਬ ਮੈਸੇਜ ਆਇਆ?'],['ଓଡ଼ିଆ','ଅଜବ ମେସେଜ ଆସିଛି?']];
