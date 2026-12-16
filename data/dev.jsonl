@@ -1,0 +1,16 @@
+{"id": "dev-0", "text": "An officer from the crime branch wants you on Skype now about a parcel with drugs.", "label": "scam", "synthetic": true}
+{"id": "dev-1", "text": "didi ye mera dusra number hai, urgent hai, 8000 transfer kar do", "label": "scam", "synthetic": true}
+{"id": "dev-2", "text": "Rate restaurants on Google and earn 150 per review, message us to begin.", "label": "scam", "synthetic": true}
+{"id": "dev-3", "text": "आपका मोबाइल नंबर इनाम में चुना गया है, इनाम के लिए शुल्क भेजें", "label": "scam", "synthetic": true}
+{"id": "dev-4", "text": "Kindly share the passcode received on your mobile to verify your delivery.", "label": "scam", "synthetic": true}
+{"id": "dev-5", "text": "உங்கள் மின் இணைப்பு இன்று துண்டிக்கப்படும், உடனே எங்கள் அதிகாரியை தொடர்பு கொள்ளவும்", "label": "scam", "synthetic": true}
+{"id": "dev-6", "text": "Your loan is sanctioned. Send 1999 as insurance charge to get the amount credited.", "label": "scam", "synthetic": true}
+{"id": "dev-7", "text": "Your one time password for the railway booking is 90211. It is valid for 5 minutes.", "label": "genuine", "synthetic": true}
+{"id": "dev-8", "text": "Due to heavy rain, electricity may be interrupted in parts of the city tonight.", "label": "genuine", "synthetic": true}
+{"id": "dev-9", "text": "आपके खाते से 1200 रुपये का भुगतान हुआ है।", "label": "genuine", "synthetic": true}
+{"id": "dev-10", "text": "The electricity board will never ask you to call a mobile number to avoid disconnection.", "label": "genuine", "synthetic": true}
+{"id": "dev-11", "text": "Can you transfer me your share of the rent today?", "label": "benign", "synthetic": true}
+{"id": "dev-12", "text": "mera phone kharab hai, sham ko call karta hu", "label": "benign", "synthetic": true}
+{"id": "dev-13", "text": "Dadi is in the hospital for her checkup, come if you can.", "label": "benign", "synthetic": true}
+{"id": "dev-14", "text": "என் புதிய வேலை நன்றாக இருக்கிறது.", "label": "benign", "synthetic": true}
+{"id": "dev-15", "text": "Send me the wifi password when you get home.", "label": "benign", "synthetic": true}

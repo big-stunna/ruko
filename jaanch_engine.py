@@ -14,6 +14,19 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 CORPUS = [json.loads(line) for line in (DATA / "corpus.jsonl").read_text().splitlines() if line]
 VECTORS: dict[str, list[float]] = json.loads((DATA / "corpus_vectors.json").read_text())
+# Extra reference examples (more scam types, plus scary-looking genuine messages).
+PATTERNS = [json.loads(line) for line in (DATA / "patterns.jsonl").read_text().splitlines() if line]
+PATTERN_VECTORS: dict[str, list[float]] = json.loads((DATA / "pattern_vectors.json").read_text())
+REFERENCE = [(row, VECTORS[row["id"]]) for row in CORPUS] + [(row, PATTERN_VECTORS[row["id"]]) for row in PATTERNS]
+# What the closest known scam is trying to do. Shown to the user as a pre-written sentence.
+TACTICS = {
+    "bank_freeze": "asks_for_code", "pmkisan_otp": "asks_for_code", "kyc_pin": "asks_for_code", "code_request": "asks_for_code",
+    "parcel_apk": "pushes_app", "rail_refund": "pushes_app", "remote_access": "pushes_app",
+    "fastag_fee": "demands_payment", "echallan_link": "demands_payment",
+    "tax_refund": "too_good", "job_task": "too_good", "lottery_prize": "too_good", "loan_app": "loan_or_blackmail",
+    "power_cut": "threatens_cutoff", "power_threat": "threatens_cutoff",
+    "digital_arrest": "fake_police", "family_emergency": "fake_family",
+}
 SERVICES = {entry["id"]: entry for entry in json.loads((DATA / "services.json").read_text())}
 OFFICIAL_DOMAINS = {entry["official_domain"].lower() for entry in SERVICES.values()}
 SHORTENERS = {"bit.ly", "t.co", "tinyurl.com", "goo.gl", "ow.ly", "rb.gy", "rebrand.ly", "shorturl.at", "is.gd"}
@@ -30,7 +43,10 @@ TRANSFER_ACTIONS = ["send", "transfer", "pay", "भेज", "भुगतान"
 NEGATION_RE = re.compile(r"\b(?:not|never|don't|doesn't|do not|does not|नहीं|मत|না)\b", re.I)
 
 def _has_active_phrase(text: str, phrase: str) -> bool:
-    for match in re.finditer(re.escape(phrase.lower()), text):
+    pattern = re.escape(phrase.lower())
+    if phrase == "apk":  # whole word only: "aapki" (Hinglish for "your") contains these letters
+        pattern = r"(?<![a-z])apks?(?![a-z])"
+    for match in re.finditer(pattern, text):
         prefix = text[max(0, match.start() - 28):match.start()]
         clause = re.split(r"[.!?;,:]", prefix)[-1]
         negation = NEGATION_RE.search(clause)
@@ -42,10 +58,10 @@ def _has_active_phrase(text: str, phrase: str) -> bool:
     return False
 
 MESSAGES = {
-  "en": {"title":"Jaanch result", "no_match":"We couldn't verify this message. Check through the official channel shown below.", "red":"Red flags found. Do not use the message's links or numbers; verify through the official channel.", "official":"This matches the selected service's official channel. Review the domain and source below.", "uncertain":"We couldn't verify this message. Similarity alone does not confirm who sent it."},
-  "hi": {"title":"जाँच का नतीजा", "no_match":"इस संदेश की पुष्टि नहीं हो सकी। नीचे दिए आधिकारिक माध्यम से जांचें।", "red":"खतरे के संकेत मिले। संदेश के लिंक या नंबर का उपयोग न करें; आधिकारिक माध्यम से जांचें।", "official":"यह चुनी गई सेवा के आधिकारिक माध्यम से मेल खाता है। नीचे डोमेन और स्रोत देखें।", "uncertain":"इस संदेश की पुष्टि नहीं हो सकी। समानता से भेजने वाले की पुष्टि नहीं होती।"},
-  "ta": {"title":"சரிபார்ப்பு முடிவு", "no_match":"இந்தச் செய்தியை உறுதிப்படுத்த முடியவில்லை. கீழே உள்ள அதிகாரப்பூர்வ வழியில் சரிபார்க்கவும்.", "red":"ஆபத்து அறிகுறிகள் உள்ளன. செய்தி இணைப்பு அல்லது எண்ணைப் பயன்படுத்த வேண்டாம்; அதிகாரப்பூர்வ வழியில் சரிபார்க்கவும்.", "official":"இது தேர்ந்தெடுத்த சேவையின் அதிகாரப்பூர்வ வழியுடன் பொருந்துகிறது. கீழே உள்ள டொமைன் மற்றும் மூலத்தைப் பார்க்கவும்.", "uncertain":"இந்தச் செய்தியை உறுதிப்படுத்த முடியவில்லை. பொருள் ஒற்றுமை அனுப்புநரை உறுதிப்படுத்தாது."},
-  "hinglish": {"title":"Jaanch ka result", "no_match":"Is message ko verify nahi kar paaye. Neeche diye official channel se check karein.", "red":"Red flags mile. Message ke links ya numbers use na karein; official channel se verify karein.", "official":"Yeh selected service ke official channel se match karta hai. Neeche domain aur source dekhein.", "uncertain":"Is message ko verify nahi kar paaye. Similarity se sender confirm nahi hota."}
+  "en": {"caution":"This could be completely normal, but scammers send messages like it too. Before you pay or share anything, check with the person or office on a number you already know.", "pattern":"This reads very much like messages scammers send. Don't reply, pay or share anything until you've checked with the real person or office, using a number you already know.", "title":"Jaanch result", "no_match":"We couldn't verify this message. Check through the official channel shown below.", "red":"Red flags found. Do not use the message's links or numbers; verify through the official channel.", "official":"This matches the selected service's official channel. Review the domain and source below.", "uncertain":"We couldn't verify this message. Similarity alone does not confirm who sent it."},
+  "hi": {"caution":"हो सकता है यह बिल्कुल ठीक हो, पर ठग भी ऐसे मैसेज भेजते हैं। पैसे भेजने या कुछ बताने से पहले उस व्यक्ति या दफ़्तर से अपने जाने-पहचाने नंबर पर पूछ लें।", "pattern":"यह ठगों के भेजे मैसेजों से बहुत मिलता-जुलता है। जब तक आप असली व्यक्ति या दफ़्तर से अपने जाने-पहचाने नंबर पर पूछ न लें, जवाब न दें, पैसे न भेजें, कुछ न बताएं।", "title":"जाँच का नतीजा", "no_match":"इस संदेश की पुष्टि नहीं हो सकी। नीचे दिए आधिकारिक माध्यम से जांचें।", "red":"खतरे के संकेत मिले। संदेश के लिंक या नंबर का उपयोग न करें; आधिकारिक माध्यम से जांचें।", "official":"यह चुनी गई सेवा के आधिकारिक माध्यम से मेल खाता है। नीचे डोमेन और स्रोत देखें।", "uncertain":"इस संदेश की पुष्टि नहीं हो सकी। समानता से भेजने वाले की पुष्टि नहीं होती।"},
+  "ta": {"caution":"இது சாதாரணமானதாக இருக்கலாம், ஆனால் மோசடியாளர்களும் இப்படி அனுப்புவார்கள். பணம் அனுப்பும் அல்லது எதையும் பகிரும் முன், உங்களுக்குத் தெரிந்த எண்ணில் கேட்டுப் பாருங்கள்.", "pattern":"இது மோசடியாளர்கள் அனுப்பும் செய்திகளை மிகவும் ஒத்திருக்கிறது. உங்களுக்குத் தெரிந்த எண்ணில் உண்மையான நபரிடமோ அலுவலகத்திடமோ கேட்கும் வரை பதிலளிக்கவோ, பணம் அனுப்பவோ, எதையும் பகிரவோ வேண்டாம்.", "title":"சரிபார்ப்பு முடிவு", "no_match":"இந்தச் செய்தியை உறுதிப்படுத்த முடியவில்லை. கீழே உள்ள அதிகாரப்பூர்வ வழியில் சரிபார்க்கவும்.", "red":"ஆபத்து அறிகுறிகள் உள்ளன. செய்தி இணைப்பு அல்லது எண்ணைப் பயன்படுத்த வேண்டாம்; அதிகாரப்பூர்வ வழியில் சரிபார்க்கவும்.", "official":"இது தேர்ந்தெடுத்த சேவையின் அதிகாரப்பூர்வ வழியுடன் பொருந்துகிறது. கீழே உள்ள டொமைன் மற்றும் மூலத்தைப் பார்க்கவும்.", "uncertain":"இந்தச் செய்தியை உறுதிப்படுத்த முடியவில்லை. பொருள் ஒற்றுமை அனுப்புநரை உறுதிப்படுத்தாது."},
+  "hinglish": {"caution":"Ho sakta hai yeh bilkul normal ho, par scammers bhi aise message bhejte hain. Pay ya share karne se pehle us insaan ya office se apne known number pe check kar lo.", "pattern":"Yeh scammers ke messages se bahut milta julta hai. Jab tak asli insaan ya office se apne known number pe check na kar lo, reply mat karo, pay mat karo, kuch share mat karo.", "title":"Jaanch ka result", "no_match":"Is message ko verify nahi kar paaye. Neeche diye official channel se check karein.", "red":"Red flags mile. Message ke links ya numbers use na karein; official channel se verify karein.", "official":"Yeh selected service ke official channel se match karta hai. Neeche domain aur source dekhein.", "uncertain":"Is message ko verify nahi kar paaye. Similarity se sender confirm nahi hota."}
 }
 
 def normalize_digits(text: str) -> str:
@@ -105,9 +121,18 @@ def cosine(left: list[float], right: list[float]) -> float:
     return dot / denom if denom else 0.0
 
 class JaanchEngine:
-    def __init__(self, client: Param2Client | None = None, threshold: float = 0.73):
+    def __init__(self, client: Param2Client | None = None, threshold: float = 0.73,
+                 scam_threshold: float = 0.70, scam_margin: float = 0.06, caution_margin: float = 0.01):
+        self.scam_threshold, self.scam_margin, self.caution_margin = scam_threshold, scam_margin, caution_margin
         self.client = client or Param2Client()
         self.threshold = threshold
+
+    def semantic(self, vector: list[float]):
+        """Return (similarity to closest scam, similarity to closest normal message, ranked references)."""
+        ranked = sorted(((cosine(vector, v), row) for row, v in REFERENCE), key=lambda item: item[0], reverse=True)
+        scam = next((s for s, row in ranked if row["label"] == "scam"), 0.0)
+        safe = next((s for s, row in ranked if row["label"] != "scam"), 0.0)
+        return scam, safe, ranked
 
     def check(self, text: str, language: str = "en") -> dict:
         if not isinstance(text, str) or not text.strip():
@@ -118,13 +143,24 @@ class JaanchEngine:
             language = "en"
         flags, urls, numbers, upi_ids = red_flags(text)
         vector = self.client.embed([text])[0]
-        ranked = sorted(((cosine(vector, VECTORS[row["id"]]), row) for row in CORPUS), key=lambda item: item[0], reverse=True)
+        scam_score, safe_score, ranked = self.semantic(vector)
         score, best = ranked[0]
+        by_meaning = scam_score >= self.scam_threshold and scam_score - safe_score >= self.scam_margin
+        hard_flags = bool(flags)
+        caution = not by_meaning and scam_score >= self.scam_threshold and scam_score - safe_score >= self.caution_margin
+        if by_meaning or caution:
+            tactic = TACTICS.get(best["intent"])
+            if tactic:
+                flags = flags + [tactic]
         service = SERVICES.get(best.get("claimed_service"))
         official_domain = service["official_domain"] if service else None
         official_match = bool(service and any(_is_official(url["host"], service["official_domain"]) for url in urls))
-        if flags:
+        if hard_flags:
             verdict, message = "red flags found", MESSAGES[language]["red"]
+        elif by_meaning:
+            verdict, message = "red flags found", MESSAGES[language]["pattern"]
+        elif caution:
+            verdict, message = "can't verify", MESSAGES[language]["caution"]
         elif score < self.threshold:
             verdict, message = "can't verify", MESSAGES[language]["no_match"]
         elif best["label"] == "genuine" and official_match:

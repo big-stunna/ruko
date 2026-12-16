@@ -1,0 +1,38 @@
+{"id": "t2-0", "text": "Officer Sharma from customs. A consignment in your name has fake currency. Pay the bond now or face arrest.", "label": "scam", "synthetic": true}
+{"id": "t2-1", "text": "आप पर मनी लॉन्ड्रिंग का केस है, कमरे से बाहर मत जाइए और फोन चालू रखिए", "label": "scam", "synthetic": true}
+{"id": "t2-2", "text": "beta main hospital me hu, mera phone band hai, is number pe 10000 bhej de jaldi", "label": "scam", "synthetic": true}
+{"id": "t2-3", "text": "Sis it's me on a new phone. Rent is due in an hour and my bank app is locked, can you cover 18k?", "label": "scam", "synthetic": true}
+{"id": "t2-4", "text": "You have been selected to like Instagram reels for 250 per task. Unlock higher tasks with a 1500 deposit.", "label": "scam", "synthetic": true}
+{"id": "t2-5", "text": "Telegram pe crypto signal group hai, 10k lagao 7 din me 50k pao", "label": "scam", "synthetic": true}
+{"id": "t2-6", "text": "Flipkart festive winner! A scooter is reserved for you, transfer the RTO charge today.", "label": "scam", "synthetic": true}
+{"id": "t2-7", "text": "आपका 10 लाख का मुद्रा लोन मंज़ूर है, पैसे पाने के लिए 3200 भेजें", "label": "scam", "synthetic": true}
+{"id": "t2-8", "text": "Settle your dues tonight or we message every contact in your phone calling you a fraud.", "label": "scam", "synthetic": true}
+{"id": "t2-9", "text": "An agent will cancel the wrong charge for you, just tell them the digits in the text you got.", "label": "scam", "synthetic": true}
+{"id": "t2-10", "text": "bhaiya galti se aapke number pe mera code chala gaya, please bhej do", "label": "scam", "synthetic": true}
+{"id": "t2-11", "text": "உங்கள் போனில் வந்த எண்ணை உடனே சொல்லுங்கள், இல்லையெனில் கணக்கு மூடப்படும்", "label": "scam", "synthetic": true}
+{"id": "t2-12", "text": "Your water connection will be sealed this evening for unpaid charges. Contact the inspector on this chat now.", "label": "scam", "synthetic": true}
+{"id": "t2-13", "text": "रात 10 बजे से आपका मोबाइल नंबर बंद हो जाएगा, चालू रखने के लिए हमारे अफसर से बात करें", "label": "scam", "synthetic": true}
+{"id": "t2-14", "text": "credit card aaj raat block ho jayega, abhi executive se baat karke details confirm karo", "label": "scam", "synthetic": true}
+{"id": "t2-15", "text": "உங்கள் பெயரில் போதைப்பொருள் பார்சல் பிடிபட்டுள்ளது, விசாரணை முடியும் வரை அழைப்பில் இருங்கள்", "label": "scam", "synthetic": true}
+{"id": "t2-16", "text": "662201 is your verification code for the food delivery app. It expires in 10 minutes.", "label": "genuine", "synthetic": true}
+{"id": "t2-17", "text": "Your cylinder booking is confirmed. Delivery is expected on Wednesday.", "label": "genuine", "synthetic": true}
+{"id": "t2-18", "text": "आपकी टंकी की सफाई के लिए कल पानी नहीं आएगा।", "label": "genuine", "synthetic": true}
+{"id": "t2-19", "text": "Your education loan statement for November is available in net banking.", "label": "genuine", "synthetic": true}
+{"id": "t2-20", "text": "Your mobile recharge of Rs 299 is successful. Valid for 28 days.", "label": "genuine", "synthetic": true}
+{"id": "t2-21", "text": "aapka appointment kal 4 baje confirm hai", "label": "genuine", "synthetic": true}
+{"id": "t2-22", "text": "Your flight is delayed by 40 minutes. We regret the inconvenience.", "label": "genuine", "synthetic": true}
+{"id": "t2-23", "text": "உங்கள் மின் கட்டணம் செலுத்தப்பட்டது. நன்றி.", "label": "genuine", "synthetic": true}
+{"id": "t2-24", "text": "Your order has shipped and will arrive by Friday.", "label": "genuine", "synthetic": true}
+{"id": "t2-25", "text": "The municipal office will be closed on 25 December.", "label": "genuine", "synthetic": true}
+{"id": "t2-26", "text": "chai peene chalega shaam ko?", "label": "benign", "synthetic": true}
+{"id": "t2-27", "text": "The fan stopped working, can you ask the electrician to come?", "label": "benign", "synthetic": true}
+{"id": "t2-28", "text": "bhai ye function ka output galat aa raha hai, dekh na", "label": "benign", "synthetic": true}
+{"id": "t2-29", "text": "Join the Zoom at 7, everyone is waiting for you.", "label": "benign", "synthetic": true}
+{"id": "t2-30", "text": "aapki mummy ka call aaya tha", "label": "benign", "synthetic": true}
+{"id": "t2-31", "text": "क्या तुम मुझे 200 रुपये दे सकते हो, छुट्टे नहीं हैं", "label": "benign", "synthetic": true}
+{"id": "t2-32", "text": "My car loan finally got closed today, so happy.", "label": "benign", "synthetic": true}
+{"id": "t2-33", "text": "நாளை கோவிலுக்கு வருகிறாயா?", "label": "benign", "synthetic": true}
+{"id": "t2-34", "text": "The doctor said it's nothing serious, I'll be home by six.", "label": "benign", "synthetic": true}
+{"id": "t2-35", "text": "I ordered pizza on your card, will pay you back tonight.", "label": "benign", "synthetic": true}
+{"id": "t2-36", "text": "gas khatam ho gayi hai, aate hue book kar dena", "label": "benign", "synthetic": true}
+{"id": "t2-37", "text": "Happy birthday!! Gift is on the way.", "label": "benign", "synthetic": true}

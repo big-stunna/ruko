@@ -51,6 +51,11 @@ class JaanchRulesAudit(unittest.TestCase):
     def test_apk_install_request(self):
         self.assertIn("apk_install_request", red_flags("Install this app to claim your parcel")[0])
 
+    def test_aapki_is_not_an_apk_request(self):
+        self.assertNotIn("apk_install_request", red_flags("aapki train 2 ghante late hai")[0])
+        self.assertIn("apk_install_request", red_flags("ye apk install karo")[0])
+        self.assertIn("apk_install_request", red_flags("open invoice.apk now")[0])
+
     def test_upi_transfer_request(self):
         flags, _, _, upi_ids = red_flags("Send money through UPI to demo@okaxis")
         self.assertIn("upi_transfer_request", flags)

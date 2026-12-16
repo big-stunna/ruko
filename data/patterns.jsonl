@@ -1,0 +1,112 @@
+{"id": "px-digital_arrest-0", "text": "This is the police. A case is registered against your Aadhaar. Stay on the video call until we finish.", "label": "scam", "intent": "digital_arrest", "claimed_service": null, "synthetic": true}
+{"id": "px-digital_arrest-1", "text": "You are under digital arrest. Do not disconnect and do not inform anyone.", "label": "scam", "intent": "digital_arrest", "claimed_service": null, "synthetic": true}
+{"id": "px-digital_arrest-2", "text": "Narcotics department here, illegal items were found in a courier in your name. Cooperate or you will be arrested today.", "label": "scam", "intent": "digital_arrest", "claimed_service": null, "synthetic": true}
+{"id": "px-digital_arrest-3", "text": "मैं सीबीआई से बोल रहा हूँ। आपके नाम पर केस है, वीडियो कॉल पर रहिए और किसी को मत बताइए।", "label": "scam", "intent": "digital_arrest", "claimed_service": null, "synthetic": true}
+{"id": "px-digital_arrest-4", "text": "आपके खिलाफ गिरफ्तारी वारंट है, तुरंत जांच में सहयोग करें।", "label": "scam", "intent": "digital_arrest", "claimed_service": null, "synthetic": true}
+{"id": "px-digital_arrest-5", "text": "main police se bol raha hu, aapke naam pe FIR hai, call mat kaatna", "label": "scam", "intent": "digital_arrest", "claimed_service": null, "synthetic": true}
+{"id": "px-digital_arrest-6", "text": "நான் காவல்துறையிலிருந்து பேசுகிறேன். உங்கள் பெயரில் வழக்கு உள்ளது, யாரிடமும் சொல்லாதீர்கள்.", "label": "scam", "intent": "digital_arrest", "claimed_service": null, "synthetic": true}
+{"id": "px-digital_arrest-7", "text": "Your number will be linked to a money laundering case. Transfer your savings to an RBI safe account for verification.", "label": "scam", "intent": "digital_arrest", "claimed_service": null, "synthetic": true}
+{"id": "px-family_emergency-0", "text": "Hi dad, my phone broke, this is my temporary number. Can you send money right now?", "label": "scam", "intent": "family_emergency", "claimed_service": null, "synthetic": true}
+{"id": "px-family_emergency-1", "text": "It's me, I am stuck at the hospital and need money urgently. Don't call, just transfer.", "label": "scam", "intent": "family_emergency", "claimed_service": null, "synthetic": true}
+{"id": "px-family_emergency-2", "text": "Your son has been in an accident. Send money immediately for the operation.", "label": "scam", "intent": "family_emergency", "claimed_service": null, "synthetic": true}
+{"id": "px-family_emergency-3", "text": "पापा ये मेरा नया नंबर है, बहुत ज़रूरी है, अभी पैसे भेज दो, कॉल मत करना", "label": "scam", "intent": "family_emergency", "claimed_service": null, "synthetic": true}
+{"id": "px-family_emergency-4", "text": "आपका बेटा पुलिस के पास है, छुड़ाने के लिए तुरंत पैसे भेजिए।", "label": "scam", "intent": "family_emergency", "claimed_service": null, "synthetic": true}
+{"id": "px-family_emergency-5", "text": "maa mera phone kho gaya, ye naya number hai, abhi 15000 bhej do please", "label": "scam", "intent": "family_emergency", "claimed_service": null, "synthetic": true}
+{"id": "px-family_emergency-6", "text": "அம்மா இது என் புதிய எண், அவசரமாக பணம் அனுப்புங்கள், அழைக்க வேண்டாம்.", "label": "scam", "intent": "family_emergency", "claimed_service": null, "synthetic": true}
+{"id": "px-family_emergency-7", "text": "This is your boss, I am in a meeting and can't talk. Buy gift cards and send me the codes.", "label": "scam", "intent": "family_emergency", "claimed_service": null, "synthetic": true}
+{"id": "px-job_task-0", "text": "Earn 3000 a day from home by rating hotels. Message us on Telegram to start.", "label": "scam", "intent": "job_task", "claimed_service": null, "synthetic": true}
+{"id": "px-job_task-1", "text": "Part time job: like videos and get paid daily. Small registration deposit required.", "label": "scam", "intent": "job_task", "claimed_service": null, "synthetic": true}
+{"id": "px-job_task-2", "text": "Complete prepaid tasks and get double your money back the same day.", "label": "scam", "intent": "job_task", "claimed_service": null, "synthetic": true}
+{"id": "px-job_task-3", "text": "घर बैठे रोज़ 5000 कमाएं, बस वीडियो लाइक करें, टेलीग्राम पर जुड़ें", "label": "scam", "intent": "job_task", "claimed_service": null, "synthetic": true}
+{"id": "px-job_task-4", "text": "ghar baithe job, roz 2000 kamao, bas registration fee do", "label": "scam", "intent": "job_task", "claimed_service": null, "synthetic": true}
+{"id": "px-job_task-5", "text": "வீட்டிலிருந்தே தினமும் 3000 சம்பாதிக்கலாம், பதிவுக் கட்டணம் மட்டும் செலுத்துங்கள்", "label": "scam", "intent": "job_task", "claimed_service": null, "synthetic": true}
+{"id": "px-job_task-6", "text": "Join our VIP trading group for guaranteed 40% returns every week.", "label": "scam", "intent": "job_task", "claimed_service": null, "synthetic": true}
+{"id": "px-job_task-7", "text": "Selected for a data entry job without interview. Pay the security amount to receive your offer letter.", "label": "scam", "intent": "job_task", "claimed_service": null, "synthetic": true}
+{"id": "px-lottery_prize-0", "text": "Congratulations, you won 25 lakh in the KBC lottery. Pay processing charges to claim.", "label": "scam", "intent": "lottery_prize", "claimed_service": null, "synthetic": true}
+{"id": "px-lottery_prize-1", "text": "Your number won a car in our lucky draw. Deposit the tax to receive it.", "label": "scam", "intent": "lottery_prize", "claimed_service": null, "synthetic": true}
+{"id": "px-lottery_prize-2", "text": "You have been chosen for a free iPhone, pay only delivery charges.", "label": "scam", "intent": "lottery_prize", "claimed_service": null, "synthetic": true}
+{"id": "px-lottery_prize-3", "text": "बधाई हो, आपने 25 लाख की लॉटरी जीती है, पाने के लिए फीस जमा करें", "label": "scam", "intent": "lottery_prize", "claimed_service": null, "synthetic": true}
+{"id": "px-lottery_prize-4", "text": "aapka number lucky draw me select hua hai, gaadi jeeti hai, bas tax bhar do", "label": "scam", "intent": "lottery_prize", "claimed_service": null, "synthetic": true}
+{"id": "px-lottery_prize-5", "text": "வாழ்த்துகள், நீங்கள் 25 லட்சம் பரிசு வென்றுள்ளீர்கள், கட்டணம் செலுத்தி பெறுங்கள்", "label": "scam", "intent": "lottery_prize", "claimed_service": null, "synthetic": true}
+{"id": "px-lottery_prize-6", "text": "Your reward points worth 9,800 expire today. Redeem now with your card details.", "label": "scam", "intent": "lottery_prize", "claimed_service": null, "synthetic": true}
+{"id": "px-lottery_prize-7", "text": "Free government laptop for every student, register with your bank details today.", "label": "scam", "intent": "lottery_prize", "claimed_service": null, "synthetic": true}
+{"id": "px-loan_app-0", "text": "Instant loan of 2 lakh approved without documents. Pay the file charge to release it.", "label": "scam", "intent": "loan_app", "claimed_service": null, "synthetic": true}
+{"id": "px-loan_app-1", "text": "Repay your loan in one hour or we will send your photos to all your contacts.", "label": "scam", "intent": "loan_app", "claimed_service": null, "synthetic": true}
+{"id": "px-loan_app-2", "text": "Pre-approved loan at 1% interest, download our app and allow contact access.", "label": "scam", "intent": "loan_app", "claimed_service": null, "synthetic": true}
+{"id": "px-loan_app-3", "text": "बिना कागज़ के तुरंत लोन पास, पैसे पाने के लिए पहले फीस भरें", "label": "scam", "intent": "loan_app", "claimed_service": null, "synthetic": true}
+{"id": "px-loan_app-4", "text": "loan turant milega, pehle processing fee bhejo", "label": "scam", "intent": "loan_app", "claimed_service": null, "synthetic": true}
+{"id": "px-loan_app-5", "text": "ஆவணம் இல்லாமல் உடனடி கடன், முதலில் கட்டணம் அனுப்புங்கள்", "label": "scam", "intent": "loan_app", "claimed_service": null, "synthetic": true}
+{"id": "px-loan_app-6", "text": "I have your private video. Pay today or I will send it to your family.", "label": "scam", "intent": "loan_app", "claimed_service": null, "synthetic": true}
+{"id": "px-loan_app-7", "text": "I recorded you on the video call. Send money or everyone on your friend list will see it.", "label": "scam", "intent": "loan_app", "claimed_service": null, "synthetic": true}
+{"id": "px-code_request-0", "text": "Tell me the number that just came in your SMS so I can cancel the order.", "label": "scam", "intent": "code_request", "claimed_service": null, "synthetic": true}
+{"id": "px-code_request-1", "text": "A verification code was sent to you by mistake, can you forward it to me?", "label": "scam", "intent": "code_request", "claimed_service": null, "synthetic": true}
+{"id": "px-code_request-2", "text": "Please read out the digits you received so we can complete your refund.", "label": "scam", "intent": "code_request", "claimed_service": null, "synthetic": true}
+{"id": "px-code_request-3", "text": "जो अंक अभी आपके फोन पर आए हैं वो मुझे पढ़कर बताइए", "label": "scam", "intent": "code_request", "claimed_service": null, "synthetic": true}
+{"id": "px-code_request-4", "text": "abhi jo code aaya hai na phone pe, wo batao jaldi", "label": "scam", "intent": "code_request", "claimed_service": null, "synthetic": true}
+{"id": "px-code_request-5", "text": "உங்கள் போனுக்கு வந்த ஆறு இலக்க எண்ணைச் சொல்லுங்கள்", "label": "scam", "intent": "code_request", "claimed_service": null, "synthetic": true}
+{"id": "px-code_request-6", "text": "To stop this transaction, confirm the passcode we texted you.", "label": "scam", "intent": "code_request", "claimed_service": null, "synthetic": true}
+{"id": "px-code_request-7", "text": "I accidentally used your number for my WhatsApp, send me the code you got.", "label": "scam", "intent": "code_request", "claimed_service": null, "synthetic": true}
+{"id": "px-power_threat-0", "text": "Your electricity connection will be terminated tonight because your last bill was not updated. Contact our officer immediately.", "label": "scam", "intent": "power_threat", "claimed_service": null, "synthetic": true}
+{"id": "px-power_threat-1", "text": "Power supply will be disconnected at 9:30 pm today. Speak to the electricity officer now.", "label": "scam", "intent": "power_threat", "claimed_service": null, "synthetic": true}
+{"id": "px-power_threat-2", "text": "Your meter is flagged. Talk to our executive within an hour to avoid losing power.", "label": "scam", "intent": "power_threat", "claimed_service": null, "synthetic": true}
+{"id": "px-power_threat-3", "text": "पिछला बिल अपडेट नहीं हुआ, आज रात कनेक्शन कट जाएगा, तुरंत अधिकारी से बात करें", "label": "scam", "intent": "power_threat", "claimed_service": null, "synthetic": true}
+{"id": "px-power_threat-4", "text": "aaj raat light kat jayegi, turant electricity officer se baat karo", "label": "scam", "intent": "power_threat", "claimed_service": null, "synthetic": true}
+{"id": "px-power_threat-5", "text": "கடந்த மாத பில் புதுப்பிக்கப்படவில்லை, இன்றிரவு மின்சாரம் துண்டிக்கப்படும், உடனே அதிகாரியிடம் பேசுங்கள்", "label": "scam", "intent": "power_threat", "claimed_service": null, "synthetic": true}
+{"id": "px-power_threat-6", "text": "Your gas connection will be stopped today unless you update your details with our agent right now.", "label": "scam", "intent": "power_threat", "claimed_service": null, "synthetic": true}
+{"id": "px-power_threat-7", "text": "Your SIM will be deactivated in 2 hours. Call our officer to keep your number working.", "label": "scam", "intent": "power_threat", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-0", "text": "482913 is your OTP for login. Do not share it with anyone. The bank never asks for it.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-1", "text": "Scheduled maintenance: power supply in your area will be off from 10 am to 2 pm on Saturday.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-2", "text": "Your electricity bill of Rs 1,240 is due on the 24th. Pay through the official app or at any counter.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-3", "text": "Rs 500 debited from your account at a grocery store. If this wasn't you, call the number on the back of your card.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-4", "text": "Never share your OTP or PIN with anyone, including bank staff.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-5", "text": "Your parcel is out for delivery today between 2 and 6 pm.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-6", "text": "Your appointment at the passport office is confirmed for Monday 11 am.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-7", "text": "Police advisory: there is no such thing as a digital arrest. Report such calls to 1930.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-8", "text": "आपका OTP 551204 है। इसे किसी को न बताएं।", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-9", "text": "शनिवार को रखरखाव के लिए सुबह 10 से 2 बजे तक बिजली बंद रहेगी।", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-10", "text": "बैंक कभी आपसे OTP या PIN नहीं माँगता।", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-11", "text": "bijli ka bill 24 tarikh tak bharna hai, official app se bhar sakte hain", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-12", "text": "உங்கள் OTP 771930. இதை யாரிடமும் பகிர வேண்டாம்.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-13", "text": "சனிக்கிழமை பராமரிப்புக்காக காலை 10 முதல் 2 வரை மின்சாரம் இருக்காது.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-14", "text": "Your loan EMI of Rs 4,300 will be auto-debited on the 5th as scheduled.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-routine_notice-15", "text": "Congratulations, you have been shortlisted for the college scholarship interview on Friday.", "label": "genuine", "intent": "routine_notice", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-0", "text": "Can you send me 500 for last night's dinner when you're free?", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-1", "text": "Mummy I'll be late today, don't wait for me to eat.", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-2", "text": "This is my new number, save it. See you at the wedding.", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-3", "text": "Light chali gayi thi kal raat, tumhare yahan bhi?", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-4", "text": "yaar wo OTP wala scam suna tumne? mere uncle ke saath hua", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-5", "text": "Papa call me when you reach the station.", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-6", "text": "The police came to school today for a road safety talk.", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-7", "text": "I got the job!! Party on Sunday.", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-8", "text": "क्या तुम आज दुकान से दूध ले आओगे?", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-9", "text": "पापा मैं पहुँच गया हूँ, चिंता मत करो", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-10", "text": "bhai 2000 udhaar de de, salary aate hi lauta dunga", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-11", "text": "yaar loan ke liye bank gaya tha, bohot line thi", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-12", "text": "அம்மா, இன்று வர தாமதமாகும்.", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-13", "text": "நேற்று இரவு எங்கள் தெருவில் மின்சாரம் இல்லை.", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-14", "text": "My phone battery is dying, I'll message you from the office.", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-harmless_chat-15", "text": "Did you win the cricket match yesterday?", "label": "benign", "intent": "harmless_chat", "claimed_service": null, "synthetic": true}
+{"id": "px-normal-0", "text": "Can you lend me 1500 till Friday?", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-1", "text": "papa fees bharni hai college ki, aaj bhej do", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-2", "text": "I changed my number, this is Rohan from office.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-3", "text": "Call me urgently when you see this, it's about the car service.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-4", "text": "Please gpay me for the cab we took.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-5", "text": "मेरा फोन पानी में गिर गया था, अब ठीक है", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-6", "text": "दादी, दवाई के पैसे मैंने दे दिए हैं", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-7", "text": "bhai netflix ka code kya hai tv pe daalna hai", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-8", "text": "The society electricity meter reading is tomorrow morning.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-9", "text": "Your broadband plan expires on the 30th. Renew from the official app.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-10", "text": "Your insurance premium is due next week.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-11", "text": "I won a plant at the office raffle lol", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-12", "text": "The bank approved our home loan finally!", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-13", "text": "Police verification for your passport is scheduled for Thursday.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-14", "text": "Your courier could not be delivered as nobody was home. We will retry tomorrow.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-15", "text": "Your refund of Rs 349 has been credited to the original payment method.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-16", "text": "nani hospital se ghar aa gayi hai", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-17", "text": "I'm doing a part time job at a cafe on weekends now.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-18", "text": "அப்பா, கல்லூரி கட்டணம் இன்று கட்ட வேண்டும்.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-19", "text": "உங்கள் கூரியர் நாளை வரும்.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-20", "text": "Exam results are out, check the university website.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-21", "text": "Water supply will be off tomorrow morning for tank cleaning.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-22", "text": "video bhej na wo wala shaadi ka", "label": "benign", "synthetic": true, "intent": "harmless_chat"}
+{"id": "px-normal-23", "text": "Your electricity consumption this month was 214 units.", "label": "benign", "synthetic": true, "intent": "harmless_chat"}

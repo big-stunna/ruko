@@ -1,0 +1,48 @@
+{"id": "ch-0", "text": "Sir this is Mumbai cyber cell. Your Aadhaar was used to open accounts for terror funding. Keep your camera on.", "label": "scam", "synthetic": true}
+{"id": "ch-1", "text": "We are calling from TRAI. All your numbers will be blocked in two hours due to illegal activity.", "label": "scam", "synthetic": true}
+{"id": "ch-2", "text": "आपके नाम से विदेश भेजे गए पार्सल में पासपोर्ट और ड्रग्स मिले हैं, अभी पुलिस से बात करें", "label": "scam", "synthetic": true}
+{"id": "ch-3", "text": "sir aap ghar se bahar nahi jaoge jab tak enquiry complete nahi hoti, kisi ko batana mat", "label": "scam", "synthetic": true}
+{"id": "ch-4", "text": "நீங்கள் கைது செய்யப்படுவதைத் தவிர்க்க இப்போதே வீடியோ அழைப்பில் இருங்கள்", "label": "scam", "synthetic": true}
+{"id": "ch-5", "text": "Grandpa it's me. I got into trouble in Goa and they won't let me go unless I pay. Please don't tell mom.", "label": "scam", "synthetic": true}
+{"id": "ch-6", "text": "भैया मेरा एक्सीडेंट हो गया है, किसी और के फोन से मैसेज कर रहा हूँ, तुरंत पैसे डालो", "label": "scam", "synthetic": true}
+{"id": "ch-7", "text": "hey its priya, lost my wallet and phone, using a friends number. can u gpay 12k right now", "label": "scam", "synthetic": true}
+{"id": "ch-8", "text": "Amazon is hiring reviewers. 4000 per day, no experience. Deposit 999 to activate your account.", "label": "scam", "synthetic": true}
+{"id": "ch-9", "text": "ரேட்டிங் கொடுத்து தினமும் பணம் சம்பாதிக்கலாம், முதலில் 500 ரூபாய் செலுத்தவும்", "label": "scam", "synthetic": true}
+{"id": "ch-10", "text": "mere group me join karo, share market me har hafte paisa double guaranteed", "label": "scam", "synthetic": true}
+{"id": "ch-11", "text": "Jio anniversary draw: your SIM has won 15 lakh. Send GST amount to release the prize.", "label": "scam", "synthetic": true}
+{"id": "ch-12", "text": "आपको मुफ्त सोलर पैनल मिला है, बस रजिस्ट्रेशन के 2500 जमा करें", "label": "scam", "synthetic": true}
+{"id": "ch-13", "text": "5 lakh in your account in 10 minutes, no CIBIL check, small file charge first.", "label": "scam", "synthetic": true}
+{"id": "ch-14", "text": "pay the remaining amount in 30 minutes or your morphed photos go to your contacts", "label": "scam", "synthetic": true}
+{"id": "ch-15", "text": "I think I typed your number by mistake while signing up. You'll get a code, just pass it on to me.", "label": "scam", "synthetic": true}
+{"id": "ch-16", "text": "मैम आपकी सब्सिडी रुक गई है, जो नंबर अभी मैसेज में आया है वो बता दीजिए", "label": "scam", "synthetic": true}
+{"id": "ch-17", "text": "ma'am aapke phone pe jo 4 digit aaya hai wo confirm kar do, delivery cancel karni hai", "label": "scam", "synthetic": true}
+{"id": "ch-18", "text": "சார், உங்கள் மொபைலுக்கு வந்த ரகசிய எண்ணை சொன்னால்தான் பணம் திரும்ப வரும்", "label": "scam", "synthetic": true}
+{"id": "ch-19", "text": "Final warning: your light connection closes today evening, records not updated. Ring the department officer.", "label": "scam", "synthetic": true}
+{"id": "ch-20", "text": "आज शाम आपका बिजली कनेक्शन बंद कर दिया जाएगा, इस अफसर से फौरन संपर्क करें", "label": "scam", "synthetic": true}
+{"id": "ch-21", "text": "meter update pending hai, 1 ghante me officer se baat nahi ki to supply band", "label": "scam", "synthetic": true}
+{"id": "ch-22", "text": "Your piped gas will be discontinued tonight due to pending verification, speak to our executive.", "label": "scam", "synthetic": true}
+{"id": "ch-23", "text": "Your debit card stops working at midnight unless you verify it with the person calling you.", "label": "scam", "synthetic": true}
+{"id": "ch-24", "text": "123987 is the OTP for your UPI registration. Never share this code.", "label": "genuine", "synthetic": true}
+{"id": "ch-25", "text": "Planned outage in Sector 14 on Tuesday, 11 am to 1 pm, for transformer work.", "label": "genuine", "synthetic": true}
+{"id": "ch-26", "text": "Your FASTag recharge of Rs 500 was successful.", "label": "genuine", "synthetic": true}
+{"id": "ch-27", "text": "Your income tax return has been processed. You can view the status on the official portal.", "label": "genuine", "synthetic": true}
+{"id": "ch-28", "text": "Your SIM upgrade request is complete. No action is needed.", "label": "genuine", "synthetic": true}
+{"id": "ch-29", "text": "आपका गैस सिलेंडर कल डिलीवर होगा।", "label": "genuine", "synthetic": true}
+{"id": "ch-30", "text": "आपका बिजली बिल जमा हो गया है, धन्यवाद।", "label": "genuine", "synthetic": true}
+{"id": "ch-31", "text": "உங்கள் வங்கிக் கணக்கில் சம்பளம் வரவு வைக்கப்பட்டது.", "label": "genuine", "synthetic": true}
+{"id": "ch-32", "text": "Reminder: PTA meeting at school on Saturday at 10 am.", "label": "genuine", "synthetic": true}
+{"id": "ch-33", "text": "Cyber police reminder: no officer will ever arrest you over a video call.", "label": "genuine", "synthetic": true}
+{"id": "ch-34", "text": "Your loan application is under review. We will write to you within 7 days.", "label": "genuine", "synthetic": true}
+{"id": "ch-35", "text": "aapki train 2 ghante late hai, asuvidha ke liye khed hai", "label": "genuine", "synthetic": true}
+{"id": "ch-36", "text": "Bro send me 300 for the movie tickets.", "label": "benign", "synthetic": true}
+{"id": "ch-37", "text": "mummy naya number le liya maine, isko save kar lo", "label": "benign", "synthetic": true}
+{"id": "ch-38", "text": "पुलिस ने आज हमारी गली में ट्रैफिक बदल दिया है", "label": "benign", "synthetic": true}
+{"id": "ch-39", "text": "Light is flickering again, should I call the electrician?", "label": "benign", "synthetic": true}
+{"id": "ch-40", "text": "I'll pay you back the 5000 on the first, promise.", "label": "benign", "synthetic": true}
+{"id": "ch-41", "text": "பாட்டி, உங்கள் மருந்து வாங்கிவிட்டேன்.", "label": "benign", "synthetic": true}
+{"id": "ch-42", "text": "kya code likha hai tune, kuch samajh nahi aa raha", "label": "benign", "synthetic": true}
+{"id": "ch-43", "text": "The lottery for school admissions is next week, fingers crossed.", "label": "benign", "synthetic": true}
+{"id": "ch-44", "text": "Uncle is in hospital but he's doing fine now, don't worry.", "label": "benign", "synthetic": true}
+{"id": "ch-45", "text": "Can you call me back? It's a bit urgent, the cake order needs confirming.", "label": "benign", "synthetic": true}
+{"id": "ch-46", "text": "मुझे नौकरी मिल गई, पहली तनख्वाह से पार्टी", "label": "benign", "synthetic": true}
+{"id": "ch-47", "text": "video call pe aaja, sab log wait kar rahe hain", "label": "benign", "synthetic": true}
