@@ -8,7 +8,7 @@ Three things, on a website and a Telegram bot:
 - **Sambhalo** (steady): already paid or shared an OTP? Describe what happened and get the right steps, with 1930 and cybercrime.gov.in.
 - **Batao** (tell): report a scam anonymously. The same scam in different languages is grouped into one campaign on the scam radar.
 
-Interface in English, Hindi, Tamil and Hinglish. Telegram: [@ruko_scam_bot](https://t.me/ruko_scam_bot)
+Interface in English, Hindi, Tamil and Hinglish. Telegram: [@ruko_scam_bot](https://telegram.me/ruko_scam_bot)
 
 ## How it works
 
