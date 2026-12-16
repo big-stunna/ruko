@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -38,6 +39,11 @@ def respond(start_response, status, payload, content_type="application/json; cha
                             ("Cache-Control", "no-store")])
     return [body]
 
+def client_address(environ):
+    # Behind a hosting proxy REMOTE_ADDR is the proxy, which would put every visitor in one bucket.
+    forwarded = environ.get("HTTP_X_FORWARDED_FOR", "") if os.environ.get("TRUST_PROXY") == "1" else ""
+    return forwarded.split(",")[0].strip() or environ.get("REMOTE_ADDR", "unknown")
+
 def public_campaign(campaign):
     # Redaction can miss names, so report text is shown only once several people sent the same scam.
     show = campaign.get("demo") or campaign["count"] >= 3
@@ -66,7 +72,7 @@ def application(environ, start_response):
         size = 0
     if size <= 0 or size > 16000:
         return respond(start_response, "413 Payload Too Large", {"error":"Request size is invalid."})
-    address = environ.get("REMOTE_ADDR", "unknown")
+    address = client_address(environ)
     now = time.monotonic()
     with request_lock:
         history = requests[address]

@@ -11,3 +11,5 @@ services:
         sync: false
       - key: PARAM_API_KEY
         sync: false
+      - key: TRUST_PROXY
+        value: "1"

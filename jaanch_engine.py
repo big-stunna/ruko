@@ -153,6 +153,9 @@ class JaanchEngine:
             if tactic:
                 flags = flags + [tactic]
         service = SERVICES.get(best.get("claimed_service"))
+        # KSEB serves Kerala only: don't send someone in another state there.
+        if service and service["id"] == "kseb" and not re.search(r"kseb|kerala|കേരള|केरल", text, re.I):
+            service = None
         official_domain = service["official_domain"] if service else None
         official_match = bool(service and any(_is_official(url["host"], service["official_domain"]) for url in urls))
         if hard_flags:

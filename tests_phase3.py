@@ -137,5 +137,27 @@ class HTTPRouteAudit(unittest.TestCase):
         self.assertEqual(response["status"], "429 Too Many Requests")
 
 
+class KsebAndProxyTests(unittest.TestCase):
+    def test_kseb_only_suggested_for_kerala(self):
+        import jaanch_engine
+        row = {"label": "scam", "intent": "power_cut", "claimed_service": "kseb", "text": "x"}
+        class Client:
+            api_calls = 0
+            def embed(self, texts): return [[1.0]]
+        engine = jaanch_engine.JaanchEngine(client=Client())
+        engine.semantic = lambda vector: (0.9, 0.1, [(0.9, row)])
+        self.assertIsNone(engine.check("Your power will be cut tonight in Jaipur")["official_domain"])
+        self.assertEqual(engine.check("KSEB: your power will be cut tonight")["official_domain"], "kseb.in")
+
+    def test_client_address(self):
+        import os, server
+        from unittest.mock import patch
+        env = {"REMOTE_ADDR": "10.0.0.1", "HTTP_X_FORWARDED_FOR": "203.0.113.7, 10.0.0.1"}
+        with patch.dict(os.environ, {"TRUST_PROXY": ""}):
+            self.assertEqual(server.client_address(env), "10.0.0.1")
+        with patch.dict(os.environ, {"TRUST_PROXY": "1"}):
+            self.assertEqual(server.client_address(env), "203.0.113.7")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
