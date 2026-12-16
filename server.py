@@ -101,7 +101,7 @@ def main():
     host = "0.0.0.0"
     port = int(__import__("os").environ.get("PORT", "8000"))
     with make_server(host, port, application, server_class=ThreadedWSGIServer, handler_class=QuietHandler) as httpd:
-        print(f"Jaanch server listening on {host}:{port}", flush=True)
+        print(f"Ruko server listening on {host}:{port}", flush=True)
         httpd.serve_forever()
 
 if __name__ == "__main__":

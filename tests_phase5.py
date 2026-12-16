@@ -52,7 +52,7 @@ class TestTelegramBotPhase5(unittest.TestCase):
         self.assertEqual(len(actions), 1)
         self.assertEqual(actions[0]["method"], "sendMessage")
         payload = actions[0]["payload"]
-        self.assertIn("red flags found", payload["text"])
+        self.assertIn("🔴", payload["text"])
         self.assertIn("reply_markup", payload)
 
     def test_help_command_returns_inline_buttons(self) -> None:
@@ -108,7 +108,7 @@ class TestTelegramBotPhase5(unittest.TestCase):
         }
         actions = telegram_bot.handle_update(scam, engine=self.engine, client=self.client, seen_updates=self.seen)
         self.assertEqual(len(actions), 1)
-        self.assertIn("red flags found", actions[0]["payload"]["text"])
+        self.assertIn("🔴", actions[0]["payload"]["text"])
 
     def test_harmless_group_message_is_never_sent_to_the_api(self) -> None:
         update = {"update_id": 108, "message": {"chat": {"id": -100, "type": "group"}, "text": "dinner at 8?"}}
@@ -135,6 +135,73 @@ class TestTelegramBotPhase5(unittest.TestCase):
             self.assertEqual(len(actions), 1)
             self.assertIn("text messages", actions[0]["payload"]["text"])
         self.assertEqual(self.client.api_calls, 0)
+
+    def _say(self, uid, chat_id, text):
+        update = {"update_id": uid, "message": {"chat": {"id": chat_id, "type": "private"}, "text": text}}
+        return telegram_bot.handle_update(update, engine=self.engine, client=self.client, seen_updates=self.seen, chats=self.chats)
+
+    def _tap(self, uid, chat_id, data):
+        update = {"update_id": uid, "callback_query": {"id": "x", "data": data, "message": {"chat": {"id": chat_id}}}}
+        return telegram_bot.handle_update(update, engine=self.engine, client=self.client, seen_updates=self.seen, chats=self.chats)
+
+    def test_hindi_message_gets_hindi_reply_without_internal_ids(self) -> None:
+        self.chats = {}
+        text = self._say(301, 31, "अपना ओटीपी भेजें")[0]["payload"]["text"]
+        self.assertRegex(text, "[\u0900-\u097f]")
+        for raw in ("otp_or_pin_request", "asks_for_code", "Verdict:"):
+            self.assertNotIn(raw, text)
+
+    def test_chosen_language_sticks(self) -> None:
+        self.chats = {}
+        self._tap(302, 32, "lang:hinglish")
+        self.assertIn("Sambhlo", self._say(303, 32, "/help")[0]["payload"]["text"])
+        self.assertIn("Apne words", self._say(304, 32, "/help")[0]["payload"]["text"])
+
+    def test_free_text_after_help_goes_to_sambhlo(self) -> None:
+        self.chats = {}
+        self._say(305, 33, "/help")
+        called = []
+        original = madad.respond
+        def fake(text, language="en", client=None):
+            called.append(text)
+            return madad.respond_for_incident("otp_shared", language)
+        madad.respond = fake
+        try:
+            self._say(306, 33, "a man on the phone got my code")
+        finally:
+            madad.respond = original
+        self.assertEqual(called, ["a man on the phone got my code"])
+
+    def test_help_mode_ends_after_one_unmatched_message(self) -> None:
+        self.chats = {}
+        self._say(310, 35, "/help")
+        original = madad.respond
+        madad.respond = lambda text, language="en", client=None: {"status": "uncertain", "message": "not matched"}
+        try:
+            self._say(311, 35, "something odd happened")
+        finally:
+            madad.respond = original
+        self.assertIn("🔴", self._say(312, 35, "send your otp now")[0]["payload"]["text"])
+
+    def test_english_after_hindi_is_answered_in_english(self) -> None:
+        self.chats = {}
+        self._say(313, 36, "अपना ओटीपी भेजें")
+        self.assertNotRegex(self._say(314, 36, "send your otp now")[0]["payload"]["text"], "[\u0900-\u097f]")
+
+    def test_batao_button_reports_last_message_once(self) -> None:
+        self.chats = {}
+        self._say(307, 34, "send your otp now")
+        called = []
+        original = telegram_bot.nazar.add_report
+        telegram_bot.nazar.add_report = lambda text, client=None: called.append(text) or {"count": 2}
+        try:
+            first = self._tap(308, 34, "batao")
+            second = self._tap(309, 34, "batao")
+        finally:
+            telegram_bot.nazar.add_report = original
+        self.assertEqual(called, ["send your otp now"])
+        self.assertIn("2", first[1]["payload"]["text"])
+        self.assertIn("any more", second[1]["payload"]["text"])
 
 
 if __name__ == "__main__":
