@@ -109,7 +109,7 @@ class HTTPRouteAudit(unittest.TestCase):
         self.assertEqual(health["status"], "200 OK")
         page = self.request("GET", "/")
         self.assertEqual(page["status"], "200 OK")
-        self.assertIn(b"Check the message", page["body"])
+        self.assertIn(b"Not today,", page["body"])
         self.assertEqual(page["headers"]["X-Frame-Options"], "DENY")
         self.assertIn("default-src 'self'", page["headers"]["Content-Security-Policy"])
 

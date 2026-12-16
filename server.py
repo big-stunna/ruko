@@ -13,6 +13,7 @@ from jaanch_engine import JaanchEngine
 
 ROOT = Path(__file__).parent
 ENGINE = JaanchEngine()
+FONTS = {f"/fonts/anek-{script}.woff2" for script in ("latin", "devanagari", "tamil", "bangla", "gurmukhi", "gujarati", "odia", "telugu", "kannada", "malayalam")}
 WINDOW_SECONDS = 60
 MAX_REQUESTS_PER_WINDOW = 10
 requests: dict[str, deque[float]] = defaultdict(deque)
@@ -42,6 +43,8 @@ def application(environ, start_response):
             return respond(start_response, "200 OK", (ROOT / "web" / "index.html").read_bytes(), "text/html; charset=utf-8")
         except OSError:
             return respond(start_response, "500 Internal Server Error", {"error":"Website unavailable."})
+    if method == "GET" and path in FONTS:
+        return respond(start_response, "200 OK", (ROOT / "web" / path.lstrip("/")).read_bytes(), "font/woff2")
     if method == "GET" and path == "/health":
         return respond(start_response, "200 OK", {"status":"ok"})
     if method != "POST" or path != "/api/check":

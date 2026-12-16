@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f3f9">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}if(location.hash==='#check')document.documentElement.classList.add('to-app')</script>
+<title>Jaanch: check a suspicious message</title>
+<style>
+@font-face{font-family:Anek;src:url(/fonts/anek-bangla.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0980-09FE}
+@font-face{font-family:Anek;src:url(/fonts/anek-gurmukhi.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0A01-0A76}
+@font-face{font-family:Anek;src:url(/fonts/anek-gujarati.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0A81-0AFF}
+@font-face{font-family:Anek;src:url(/fonts/anek-odia.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0B01-0B77}
+@font-face{font-family:Anek;src:url(/fonts/anek-telugu.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0C00-0C7F}
+@font-face{font-family:Anek;src:url(/fonts/anek-kannada.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0C80-0CF3}
+@font-face{font-family:Anek;src:url(/fonts/anek-malayalam.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0D00-0D7F}
+@font-face{font-family:Anek;src:url(/fonts/anek-latin.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Anek;src:url(/fonts/anek-devanagari.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+20B9,U+A8E0-A8FF}
+@font-face{font-family:Anek;src:url(/fonts/anek-tamil.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0964-0965,U+0B82-0BFA}
+:root{color-scheme:light;
+  --ink:#12141c;--soft:#535a6b;--accent:#3b4bdb;
+  --glass:rgba(255,255,255,.55);--glass-hi:rgba(255,255,255,.78);--edge:rgba(255,255,255,.85);
+  --red:#98292f;--red-bg:rgba(255,226,226,.66);--red-mark:rgba(244,150,150,.42);
+  --green:#1e5c3c;--green-bg:rgba(218,242,227,.68);--amber:#704d07;--amber-bg:rgba(252,239,200,.7);
+  --ease:cubic-bezier(.22,1,.36,1);--slow:900ms;--mid:600ms;--fast:320ms;
+  interpolate-size:allow-keywords}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:400 17px/1.55 Anek,system-ui,sans-serif;background:#f1f3f9;-webkit-font-smoothing:antialiased}
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aura i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(70px);opacity:.62;animation:drift 34s ease-in-out infinite alternate}
+.aura i:nth-child(1){background:#c3cdfa;left:-18vmax;top:-22vmax}
+.aura i:nth-child(2){background:#bfeadf;right:-22vmax;top:2vmax;animation-delay:-12s}
+.aura i:nth-child(3){background:#f4d5e6;left:16vmax;bottom:-38vmax;animation-delay:-23s}
+@keyframes drift{to{transform:translate3d(7vmax,5vmax,0) scale(1.12)}}
+::selection{background:#d5dcff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:inherit;text-underline-offset:4px}
+.glass,.composer,.help,.chip,.verdict,.block,.again,details.step{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 #fff,0 18px 44px -28px rgba(40,50,110,.38)}
+
+header{display:flex;align-items:center;justify-content:space-between;width:min(1080px,100% - 28px);margin:0 auto;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:550}
+.brand svg{width:30px;height:30px}
+.help{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;transition:background var(--mid) var(--ease)}
+.help:hover{background:var(--glass-hi)}
+
+main{min-height:calc(100dvh - 80px);display:flex;flex-direction:column;width:min(700px,100% - 28px);margin:0 auto}
+.spacer{flex:1;transition:flex-grow var(--slow) var(--ease)}
+body.chatting .spacer{flex-grow:0}
+.hero{text-align:center;height:auto;overflow:clip;transition:height var(--slow) var(--ease),opacity var(--mid) var(--ease),filter var(--mid) var(--ease),visibility 0s}
+body.chatting .hero{height:0;opacity:0;filter:blur(8px);visibility:hidden;transition:height var(--slow) var(--ease),opacity var(--fast),filter var(--fast),visibility 0s linear var(--slow)}
+.orb{width:92px;height:92px;margin:0 auto 26px;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 32% 27%,#fff 0 7%,rgba(255,255,255,.5) 26%,transparent 52%),conic-gradient(from 210deg,#aab9f8,#aee4d6,#efc6de,#aab9f8);
+  box-shadow:inset 0 0 18px rgba(255,255,255,.9),0 24px 50px -18px rgba(70,85,190,.5);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.93)}50%{transform:scale(1.05)}}
+h1{margin:0;font-size:clamp(38px,6.4vw,62px);line-height:1.06;letter-spacing:-.032em;font-weight:500;text-wrap:balance;padding-bottom:4px}
+.lede{margin:14px auto 30px;color:var(--soft);font-size:19px;max-width:27em;text-wrap:balance}
+
+.thread{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows var(--slow) var(--ease),opacity var(--mid) var(--ease),visibility 0s linear var(--slow)}
+body.chatting .thread{grid-template-rows:1fr;opacity:1;visibility:visible;transition-delay:0s}
+.thread>div{min-height:0;overflow:hidden;margin:0 -12px;padding:0 12px}
+.sheet{display:flex;flex-direction:column;gap:12px;padding:10px 0 26px}
+.bubble{position:relative;align-self:flex-end;max-width:88%;background:var(--accent);color:#fff;border-radius:24px 24px 7px 24px;padding:13px 18px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow-y:auto;box-shadow:0 16px 34px -20px rgba(59,75,219,.75);margin-bottom:8px;animation:arrive var(--slow) var(--ease) both}
+@keyframes arrive{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.wait{display:flex;align-items:center;gap:13px;color:var(--soft);font-size:16px;animation:arrive var(--slow) var(--ease) both}
+.dots{display:flex;gap:6px;padding:16px 18px;border-radius:22px 22px 22px 7px}
+.dots b{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:dot 1.8s ease-in-out infinite}
+.dots b:nth-child(2){animation-delay:.22s}.dots b:nth-child(3){animation-delay:.44s}
+@keyframes dot{0%,100%{opacity:.25;transform:translateY(0)}45%{opacity:.9;transform:translateY(-4px)}}
+mark{color:inherit;border-radius:7px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(rgba(255,120,130,.55),rgba(255,120,130,.55)) left/0% 100% no-repeat;transition:background-size 1100ms var(--ease);transition-delay:calc(350ms + var(--i)*450ms)}
+.lit mark{background-size:100% 100%}
+
+.verdict,.block,details.step{border-radius:24px;padding:18px 20px;max-width:94%}
+.verdict{border-radius:24px 24px 24px 7px;color:var(--amber);background:var(--amber-bg)}
+.verdict.red{color:var(--red);background:var(--red-bg)}
+.verdict.official{color:var(--green);background:var(--green-bg)}
+.verdict h2{display:flex;gap:11px;align-items:center;margin:0 0 5px;font-size:23px;line-height:1.25;font-weight:550;text-wrap:balance}
+.verdict svg{width:32px;height:34px;flex:none}
+.verdict svg *{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1400ms var(--ease) 500ms}
+.lit .verdict svg *{stroke-dashoffset:0}
+.verdict p{margin:0;color:var(--ink);text-wrap:pretty}
+.block h3{margin:0 0 11px;font-size:16px;font-weight:550;color:var(--soft)}
+.signs{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.signs li{display:flex;gap:12px;align-items:baseline}
+.signs li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);opacity:.65;flex:none}
+.compare{display:grid;gap:8px}
+.compare div{display:grid;gap:1px;padding:12px 15px;border-radius:16px}
+.compare small{font-size:14px}
+.compare b{font-weight:550;font-size:19px;overflow-wrap:anywhere}
+.theirs{background:var(--red-bg);color:var(--red)}
+.theirs b{text-decoration:line-through;text-decoration-thickness:1px}
+.real{background:var(--green-bg);color:var(--green)}
+.source{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 -10px;color:var(--accent);font-size:15px}
+.urgent{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.urgent span{flex:1 1 230px}
+.call{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;transition:transform var(--fast) var(--ease)}
+.call:hover{transform:translateY(-1px)}
+details.step{padding:4px 20px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:15px;color:var(--soft)}
+details::details-content{height:0;overflow:clip;transition:height var(--mid) var(--ease),content-visibility var(--mid) allow-discrete}
+details[open]::details-content{height:auto}
+.match{padding:10px 0;font-size:15px;overflow-wrap:anywhere}
+.match small{display:block;color:var(--soft)}
+.again{min-height:46px;padding:0 20px;border-radius:99px;font-size:15px;transition:background var(--mid) var(--ease)}
+.again:hover{background:var(--glass-hi)}
+.step{opacity:0;transform:translateY(12px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease);transition-delay:calc(var(--n)*260ms)}
+.lit .step{opacity:1;transform:none}
+
+button{font:inherit;color:inherit;cursor:pointer}
+.composer{border-radius:30px;padding:8px;transition:background var(--mid) var(--ease),box-shadow var(--mid) var(--ease)}
+.composer:focus-within{background:var(--glass-hi);box-shadow:inset 0 1px 0 #fff,0 24px 60px -26px rgba(59,75,219,.45)}
+textarea{display:block;width:100%;min-height:92px;max-height:240px;resize:none;field-sizing:content;border:0;padding:14px 16px 8px;background:transparent;color:var(--ink);font:inherit;font-size:18px;caret-color:var(--accent);outline:none}
+body.chatting textarea{min-height:52px}
+textarea::placeholder{color:#5c6375}
+.row{display:flex;align-items:center;gap:10px}
+select{min-height:44px;border:0;border-radius:99px;background:rgba(255,255,255,.65);color:var(--ink);font:inherit;font-size:15px;padding:0 12px;cursor:pointer}
+.count{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto}
+.go{width:48px;height:48px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background var(--mid) var(--ease),transform var(--fast) var(--ease),opacity var(--mid)}
+.go:hover{background:var(--accent)}
+.go:active,.chip:active{transform:scale(.95)}
+.go:disabled{opacity:.4;cursor:default}
+.go svg{width:22px;height:22px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.chip{min-height:44px;padding:0 15px;border-radius:99px;font-size:15px;color:var(--soft);transition:background var(--mid) var(--ease),color var(--mid),transform var(--fast) var(--ease)}
+.chip:hover{background:var(--glass-hi);color:var(--ink);transform:translateY(-2px)}
+.privacy{margin:18px auto 0;font-size:13.5px;color:var(--soft);text-align:center;max-width:42em;text-wrap:balance}
+footer{width:min(700px,100% - 28px);margin:0 auto;padding:24px 0;font-size:13.5px;color:var(--soft);text-align:center}
+footer p{margin:0;text-wrap:balance}
+@media(max-width:600px){.count{display:none}.row .go{margin-left:auto}.verdict,.block,details.step{max-width:100%}.lede{font-size:17px}}
+@media(prefers-reduced-transparency:reduce){.glass,.composer,.help,.chip,.verdict,.block,.again,details.step{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,details::details-content{animation:none!important;transition-duration:1ms!important;transition-delay:0s!important}.step{transform:none}}
+
+.more{width:min(900px,100% - 28px);margin:0 auto;padding:40px 0 30px}
+body.chatting .more{display:none}
+.more section{padding:64px 0}
+.more h2{margin:0 0 28px;text-align:center;font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:-.025em;line-height:1.15;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{padding:24px;border-radius:26px}
+.tile b{display:block;font-size:21px;font-weight:550;margin-bottom:6px}
+.tile span{color:var(--soft)}
+.never{display:grid;gap:12px;max-width:620px;margin:0 auto}
+.never p{margin:0;padding:18px 22px;border-radius:22px;font-size:19px}
+.rv{opacity:0;transform:translateY(34px) scale(.97);filter:blur(10px);transition:opacity 1100ms var(--ease),transform 1100ms var(--ease),filter 1100ms var(--ease);transition-delay:calc(var(--d,0)*140ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:700px){.tiles{grid-template-columns:minmax(0,1fr)}.more section{padding:44px 0}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}}
+
+.theme{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0}
+.theme svg{width:20px;height:20px}
+.theme .sun,[data-theme=dark] .theme .moon{display:none}
+[data-theme=dark] .theme .sun{display:block}
+.actions{display:flex;gap:10px}
+.brand{color:inherit;text-decoration:none}
+body,.help,.chip,.composer,.glass,.phone,.screen,.mini{transition-property:background-color,color,border-color,box-shadow,transform;transition-duration:var(--mid)}
+
+.home{min-height:calc(100dvh - 82px);width:min(1120px,100% - 40px);margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;overflow-x:clip}
+body:not(.app) main,body:not(.app) main+*{}
+body:not(.app) main{display:none}
+body.app .home,body.app .more{display:none}
+body.app main{animation:page var(--slow) var(--ease) both}
+@keyframes page{from{opacity:0;filter:blur(8px)}}
+.pitch h1{font-size:clamp(46px,6.6vw,84px);line-height:1;letter-spacing:-.038em}
+.pitch p{margin:22px 0 32px;font-size:21px;color:var(--soft);max-width:25em;text-wrap:balance}
+.pitch>*{animation:rise 1100ms var(--ease) both}
+.pitch>p{animation-delay:140ms}.pitch>.cta{animation-delay:280ms}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+.cta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;text-decoration:none;font-weight:500;transition:transform var(--fast) var(--ease),background var(--mid) var(--ease)}
+.cta a:first-child{background:var(--btn);color:var(--btn-ink)}
+.cta a:hover{transform:translateY(-2px)}
+.stagebox{display:flex;justify-content:center;padding:28px 0}
+.phone{position:relative;width:min(340px,78vw);aspect-ratio:340/700;border-radius:56px;border:9px solid var(--bezel);background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:0 60px 110px -42px rgba(43,55,138,.75),0 0 0 1px var(--edge);transform:rotate(-3deg);animation:glide 1500ms var(--ease) 250ms both}
+@keyframes glide{from{transform:translateX(70vw) rotate(12deg);opacity:0}}
+.island{position:absolute;top:13px;left:50%;width:98px;height:28px;margin-left:-49px;border-radius:99px;background:var(--bezel)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:30% 22px 0;text-align:center}
+.screen .orb{width:96px;height:96px;margin:0 0 26px}
+.morph{height:112px;width:100%;display:grid;place-items:center}
+.morph span{display:block;max-width:100%;font-size:29px;line-height:1.3;font-weight:500;text-wrap:balance;transition:opacity 650ms var(--ease),filter 650ms var(--ease),transform 650ms var(--ease)}
+.morph span.out{opacity:0;filter:blur(12px);transform:scale(.94)}
+.langname{margin-top:8px;font-size:14px;color:var(--soft);transition:opacity 650ms var(--ease)}
+.langname.out{opacity:0}
+.mini{position:absolute;left:15px;right:15px;bottom:22px;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;border-radius:99px;background:var(--glass-hi);color:var(--soft);font-size:15px;text-decoration:none}
+.mini i{width:38px;height:38px;border-radius:50%;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center}
+.mini svg{width:19px;height:19px}
+
+:root{--btn:#12141c;--btn-ink:#fff;--bezel:#101218}
+[data-theme=dark]{color-scheme:dark;
+  --ink:#eef0f8;--soft:#b9bfd3;--accent:#6b7cf5;
+  --glass:rgba(255,255,255,.075);--glass-hi:rgba(255,255,255,.13);--edge:rgba(255,255,255,.14);
+  --red:#ffb3b7;--red-bg:rgba(226,92,104,.19);
+  --green:#a4e6c2;--green-bg:rgba(70,180,125,.17);--amber:#f2d58e;--amber-bg:rgba(220,175,70,.16);
+  --btn:#eef0f8;--btn-ink:#1b2030;--bezel:#0f121c}
+[data-theme=dark] body{background:#242a3b}
+[data-theme=dark] .aura i{opacity:.3}
+[data-theme=dark] .aura i:nth-child(1){background:#5566c8}
+[data-theme=dark] .aura i:nth-child(2){background:#2f8f86}
+[data-theme=dark] .aura i:nth-child(3){background:#8d5f9a}
+[data-theme=dark] :is(.glass,.composer,.help,.chip,.verdict,.block,.again,details.step){box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 44px -28px rgba(0,0,0,.6)}
+[data-theme=dark] select{background:#343c53}
+[data-theme=dark] textarea::placeholder{color:#aab1c6}
+[data-theme=dark] .go,[data-theme=dark] .call{background:var(--btn);color:var(--btn-ink)}
+[data-theme=dark] .source{color:#aab7ff}
+[data-theme=dark] .bubble{background:#4a5bdc}
+[data-theme=dark] ::selection{background:#4a5bdc}
+
+@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr);text-align:center;gap:10px;padding-top:26px}.pitch p{margin-inline:auto}.cta{justify-content:center}.phone{width:min(300px,76vw)}header a.help{display:none}}
+@media(prefers-reduced-motion:reduce){.phone{transform:rotate(-3deg)}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<header>
+  <a class="brand" href="#">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#3b4bdb"/><path d="M10 17.5l4.6 4.6L24.5 12.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Jaanch
+  </a>
+  <div class="actions">
+    <a class="help" href="tel:1930">Lost money? Call 1930</a>
+    <button type="button" class="help theme" id="theme" aria-label="Switch between light and dark">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+    </button>
+  </div>
+</header>
+<div class="home">
+  <div class="pitch">
+    <h1>Not today,<br>scammer.</h1>
+    <p>Got a message that feels off? Paste it in. We'll tell you what's wrong with it, before you tap or pay.</p>
+    <div class="cta"><a href="#check">Check a message</a><a href="tel:1930">Lost money? Call 1930</a></div>
+  </div>
+  <div class="stagebox">
+    <div class="phone">
+      <div class="island"></div>
+      <div class="screen">
+        <div class="orb" aria-hidden="true"></div>
+        <div class="morph"><span id="morph">Got a weird message?</span></div>
+        <div class="langname" id="langname">English</div>
+        <a class="mini" href="#check">Paste it here<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+<main>
+  <div class="spacer"></div>
+  <div class="hero">
+    <div class="orb" aria-hidden="true"></div>
+    <h1>Show me the message.</h1>
+    <p class="lede">Paste what scared you. We'll look at it together, before you tap or pay anything.</p>
+  </div>
+  <div class="thread"><div><div class="sheet" id="sheet" aria-live="polite"></div></div></div>
+  <form id="form" class="composer">
+    <textarea id="message" aria-label="Message text" maxlength="2000" placeholder="Paste an SMS, WhatsApp or email" required></textarea>
+    <div class="row">
+      <select id="language" aria-label="Answer language">
+        <option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option><option value="hinglish">Hinglish</option>
+      </select>
+      <span class="count" id="count">0 / 2000</span>
+      <button class="go" id="go" aria-label="Check this message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    </div>
+  </form>
+  <div class="chips" id="chips">
+    <button type="button" class="chip" data-lang="hi" data-text="आपकी बिजली आज रात काट दी जाएगी। तुरंत https://bijli-update.example पर जाएं और ओटीपी भेजें।">Power cut threat, Hindi</button>
+    <button type="button" class="chip" data-lang="ta" data-text="உங்கள் மின்சாரம் இன்று இரவு துண்டிக்கப்படும். https://eb-verify.example இல் உடனே OTP அனுப்பவும்.">Power cut threat, Tamil</button>
+    <button type="button" class="chip" data-lang="en" data-text="Your electricity bill was paid; this is the receipt. View it at https://www.kseb.in/bill.">Bill receipt, English</button>
+    <button type="button" class="chip" data-lang="hinglish" data-text="yaar subah se hamari gali mein network nahi aa raha">Normal chat, Hinglish</button>
+  </div>
+  <p class="privacy">Your message is sent to BharatGen's Param 2 to be compared with known examples. Remove any real OTP, PIN or password first. We never open the links in it.</p>
+  <div class="spacer"></div>
+</main>
+<div class="more">
+  <section>
+    <h2 class="rv">How it works</h2>
+    <div class="tiles">
+      <div class="glass tile rv"><b>Paste it</b><span>Any SMS, WhatsApp or email, in the words it came in.</span></div>
+      <div class="glass tile rv" style="--d:1"><b>We read it</b><span>Param 2 compares its meaning with known examples, and we check its links and numbers.</span></div>
+      <div class="glass tile rv" style="--d:2"><b>You decide</b><span>You see what looked wrong and where the official website is.</span></div>
+    </div>
+  </section>
+  <section>
+    <h2 class="rv">Three things worth remembering</h2>
+    <div class="never">
+      <p class="glass rv">Nobody real needs your OTP or PIN.</p>
+      <p class="glass rv">You never have to install an app to keep your electricity on.</p>
+      <p class="glass rv">If a message rushes you, that's your cue to slow down.</p>
+    </div>
+  </section>
+</div>
+<footer><p>Jaanch points out warning signs. It can't promise a message is safe or prove who sent it. Examples are made up.</p></footer>
+
+<script>
+const T={
+ en:{wait:"Reading it with you. This takes a few seconds.",
+  h:{red:"Let's not reply to this one",official:"The link matches the official website",unknown:"We can't be sure about this one"},
+  signs:"What we noticed",compare:"Where to go instead",where:"Who to contact",theirs:"The message sends you to",real:"The official website",source:"See the official source",
+  urgent:"Already paid or shared an OTP? It's not your fault, and acting now helps.",call:"Call 1930",again:"Check another message",similar:"Similar examples we compared it with",
+  f:{otp_or_pin_request:"It asks for your OTP or PIN. No real office needs that.",apk_install_request:"It wants you to install an app.",upi_transfer_request:"It asks you to send money over UPI.",personal_mobile_number:"It gives a personal mobile number to contact.",domain_not_allowlisted:"The link is not one of the official websites we know.",lookalike_domain:"The link is made to look like an official website.",punycode_domain:"The link uses disguised letters.",shortened_link:"The link is shortened, so you can't see where it goes."}},
+ hi:{wait:"हम इसे आपके साथ पढ़ रहे हैं। कुछ सेकंड लगेंगे।",
+  h:{red:"इसका जवाब न दें",official:"लिंक आधिकारिक वेबसाइट से मेल खाता है",unknown:"हम इसके बारे में पक्का नहीं कह सकते"},
+  signs:"हमने क्या देखा",compare:"इसकी जगह यहाँ जाएँ",where:"किससे संपर्क करें",theirs:"संदेश आपको यहाँ भेज रहा है",real:"आधिकारिक वेबसाइट",source:"आधिकारिक स्रोत देखें",
+  urgent:"पैसे भेज दिए या OTP बता दिया? इसमें आपकी गलती नहीं है, और अभी कदम उठाने से मदद मिलेगी।",call:"1930 पर कॉल करें",again:"दूसरा संदेश जाँचें",similar:"मिलते-जुलते उदाहरण",
+  f:{otp_or_pin_request:"यह आपका OTP या PIN माँग रहा है। किसी असली दफ़्तर को यह नहीं चाहिए।",apk_install_request:"यह आपसे ऐप इंस्टॉल करवाना चाहता है।",upi_transfer_request:"यह UPI से पैसे भेजने को कह रहा है।",personal_mobile_number:"इसमें संपर्क के लिए निजी मोबाइल नंबर है।",domain_not_allowlisted:"यह लिंक हमारी जानी हुई आधिकारिक वेबसाइटों में नहीं है।",lookalike_domain:"यह लिंक आधिकारिक वेबसाइट जैसा दिखने के लिए बना है।",punycode_domain:"इस लिंक में छलावे वाले अक्षर हैं।",shortened_link:"लिंक छोटा किया गया है, इसलिए पता नहीं चलता यह कहाँ जाता है।"}},
+ ta:{wait:"உங்களுடன் சேர்ந்து படிக்கிறோம். சில விநாடிகள் ஆகும்.",
+  h:{red:"இதற்குப் பதிலளிக்க வேண்டாம்",official:"இணைப்பு அதிகாரப்பூர்வ தளத்துடன் பொருந்துகிறது",unknown:"இதைப் பற்றி உறுதியாகச் சொல்ல முடியவில்லை"},
+  signs:"நாங்கள் கவனித்தவை",compare:"இதற்குப் பதிலாக இங்கே செல்லுங்கள்",where:"யாரைத் தொடர்புகொள்வது",theirs:"செய்தி உங்களை அனுப்பும் இடம்",real:"அதிகாரப்பூர்வ இணையதளம்",source:"அதிகாரப்பூர்வ மூலத்தைப் பார்க்க",
+  urgent:"பணம் அனுப்பிவிட்டீர்களா அல்லது OTP சொல்லிவிட்டீர்களா? அது உங்கள் தவறு அல்ல. இப்போதே செயல்படுவது உதவும்.",call:"1930 ஐ அழைக்க",again:"மற்றொரு செய்தியைச் சரிபார்க்க",similar:"ஒத்த எடுத்துக்காட்டுகள்",
+  f:{otp_or_pin_request:"இது உங்கள் OTP அல்லது PIN கேட்கிறது. உண்மையான அலுவலகம் இதைக் கேட்காது.",apk_install_request:"இது ஒரு செயலியை நிறுவச் சொல்கிறது.",upi_transfer_request:"இது UPI மூலம் பணம் அனுப்பச் சொல்கிறது.",personal_mobile_number:"இதில் தனிப்பட்ட கைபேசி எண் உள்ளது.",domain_not_allowlisted:"இந்த இணைப்பு எங்களுக்குத் தெரிந்த அதிகாரப்பூர்வ தளங்களில் இல்லை.",lookalike_domain:"இந்த இணைப்பு அதிகாரப்பூர்வ தளம் போலத் தோன்றும்படி உள்ளது.",punycode_domain:"இந்த இணைப்பில் மாறுவேட எழுத்துகள் உள்ளன.",shortened_link:"இணைப்பு சுருக்கப்பட்டுள்ளதால் அது எங்கே செல்கிறது என்று தெரியாது."}},
+ hinglish:{wait:"Aapke saath padh rahe hain. Bas kuch second.",
+  h:{red:"Iska reply mat kijiye",official:"Link official website se match karta hai",unknown:"Iske baare mein hum pakka nahi keh sakte"},
+  signs:"Humne kya notice kiya",compare:"Iski jagah yahan jaaiye",where:"Kisse contact karein",theirs:"Message aapko yahan bhej raha hai",real:"Official website",source:"Official source dekhein",
+  urgent:"Paise bhej diye ya OTP bata diya? Aapki galti nahi hai, aur abhi action lene se help milegi.",call:"1930 call karein",again:"Doosra message check karein",similar:"Milte-julte examples",
+  f:{otp_or_pin_request:"Yeh aapka OTP ya PIN maang raha hai. Kisi asli office ko yeh nahi chahiye.",apk_install_request:"Yeh aapse app install karwana chahta hai.",upi_transfer_request:"Yeh UPI se paise bhejne ko bol raha hai.",personal_mobile_number:"Isme contact ke liye personal mobile number hai.",domain_not_allowlisted:"Yeh link humari pata official websites mein nahi hai.",lookalike_domain:"Yeh link official website jaisa dikhne ke liye bana hai.",punycode_domain:"Is link mein disguised letters hain.",shortened_link:"Link short kiya hua hai, to pata nahi yeh kahan jaata hai."}}
+};
+const icons={
+ red:'<path d="M20 4l15 6v10c0 9-6 15-15 19C11 35 5 29 5 20V10z"/><path d="M20 13v9M20 28.5v.2"/>',
+ official:'<circle cx="20" cy="20" r="15.5"/><path d="M12.5 20.5l5 5L28 15"/>',
+ unknown:'<circle cx="20" cy="20" r="15.5"/><path d="M15 16c1-7 11-6 10 0-.6 3-5 3.500-5 7M20 29v.2"/>'
+};
+const $=id=>document.getElementById(id);
+const form=$('form'),input=$('message'),go=$('go'),sheet=$('sheet'),lang=$('language');
+let ctrl=null;
+function el(parent,tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
+function chatting(on){document.body.classList.toggle('chatting',on)}
+function count(){$('count').textContent=input.value.length+' / 2000'}
+
+
+function bubble(parent,text,needles){
+  const b=el(parent,'div','bubble');b.dir='auto';
+  const spans=[];
+  for(const n of needles){if(!n)continue;const at=text.indexOf(n);if(at>=0&&!spans.some(s=>at<s[1]&&at+n.length>s[0]))spans.push([at,at+n.length])}
+  spans.sort((a,b)=>a[0]-b[0]);
+  let p=0;
+  spans.forEach(([s,e],i)=>{b.append(text.slice(p,s));el(b,'mark','',text.slice(s,e)).style.setProperty('--i',i);p=e});
+  b.append(text.slice(p));
+}
+function render(data,text,t){
+  sheet.className='sheet';sheet.replaceChildren();
+  const state=data.verdict==='red flags found'?'red':data.verdict==='matches official channels'?'official':'unknown';
+  bubble(sheet,text,state==='red'?[...(data.urls||[]).map(u=>u.raw),...(data.phone_numbers||[]),...(data.upi_ids||[])]:[]);
+  let n=2;const step=(tag,cls)=>{const e=el(sheet,tag,cls+' step');e.style.setProperty('--n',n++);return e};
+  const v=step('div','verdict '+state);
+  const h=el(v,'h2');h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 40 43" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[state]+'</svg>');
+  el(h,'span','',t.h[state]);el(v,'p','',data.message);
+  if(data.red_flags?.length){const b=step('div','block');el(b,'h3','',t.signs);const ul=el(b,'ul','signs');data.red_flags.forEach(f=>el(ul,'li','',t.f[f]||f.replaceAll('_',' ')))}
+  if(data.official_domain){const b=step('div','block');el(b,'h3','',state==='red'?t.compare:t.where);const c=el(b,'div','compare');
+    if(state==='red'&&data.urls?.length){const d=el(c,'div','theirs');el(d,'small','',t.theirs);el(d,'b','',data.urls.map(u=>u.host).join(', '))}
+    const r=el(c,'div','real');el(r,'small','',t.real+(data.claimed_service?' ('+data.claimed_service+')':''));el(r,'b','',data.official_domain);
+    if(data.official_channel)el(r,'span','',data.official_channel);
+    if(/^https:\/\//i.test(data.source_url||'')){const a=el(b,'a','source',t.source);a.href=data.source_url;a.target='_blank';a.rel='noopener noreferrer'}}
+  if(state!=='official'){const u=step('div','block urgent');el(u,'span','',t.urgent);const a=el(u,'a','call',t.call);a.href='tel:1930'}
+  if(data.top_matches?.length){const d=step('details','');el(d,'summary','',t.similar);data.top_matches.forEach(m=>{const r=el(d,'div','match',m.example);el(r,'small','',m.label+', similarity '+m.score)})}
+  const again=el(step('div',''),'button','again',t.again);again.type='button';
+  again.onclick=()=>{input.value='';count();ctrl?.abort();chatting(false);window.scrollTo({top:0,behavior:'smooth'});input.focus({preventScroll:true})};
+  sheet.getBoundingClientRect();
+  requestAnimationFrame(()=>sheet.classList.add('lit'));
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=input.value.trim();if(!text){input.focus();return}
+  ctrl?.abort();ctrl=new AbortController();
+  const t=T[lang.value]||T.en;
+  go.disabled=true;
+  sheet.className='sheet scanning';sheet.replaceChildren();
+  bubble(sheet,text,[]);
+  const w=el(sheet,'div','wait');const d=el(w,'span','dots glass');el(d,'b');el(d,'b');el(d,'b');el(w,'span','',t.wait);
+  chatting(true);input.value='';count();window.scrollTo({top:0,behavior:'smooth'});
+  try{
+    const res=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,language:lang.value}),signal:ctrl.signal});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok||!data.verdict)throw new Error(data.error||'The check could not be completed. Please try again in a moment.');
+    render(data,text,t);
+  }catch(err){
+    if(err.name==='AbortError')return;
+    input.value=text;count();sheet.className='sheet lit';sheet.replaceChildren();bubble(sheet,text,[]);
+    const v=el(sheet,'div','verdict');el(el(v,'h2'),'span','',"We couldn't check this just now");
+    el(v,'p','',(err instanceof TypeError?"We couldn't reach the checker. Check your internet and try again.":err.message)+" Until then, don't tap links or share codes from the message.");
+    const u=el(sheet,'div','block urgent');el(u,'span','',t.urgent);const a=el(u,'a','call',t.call);a.href='tel:1930';
+  }finally{go.disabled=false}
+});
+input.addEventListener('input',count);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||go.disabled)return;input.value=c.dataset.text;lang.value=c.dataset.lang;count();form.requestSubmit()});
+
+const route=()=>{const app=location.hash==='#check';document.body.classList.toggle('app',app);window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+$('theme').onclick=()=>{const d=document.documentElement.dataset,t=d.theme==='dark'?'light':'dark';d.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+const hellos=[['English','Got a weird message?'],['हिन्दी','कोई अजीब मैसेज आया?'],['தமிழ்','சந்தேகமான செய்தியா?'],['বাংলা','অদ্ভুত মেসেজ এসেছে?'],['తెలుగు','వింత మెసేజ్ వచ్చిందా?'],['मराठी','विचित्र मेसेज आला?'],['ગુજરાતી','અજીબ મેસેજ આવ્યો?'],['ಕನ್ನಡ','ವಿಚಿತ್ರ ಮೆಸೇಜ್ ಬಂತೆ?'],['മലയാളം','സംശയമുള്ള മെസേജ്?'],['ਪੰਜਾਬੀ','ਅਜੀਬ ਮੈਸੇਜ ਆਇਆ?'],['ଓଡ଼ିଆ','ଅଜବ ମେସେଜ ଆସିଛି?']];
+const morph=$('morph'),langname=$('langname');let hi=0;
+function setHello(i){morph.textContent=hellos[i][1];langname.textContent=hellos[i][0];
+  let px=29;morph.style.fontSize=px+'px';
+  while(px>21&&(morph.scrollHeight>morph.parentElement.clientHeight||morph.scrollWidth>morph.clientWidth+1))morph.style.fontSize=(--px)+'px';
+  return morph.scrollHeight<=morph.parentElement.clientHeight&&morph.scrollWidth<=morph.clientWidth+1}
+setInterval(()=>{if(document.hidden||document.body.classList.contains('app'))return;
+  morph.classList.add('out');langname.classList.add('out');
+  setTimeout(()=>{for(let n=0;n<hellos.length;n++){hi=(hi+1)%hellos.length;if(setHello(hi))break}
+    morph.classList.remove('out');langname.classList.remove('out')},650)},2800);
+</script>
+</body>
+</html>
