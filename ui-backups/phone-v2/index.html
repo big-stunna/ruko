@@ -290,7 +290,7 @@ satark rahiye.</h1>
       <div class="island"></div>
       <div class="screen">
         <div class="orb" aria-hidden="true"></div>
-        <div class="morph"><span id="morph">Pehle sochiye, phir click kijiye.</span></div>
+        <div class="morph"><span id="morph">Ruko zara, sabar karo.</span></div>
         <div class="langname" id="langname">Hinglish</div>
         <a class="mini" href="#check"><span class="minitext">Paste it here</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i></a>
       </div>
@@ -519,7 +519,7 @@ async function loadRadar(){
 const route=()=>{const app=location.hash==='#check',rad=location.hash==='#radar';document.body.classList.toggle('radar-on',rad);if(rad)loadRadar();document.body.classList.toggle('app',app);window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 $('theme').onclick=()=>{const d=document.documentElement.dataset,t=d.theme==='dark'?'light':'dark';d.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
-const hellos=[['Hinglish','Pehle sochiye, phir click kijiye.'],['हिन्दी','पहले सोचिए, फिर क्लिक कीजिए।'],['English','Think first, click later.'],['தமிழ்','முதலில் யோசி, பிறகு கிளிக்.'],['বাংলা','আগে ভাবুন, তারপর ক্লিক।'],['తెలుగు','ముందు ఆలోచించండి, తర్వాత క్లిక్.'],['मराठी','आधी विचार, मग क्लिक.'],['ગુજરાતી','પહેલા વિચારો, પછી ક્લિક.'],['ಕನ್ನಡ','ಮೊದಲು ಯೋಚಿಸಿ, ನಂತರ ಕ್ಲಿಕ್.'],['മലയാളം','ആദ്യം ആലോചിക്കൂ, പിന്നെ ക്ലിക്ക്.'],['ਪੰਜਾਬੀ','ਪਹਿਲਾਂ ਸੋਚੋ, ਫਿਰ ਕਲਿੱਕ।'],['ଓଡ଼ିଆ','ଆଗ ଭାବନ୍ତୁ, ପରେ କ୍ଲିକ।']];
+const hellos=[['Hinglish','Ruko zara, sabar karo.'],['हिन्दी','रुको ज़रा, सब्र करो।'],['English','Wait a second. Be patient.'],['தமிழ்','கொஞ்சம் நில், பொறுமையா இரு.'],['বাংলা','একটু থামো, সবুর করো।'],['తెలుగు','కాస్త ఆగు, ఓపిక పట్టు.'],['मराठी','जरा थांब, धीर धर.'],['ગુજરાતી','જરા થોભો, ધીરજ રાખો.'],['ಕನ್ನಡ','ಸ್ವಲ್ಪ ನಿಲ್ಲು, ತಾಳ್ಮೆ ಇರಲಿ.'],['മലയാളം','ഒന്ന് നിൽക്കൂ, ക്ഷമിക്കൂ.'],['ਪੰਜਾਬੀ','ਰੁਕੋ ਜ਼ਰਾ, ਸਬਰ ਕਰੋ।'],['ଓଡ଼ିଆ','ଟିକେ ରୁହ, ଧୈର୍ଯ୍ୟ ଧର।']];
 const morph=$('morph'),langname=$('langname');let hi=0;
 function setHello(i){morph.textContent=hellos[i][1];langname.textContent=hellos[i][0];
   let px=29;morph.style.fontSize=px+'px';
