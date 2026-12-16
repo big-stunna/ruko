@@ -29,6 +29,7 @@ final = read_jsonl("final.jsonl")
 heldout = tuning + final
 services = json.loads((DATA / "services.json").read_text())
 incidents = json.loads((DATA / "incidents.json").read_text())
+vectors = json.loads((DATA / "corpus_vectors.json").read_text())
 
 assert len(services) >= 15 and len({s["id"] for s in services}) == len(services)
 for service in services:
@@ -36,6 +37,8 @@ for service in services:
     assert urlparse(service["source_url"]).scheme == "https", f"non-HTTPS source: {service['id']}"
     assert service["official_channel"] is None or service["official_channel"], f"bad channel: {service['id']}"
 service_ids = {s["id"] for s in services}
+assert set(vectors) == {r["id"] for r in corpus}, "corpus vector IDs do not match corpus examples"
+assert all(len(vector) == 2048 for vector in vectors.values()), "expected 2048 dimensions for each corpus vector"
 for row in corpus + heldout:
     assert row["claimed_service"] is None or row["claimed_service"] in service_ids, f"unknown service in {row['id']}"
 assert len(incidents) >= 10 and len({i["id"] for i in incidents}) == len(incidents)
@@ -53,6 +56,7 @@ for eval_row in heldout:
 print(f"counts: corpus={len(corpus)} tuning={len(tuning)} final={len(final)} heldout={len(heldout)}")
 print(f"language_counts: { {lang: sum(r['language']==lang for r in corpus) for lang in sorted(LANGS)} }")
 print(f"incident_types={len(incidents)} services={len(services)}")
+print(f"precomputed_vectors={len(vectors)} dimensions=2048")
 print("official_channels_for_spot_check:")
 for s in services:
     print(f"  {s['id']}: {s['official_domain']} | {s['official_channel'] or 'no number listed'} | {s['source_url']}")

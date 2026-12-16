@@ -70,7 +70,7 @@ class Param2Client:
                     # Avoid logging provider bodies or URLs, which could contain credentials.
                     error.read()
                     print(f"Param 2 HTTP error: status={error.code}, reason={error.reason}")
-                    if error.code < 500 or attempt == self.retries:
+                    if (error.code not in (408, 429) and error.code < 500) or attempt == self.retries:
                         raise RuntimeError(f"Param 2 request rejected with HTTP {error.code}") from None
                     time.sleep(0.5 * (2 ** attempt))
                 except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
