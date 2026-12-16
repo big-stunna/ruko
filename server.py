@@ -9,6 +9,7 @@ from threading import Lock
 from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
 from socketserver import ThreadingMixIn
 
+import madad
 from jaanch_engine import JaanchEngine
 
 ROOT = Path(__file__).parent
@@ -47,7 +48,7 @@ def application(environ, start_response):
         return respond(start_response, "200 OK", (ROOT / "web" / path.lstrip("/")).read_bytes(), "font/woff2")
     if method == "GET" and path == "/health":
         return respond(start_response, "200 OK", {"status":"ok"})
-    if method != "POST" or path != "/api/check":
+    if method != "POST" or path not in ("/api/check", "/api/help"):
         return respond(start_response, "404 Not Found", {"error":"Not found."})
     try:
         size = int(environ.get("CONTENT_LENGTH") or "0")
@@ -68,7 +69,13 @@ def application(environ, start_response):
         payload = json.loads(environ["wsgi.input"].read(size))
         if not isinstance(payload, dict):
             raise ValueError("Expected an object.")
-        result = ENGINE.check(payload.get("text"), payload.get("language", "en"))
+        language = payload.get("language", "en")
+        if path == "/api/check":
+            result = ENGINE.check(payload.get("text"), language)
+        elif payload.get("incident_id"):
+            result = madad.respond_for_incident(str(payload["incident_id"]), language)
+        else:
+            result = madad.respond(payload.get("text"), language, client=ENGINE.client)
         return respond(start_response, "200 OK", result)
     except json.JSONDecodeError:
         return respond(start_response, "400 Bad Request", {"error":"Request body must be valid JSON."})
