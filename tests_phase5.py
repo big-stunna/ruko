@@ -154,7 +154,7 @@ class TestTelegramBotPhase5(unittest.TestCase):
     def test_chosen_language_sticks(self) -> None:
         self.chats = {}
         self._tap(302, 32, "lang:hinglish")
-        self.assertIn("Sambhlo", self._say(303, 32, "/help")[0]["payload"]["text"])
+        self.assertIn("Sambhalo", self._say(303, 32, "/help")[0]["payload"]["text"])
         self.assertIn("Apne words", self._say(304, 32, "/help")[0]["payload"]["text"])
 
     def test_free_text_after_help_goes_to_sambhlo(self) -> None:
