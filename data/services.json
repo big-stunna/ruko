@@ -1,0 +1,17 @@
+[
+  {"id":"aadhaar","name":"UIDAI / Aadhaar","official_domain":"uidai.gov.in","official_channel":"1947","source_url":"https://uidai.gov.in/en/grievance-feedback"},
+  {"id":"income_tax","name":"Income Tax e-Filing","official_domain":"incometax.gov.in","official_channel":"1800 103 0025","source_url":"https://www.incometax.gov.in/iec/foportal//contact-us"},
+  {"id":"pan","name":"Protean PAN services","official_domain":"tinpan.proteantech.in","official_channel":"020-27218080","source_url":"https://tinpan.proteantech.in/customer-care.html"},
+  {"id":"echallan","name":"MoRTH e-Challan","official_domain":"echallan.parivahan.gov.in","official_channel":null,"source_url":"https://echallan.parivahan.gov.in/www/user-manual.pdf"},
+  {"id":"fastag","name":"IHMCL / FASTag","official_domain":"ihmcl.co.in","official_channel":"1033","source_url":"https://ihmcl.co.in/fastag-user/"},
+  {"id":"pmkisan","name":"PM-KISAN","official_domain":"pmkisan.gov.in","official_channel":null,"source_url":"https://pmkisan.gov.in/Grievance.aspx"},
+  {"id":"indiapost","name":"India Post","official_domain":"indiapost.gov.in","official_channel":"1800 266 6868","source_url":"https://www.indiapost.gov.in/help%26Support/contactus"},
+  {"id":"digilocker","name":"DigiLocker","official_domain":"digilocker.gov.in","official_channel":"helpdesk@negd.in","source_url":"https://support.digilocker.gov.in/"},
+  {"id":"epfo","name":"EPFO / EPFiGMS","official_domain":"epfindia.gov.in","official_channel":"epfigms.gov.in","source_url":"https://www.epfindia.gov.in/site_docs/PDFs/Circulars/Y2023-2024/Vig_Guidelines_filingofcomplaints_01082023.pdf"},
+  {"id":"gst","name":"GST Portal","official_domain":"gst.gov.in","official_channel":"1800-103-4786","source_url":"https://tutorial.gst.gov.in/downloads/news/welcome_kit_for_new_taxpyers.pdf"},
+  {"id":"irctc","name":"IRCTC","official_domain":"irctc.co.in","official_channel":"14646","source_url":"https://contents.irctc.co.in/en/ContactUsEn.html"},
+  {"id":"sbi","name":"State Bank of India","official_domain":"sbi.co.in","official_channel":"1800 1234","source_url":"https://www.sbi.co.in/documents/16012/78812/17082022_Terms%2Band%2BConditions%2B-%2BDebit%2BCards.pdf"},
+  {"id":"airtel","name":"Airtel","official_domain":"airtel.in","official_channel":"121 / 198","source_url":"https://www.airtel.in/contact-us/"},
+  {"id":"jio","name":"Jio","official_domain":"jio.com","official_channel":"199 / 1800 889 9999","source_url":"https://www.jio.com/en-in/contact-us#/"},
+  {"id":"upi","name":"UPI / NPCI","official_domain":"npci.org.in","official_channel":"UPI app or issuing bank support","source_url":"https://www.npci.org.in/what-we-do/upi/faqs"}
+]
