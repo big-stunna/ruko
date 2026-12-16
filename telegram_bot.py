@@ -22,7 +22,7 @@ _DEFAULT_SEEN_IDS: deque[int] = deque(maxlen=2048)
 BOT_MESSAGES = {
     "en": {
         "start": "Hi, this is Ruko.\n\nForward me any message that feels off and I'll tell you what's wrong with it, before you tap or pay.\n\nAlready paid or shared something? Send /help\nChange language: /language",
-        "help": "Sambhalo. Tell me what happened in your own words, or pick the closest one. If money has left your account, call 1930 now.",
+        "help": "Sambhalo. If money has left your account, call 1930 now.\n\nThen type what happened, like: I sent money to a fake seller\nOr tap the closest option below.",
         "unsupported_media": "I can only read text messages right now. Please forward or paste the text.",
         "too_long": "That message is too long (limit: 2000 characters). Please send a shorter part of it.",
         "get_help_btn": "Sambhalo: what do I do now?",
@@ -35,7 +35,7 @@ BOT_MESSAGES = {
     },
     "hi": {
         "start": "नमस्ते, मैं रुको हूँ।\n\nजो मैसेज अजीब लगे, मुझे फ़ॉरवर्ड करें। टैप या पेमेंट से पहले बताऊँगा कि उसमें क्या गड़बड़ है।\n\nपैसे भेज दिए या कुछ बता दिया? /help भेजें\nभाषा बदलें: /language",
-        "help": "संभालो। अपने शब्दों में बताइए क्या हुआ, या जो सबसे करीब हो चुनें। पैसे कट गए हैं तो अभी 1930 पर कॉल करें।",
+        "help": "संभालो। पैसे कट गए हैं तो अभी 1930 पर कॉल करें।\n\nफिर लिखिए क्या हुआ, जैसे: मैंने नकली दुकानदार को पैसे भेज दिए\nया नीचे से सबसे करीब वाला चुनें।",
         "unsupported_media": "अभी मैं सिर्फ़ लिखे हुए मैसेज पढ़ सकता हूँ। टेक्स्ट फ़ॉरवर्ड या पेस्ट करें।",
         "too_long": "मैसेज बहुत लंबा है (सीमा: 2000 अक्षर)। इसका छोटा हिस्सा भेजें।",
         "get_help_btn": "संभालो: अब मैं क्या करूँ?",
@@ -48,7 +48,7 @@ BOT_MESSAGES = {
     },
     "ta": {
         "start": "வணக்கம், நான் Ruko.\n\nசரியில்லை என்று தோன்றும் செய்தியை எனக்கு அனுப்புங்கள். தட்டும் அல்லது பணம் கட்டும் முன் அதில் என்ன தவறு என்று சொல்கிறேன்.\n\nபணம் அனுப்பிவிட்டீர்களா? /help\nமொழி மாற்ற: /language",
-        "help": "Sambhalo. என்ன நடந்தது என்று சொல்லுங்கள், அல்லது பொருத்தமானதைத் தேர்ந்தெடுங்கள். பணம் போயிருந்தால் உடனே 1930 ஐ அழையுங்கள்.",
+        "help": "Sambhalo. பணம் போயிருந்தால் உடனே 1930 ஐ அழையுங்கள்.\n\nபிறகு என்ன நடந்தது என்று எழுதுங்கள், உதாரணம்: போலி விற்பனையாளருக்கு பணம் அனுப்பிவிட்டேன்\nஅல்லது கீழே ஒன்றைத் தட்டுங்கள்.",
         "unsupported_media": "இப்போது எழுத்துச் செய்திகளை மட்டுமே படிக்க முடியும். உரையை அனுப்புங்கள்.",
         "too_long": "செய்தி மிக நீளமானது (வரம்பு: 2000 எழுத்துகள்). ஒரு பகுதியை அனுப்புங்கள்.",
         "get_help_btn": "Sambhalo: நான் என்ன செய்ய?",
@@ -61,7 +61,7 @@ BOT_MESSAGES = {
     },
     "hinglish": {
         "start": "Hi, main Ruko hoon.\n\nJo message ajeeb lage, mujhe forward karo. Tap ya pay karne se pehle bata dunga isme kya gadbad hai.\n\nPaise bhej diye ya kuch bata diya? /help bhejo\nLanguage badlo: /language",
-        "help": "Sambhalo. Apne words mein batao kya hua, ya jo sabse close ho chuno. Paise kat gaye hain to abhi 1930 call karo.",
+        "help": "Sambhalo. Paise kat gaye hain to abhi 1930 call karo.\n\nPhir likho kya hua, jaise: maine fake seller ko paise bhej diye\nYa neeche se sabse close wala tap karo.",
         "unsupported_media": "Abhi main sirf text padh sakta hoon. Message ka text forward ya paste karo.",
         "too_long": "Message bahut lamba hai (limit: 2000 characters). Chhota part bhejo.",
         "get_help_btn": "Sambhalo: ab main kya karun?",
