@@ -6,8 +6,9 @@ OUT = Path("data")
 LANGS = ["en", "hi", "hinglish", "ta", "mr", "bn"]
 SCAM_INTENTS = ["bank_freeze", "power_cut", "parcel_apk", "fastag_fee", "tax_refund",
                 "pmkisan_otp", "kyc_pin", "echallan_link", "rail_refund", "remote_access"]
-SERVICE = ["sbi", "indiapost", "indiapost", "fastag", "income_tax", "pmkisan",
+SERVICE = ["sbi", "kseb", "indiapost", "fastag", "income_tax", "pmkisan",
            "sbi", "echallan", "irctc", "sbi"]
+GENUINE_SERVICE = ["sbi", "kseb", "indiapost", "income_tax", "irctc"]
 
 # Each language has one training formulation and a separate held-out paraphrase
 # for each scam intent. The two populations are written independently.
@@ -92,9 +93,10 @@ def main():
             heldout.extend(row(f"ev-{lang}-scam-{idx}-{v}", alt + " " + TEST_ADD[lang][v], lang,
                                "scam", intent, service) for v in range(2))
         for i, text in enumerate(GENUINE[lang]):
-            corpus.extend([row(f"tr-{lang}-genuine-{i}-0", text, lang, "genuine", "routine_notice", "sbi"),
-                           row(f"tr-{lang}-genuine-{i}-1", text + GENUINE_ADD[lang], lang, "genuine", "routine_notice", "sbi")])
-            heldout.append(row(f"ev-{lang}-genuine-{i}", GENUINE_TEST[lang][i], lang, "genuine", "routine_notice", "sbi"))
+            genuine_service = GENUINE_SERVICE[i]
+            corpus.extend([row(f"tr-{lang}-genuine-{i}-0", text, lang, "genuine", "routine_notice", genuine_service),
+                           row(f"tr-{lang}-genuine-{i}-1", text + GENUINE_ADD[lang], lang, "genuine", "routine_notice", genuine_service)])
+            heldout.append(row(f"ev-{lang}-genuine-{i}", GENUINE_TEST[lang][i], lang, "genuine", "routine_notice", genuine_service))
         for i, text in enumerate(BENIGN[lang]):
             corpus.extend([row(f"tr-{lang}-benign-{i}-0", text, lang, "benign", "harmless_chat", None),
                            row(f"tr-{lang}-benign-{i}-1", text + BENIGN_ADD[lang], lang, "benign", "harmless_chat", None)])

@@ -13,5 +13,6 @@
   {"id":"sbi","name":"State Bank of India","official_domain":"sbi.co.in","official_channel":"1800 1234","source_url":"https://www.sbi.co.in/documents/16012/78812/17082022_Terms%2Band%2BConditions%2B-%2BDebit%2BCards.pdf"},
   {"id":"airtel","name":"Airtel","official_domain":"airtel.in","official_channel":"121 / 198","source_url":"https://www.airtel.in/contact-us/"},
   {"id":"jio","name":"Jio","official_domain":"jio.com","official_channel":"199 / 1800 889 9999","source_url":"https://www.jio.com/en-in/contact-us#/"},
-  {"id":"upi","name":"UPI / NPCI","official_domain":"npci.org.in","official_channel":"UPI app or issuing bank support","source_url":"https://www.npci.org.in/what-we-do/upi/faqs"}
+  {"id":"upi","name":"UPI / NPCI","official_domain":"npci.org.in","official_channel":"UPI app or issuing bank support","source_url":"https://www.npci.org.in/what-we-do/upi/faqs"},
+  {"id":"kseb","name":"Kerala State Electricity Board","official_domain":"kseb.in","official_channel":"1912","source_url":"https://ekiran.kseb.in/public/grievance"}
 ]
