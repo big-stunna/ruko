@@ -234,6 +234,25 @@ body.radar-on :is(.home,.more,main){display:none}
 .tags span{padding:3px 11px;border-radius:99px;background:var(--glass-hi);font-size:14px}
 .empty{padding:34px;border-radius:28px;text-align:center;color:var(--soft)}
 @media(max-width:520px){.camp{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:16px}.camp .n{font-size:38px}}
+textarea:focus-visible{outline:none}
+.composer{position:relative;z-index:5}
+#language{display:none}
+.dd{position:relative}
+.dd-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 17px;border:0;border-radius:99px;background:rgba(255,255,255,.65);font-size:15px;transition:background var(--mid) var(--ease),transform var(--fast) var(--ease)}
+.dd-btn:active{transform:scale(.97)}
+.dd-btn svg{width:16px;height:16px;transition:transform 450ms var(--ease)}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-menu{position:absolute;left:0;top:calc(100% + 8px);min-width:172px;display:grid;gap:3px;padding:6px;border-radius:28px;background:rgba(255,255,255,.96);border:1px solid var(--edge);box-shadow:0 22px 50px -22px rgba(40,50,110,.5);transform-origin:28px top;
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(.9);filter:blur(6px);
+  transition:opacity 260ms var(--ease),transform 380ms var(--ease),filter 260ms var(--ease),visibility 0s linear 380ms}
+.dd.open .dd-menu{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:0s}
+.dd-menu button{min-height:44px;padding:0 17px;border:0;border-radius:99px;background:transparent;text-align:left;font-size:16px;opacity:0;transform:translateY(-5px);transition:background 250ms var(--ease),color 250ms,opacity 300ms var(--ease),transform 380ms var(--ease)}
+.dd.open .dd-menu button{opacity:1;transform:none;transition-delay:0s,0s,calc(var(--i)*45ms),calc(var(--i)*45ms)}
+.dd-menu button:hover,.dd-menu button:focus-visible{background:rgba(59,75,219,.1);outline:none}
+.dd-menu button[aria-selected=true]{background:var(--accent);color:#fff}
+[data-theme=dark] .dd-btn{background:#343c53}
+[data-theme=dark] .dd-menu{background:#2d3447;box-shadow:0 22px 50px -22px rgba(0,0,0,.7)}
+[data-theme=dark] .dd-menu button:hover,[data-theme=dark] .dd-menu button:focus-visible{background:rgba(255,255,255,.09)}
 </style>
 </head>
 <body>
@@ -451,6 +470,24 @@ form.addEventListener('submit',async e=>{
   }finally{go.disabled=false}
 });
 input.addEventListener('input',count);
+(()=>{
+  const dd=document.createElement('div');dd.className='dd';lang.after(dd);
+  const btn=el(dd,'button','dd-btn');btn.type='button';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+  const label=el(btn,'span');
+  btn.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+  const menu=el(dd,'div','dd-menu');menu.setAttribute('role','listbox');menu.setAttribute('aria-label','Answer language');
+  const set=o=>{dd.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)};
+  const sync=()=>{label.textContent=lang.selectedOptions[0].text;btn.setAttribute('aria-label','Answer language: '+label.textContent);[...menu.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===lang.value))};
+  [...lang.options].forEach((o,i)=>{const b=el(menu,'button','',o.text);b.type='button';b.dataset.v=o.value;b.setAttribute('role','option');b.style.setProperty('--i',i);
+    b.onclick=()=>{lang.value=o.value;sync();set(false);btn.focus()}});
+  btn.onclick=()=>set(!dd.classList.contains('open'));
+  document.addEventListener('pointerdown',e=>{if(!dd.contains(e.target))set(false)});
+  dd.addEventListener('keydown',e=>{const items=[...menu.children],i=items.indexOf(document.activeElement);
+    if(e.key==='Escape'){set(false);btn.focus()}
+    else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();set(true);const n=items[(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length];requestAnimationFrame(()=>n.focus())}});
+  dd.addEventListener('focusout',e=>{if(e.relatedTarget&&!dd.contains(e.relatedTarget))set(false)});
+  form.addEventListener('submit',sync);sync();
+})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 $('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||go.disabled)return;input.value=c.dataset.text;lang.value=c.dataset.lang;count();form.requestSubmit()});
