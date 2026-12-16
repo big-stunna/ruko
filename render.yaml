@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: embeddathon-jaanch
+    runtime: python
+    plan: free
+    buildCommand: python -m compileall -q jaanch_engine.py server.py embedding_client.py
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: PARAM_API_URL
+        sync: false
+      - key: PARAM_API_KEY
+        sync: false

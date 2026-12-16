@@ -1,0 +1,86 @@
+"""Small WSGI server for the Jaanch website and same-origin API."""
+from __future__ import annotations
+
+import json
+import time
+from collections import defaultdict, deque
+from pathlib import Path
+from threading import Lock
+from wsgiref.simple_server import WSGIRequestHandler, WSGIServer, make_server
+from socketserver import ThreadingMixIn
+
+from jaanch_engine import JaanchEngine
+
+ROOT = Path(__file__).parent
+ENGINE = JaanchEngine()
+WINDOW_SECONDS = 60
+MAX_REQUESTS_PER_WINDOW = 10
+requests: dict[str, deque[float]] = defaultdict(deque)
+request_lock = Lock()
+
+class ThreadedWSGIServer(ThreadingMixIn, WSGIServer):
+    daemon_threads = True
+
+class QuietHandler(WSGIRequestHandler):
+    def log_message(self, format, *args):
+        # Never log request bodies, query strings or headers (which may contain secrets).
+        pass
+
+def respond(start_response, status, payload, content_type="application/json; charset=utf-8"):
+    body = payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    start_response(status, [("Content-Type", content_type), ("Content-Length", str(len(body))),
+                            ("X-Content-Type-Options", "nosniff"), ("X-Frame-Options", "DENY"),
+                            ("Referrer-Policy", "strict-origin-when-cross-origin"),
+                            ("Content-Security-Policy", "default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'"),
+                            ("Cache-Control", "no-store")])
+    return [body]
+
+def application(environ, start_response):
+    method, path = environ.get("REQUEST_METHOD"), environ.get("PATH_INFO", "/")
+    if method == "GET" and path == "/":
+        try:
+            return respond(start_response, "200 OK", (ROOT / "web" / "index.html").read_bytes(), "text/html; charset=utf-8")
+        except OSError:
+            return respond(start_response, "500 Internal Server Error", {"error":"Website unavailable."})
+    if method == "GET" and path == "/health":
+        return respond(start_response, "200 OK", {"status":"ok"})
+    if method != "POST" or path != "/api/check":
+        return respond(start_response, "404 Not Found", {"error":"Not found."})
+    try:
+        size = int(environ.get("CONTENT_LENGTH") or "0")
+    except ValueError:
+        size = 0
+    if size <= 0 or size > 16000:
+        return respond(start_response, "413 Payload Too Large", {"error":"Request size is invalid."})
+    address = environ.get("REMOTE_ADDR", "unknown")
+    now = time.monotonic()
+    with request_lock:
+        history = requests[address]
+        while history and now - history[0] > WINDOW_SECONDS:
+            history.popleft()
+        if len(history) >= MAX_REQUESTS_PER_WINDOW:
+            return respond(start_response, "429 Too Many Requests", {"error":"Please wait a minute before checking again."})
+        history.append(now)
+    try:
+        payload = json.loads(environ["wsgi.input"].read(size))
+        if not isinstance(payload, dict):
+            raise ValueError("Expected an object.")
+        result = ENGINE.check(payload.get("text"), payload.get("language", "en"))
+        return respond(start_response, "200 OK", result)
+    except json.JSONDecodeError:
+        return respond(start_response, "400 Bad Request", {"error":"Request body must be valid JSON."})
+    except ValueError as error:
+        return respond(start_response, "400 Bad Request", {"error":str(error)})
+    except Exception:
+        # Provider diagnostics stay server-side; client receives fixed copy only.
+        return respond(start_response, "503 Service Unavailable", {"error":"The checker is temporarily unavailable. Please verify through an official channel."})
+
+def main():
+    host = "0.0.0.0"
+    port = int(__import__("os").environ.get("PORT", "8000"))
+    with make_server(host, port, application, server_class=ThreadedWSGIServer, handler_class=QuietHandler) as httpd:
+        print(f"Jaanch server listening on {host}:{port}", flush=True)
+        httpd.serve_forever()
+
+if __name__ == "__main__":
+    main()
