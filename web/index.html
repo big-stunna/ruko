@@ -154,19 +154,10 @@ body.chatting .more{display:none}
 .theme,.bigtext{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0}
 .bigtext{font-size:15px;font-weight:550;letter-spacing:-.02em}
 [data-bigtext="1"] .bigtext{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
-[data-bigtext="1"] body{font-size:20px;line-height:1.6}
-[data-bigtext="1"] .lede,[data-bigtext="1"] .radar>p{font-size:22px}
-[data-bigtext="1"] textarea{font-size:21px}
-[data-bigtext="1"] .chip{font-size:18px;padding:6px 16px}
-[data-bigtext="1"] .privacy{font-size:16px}
-[data-bigtext="1"] .dd-btn,[data-bigtext="1"] .dd-menu button{font-size:18px}
-[data-bigtext="1"] .verdict h2{font-size:27px}
-[data-bigtext="1"] .block h3{font-size:19px}
-[data-bigtext="1"] .compare small,[data-bigtext="1"] .srcs a,[data-bigtext="1"] .tags span{font-size:17px}
-[data-bigtext="1"] .compare b{font-size:22px}
-[data-bigtext="1"] :is(.source,summary,.match,.again,.block .note,.opts button){font-size:18px}
-[data-bigtext="1"] .camp .n small{font-size:16px}
-[data-bigtext="1"] :is(.verdict p,.signs li,.steps li){overflow-wrap:anywhere}
+/* Big text scales the whole interface together, so type, buttons and cards keep their proportions. */
+[data-bigtext="1"]{--z:1.18}
+@media(max-width:700px){[data-bigtext="1"]{--z:1.12}}
+[data-bigtext="1"] body{zoom:var(--z);min-height:calc(100dvh / var(--z))}
 .theme svg{width:20px;height:20px}
 .theme .sun,[data-theme=dark] .theme .moon{display:none}
 [data-theme=dark] .theme .sun{display:block}
@@ -290,6 +281,11 @@ header{position:relative;z-index:10}
 .statepick option{color:#111;background:#fff}
 .again,.helpbtn{height:auto;max-width:100%;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:start}
 .helpbtn{padding-left:22px;padding-right:22px}
+[data-bigtext="1"] main{min-height:calc(100dvh / var(--z) - 80px)}
+[data-bigtext="1"] .home{min-height:calc(100dvh / var(--z) - 82px)}
+[data-bigtext="1"] .radar{min-height:calc(100dvh / var(--z) - 180px)}
+[data-bigtext="1"] .phone{zoom:calc(.95 / var(--z))}
+@media(max-width:700px){[data-bigtext="1"] header{flex-wrap:wrap;row-gap:10px}[data-bigtext="1"] header .actions{flex-wrap:wrap;margin-left:auto}}
 </style>
 </head>
 <body>
