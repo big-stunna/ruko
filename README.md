@@ -4,11 +4,11 @@
 
 Three things, on a website and a Telegram bot:
 
-- **Ruko** (wait): paste or forward a message that feels off. Ruko says whether it reads like a scam, and why.
+- **Ruko** (wait): paste or forward a message that feels off. Ruko says whether it reads like a scam, highlights **the line to worry about**, shows a **known-scam match** (even across languages), and lets you **warn my family** on WhatsApp.
 - **Sambhalo** (steady): already paid or shared an OTP? Describe what happened and get the right steps, with 1930 and cybercrime.gov.in.
-- **Batao** (tell): report a scam anonymously. The same scam in different languages is grouped into one campaign on the scam radar.
+- **Batao** (tell): report a scam anonymously. The same scam in different languages is grouped into one campaign on the **state radar** (optional state filter).
 
-Interface in English, Hindi, Tamil and Hinglish. Telegram: [@ruko_scam_bot](https://telegram.me/ruko_scam_bot)
+Interface in English, Hindi, Tamil and Hinglish, with a **Big text (`Aa`)** toggle for easier reading. Telegram: [@ruko_scam_bot](https://telegram.me/ruko_scam_bot)
 
 ## How it works
 
@@ -65,9 +65,9 @@ TELEGRAM_BOT_TOKEN=<optional, only for the bot>
 ```
 
 ```bash
-python3 server.py         # website on http://localhost:8000
+python3 server.py         # website on http://localhost:8000 (and /admin if ADMIN_PASSWORD is set)
 python3 telegram_bot.py   # Telegram bot (long polling)
-python3 -m unittest tests_phase3 tests_phase4 tests_phase5 tests_phase6
+python3 -m unittest tests_phase3 tests_phase4 tests_phase5 tests_phase6 tests_explain tests_location_admin
 ```
 
 Behind a reverse proxy, set `TRUST_PROXY=1` so rate limiting sees the visitor's address.
