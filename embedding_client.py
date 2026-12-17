@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -21,6 +22,8 @@ def _load_env() -> None:
                 key, value = line.split("=", 1)
                 os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
+
+_cache_lock = threading.Lock()
 
 DEMO_VECTORS = Path(__file__).resolve().parent / "data" / "demo_vectors.json"
 
@@ -96,9 +99,12 @@ class Param2Client:
                 vectors = response
             if not isinstance(vectors, list) or len(vectors) != len(missing):
                 raise ValueError("Unexpected Param 2 response: expected one vector per input")
-            for digest, vector in zip(missing, vectors):
+            for vector in vectors:
                 if not isinstance(vector, list) or not vector:
                     raise ValueError("Unexpected Param 2 response: missing embedding vector")
-                self.cache[digest] = vector
-            self.cache_path.write_text(json.dumps(self.cache))
+            with _cache_lock:  # the web server is threaded; replace the file in one step
+                self.cache.update(zip(missing, vectors))
+                temporary = self.cache_path.with_name(self.cache_path.name + ".tmp")
+                temporary.write_text(json.dumps(self.cache))
+                os.replace(temporary, self.cache_path)
         return [self.cache[digest] for digest in hashes]

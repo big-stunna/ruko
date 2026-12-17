@@ -19,13 +19,15 @@ Interface in English, Hindi, Tamil and Hinglish. Telegram: [@ruko_scam_bot](http
 
 ## Every call the product makes to a model
 
-The only model is **`param2-embedding`**. No LLM, no other embedding model, no re-ranker. All requests go through one function, `Param2Client.embed()` in [`embedding_client.py`](embedding_client.py), which is the only code that contacts a model API.
+The only model is **`param2-embedding`**. No LLM, no other embedding model, no re-ranker. All product features go through one function, `Param2Client.embed()` in [`embedding_client.py`](embedding_client.py). The only other code that contacts the model is the admin's "Test key" check in [`admin.py`](admin.py), listed below.
 
 ### While the product is running
 
 | When | Call site | What is sent | Used for |
 |---|---|---|---|
 | A message is checked (web or Telegram) | `jaanch_engine.py`, `JaanchEngine.check()` | The message text | Similarity to scam and normal examples |
+| The message looks like a scam by meaning and has two or more sentences (second call of the same check) | `jaanch_engine.py`, `JaanchEngine.check()` | The message's sentences, in one batched request | Finding "the line to worry about" |
+| An admin tests or replaces the API key at `/admin` (off unless `ADMIN_PASSWORD` is set) | `admin.py`, `_works()` | The fixed string `key check` | Confirming the new key works before saving it |
 | Someone describes what happened in their own words | `madad.py`, `respond()` | The description | Matching it to a known incident type |
 | Same, only if `data/incident_vectors.json` is missing | `madad.py`, `_load_incident_vectors()` | Our fixed incident descriptions | Rebuilding reference vectors. Does not happen with this repo as shipped |
 | Someone taps "Warn others" / "Batao" | `nazar.py`, `add_report()` | The message, **after** phone numbers, codes and similar are redacted | Grouping it with similar reports |

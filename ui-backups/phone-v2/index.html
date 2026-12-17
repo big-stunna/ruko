@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f1f3f9">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}if(location.hash==='#check')document.documentElement.classList.add('to-app')</script>
+<script>try{const d=document.documentElement.dataset;d.theme=localStorage.getItem('theme')||'light';if(localStorage.getItem('bigtext')==='1')d.bigtext='1'}catch(e){}if(location.hash==='#check')document.documentElement.classList.add('to-app')</script>
 <title>Ruko: check a suspicious message</title>
 <style>
 @font-face{font-family:Anek;src:url(/fonts/anek-bangla.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0980-09FE}
@@ -69,6 +69,11 @@ body.chatting .thread{grid-template-rows:1fr;opacity:1;visibility:visible;transi
 @keyframes dot{0%,100%{opacity:.25;transform:translateY(0)}45%{opacity:.9;transform:translateY(-4px)}}
 mark{color:inherit;border-radius:7px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(rgba(255,120,130,.55),rgba(255,120,130,.55)) left/0% 100% no-repeat;transition:background-size 1100ms var(--ease);transition-delay:calc(350ms + var(--i)*450ms)}
 .lit mark{background-size:100% 100%}
+.danger-highlight,.lit mark.danger-highlight{background:rgba(255,190,65,.55);color:inherit;padding:2px 0;border-radius:0;-webkit-box-decoration-break:slice;box-decoration-break:slice;transition:none}
+mark.danger-highlight{text-decoration:underline;text-decoration-color:rgba(255,150,160,.95);text-decoration-thickness:2px;text-underline-offset:3px}
+.danger-caption{align-self:flex-end;max-width:88%;margin:-8px 4px 4px;color:var(--soft);font-size:13px}
+.known-example{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.5}
+.known-meta{display:block;margin-top:8px;font-size:.85em;color:var(--soft)}
 
 .verdict,.block,details.step{border-radius:24px;padding:18px 20px;max-width:94%}
 .verdict{border-radius:24px 24px 24px 7px;color:var(--amber);background:var(--amber-bg)}
@@ -102,6 +107,7 @@ details[open]::details-content{height:auto}
 .match{padding:10px 0;font-size:15px;overflow-wrap:anywhere}
 .match small{display:block;color:var(--soft)}
 .again{min-height:46px;padding:0 20px;border-radius:99px;font-size:15px;transition:background var(--mid) var(--ease)}
+a.again{display:inline-flex;align-items:center;text-decoration:none}
 .again:hover{background:var(--glass-hi)}
 .step{opacity:0;transform:translateY(12px);transition:opacity var(--slow) var(--ease),transform var(--slow) var(--ease);transition-delay:calc(var(--n)*260ms)}
 .lit .step{opacity:1;transform:none}
@@ -145,7 +151,22 @@ body.chatting .more{display:none}
 @media(max-width:700px){.tiles{grid-template-columns:minmax(0,1fr)}.more section{padding:44px 0}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}}
 
-.theme{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0}
+.theme,.bigtext{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0}
+.bigtext{font-size:15px;font-weight:550;letter-spacing:-.02em}
+[data-bigtext="1"] .bigtext{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+[data-bigtext="1"] body{font-size:20px;line-height:1.6}
+[data-bigtext="1"] .lede,[data-bigtext="1"] .radar>p{font-size:22px}
+[data-bigtext="1"] textarea{font-size:21px}
+[data-bigtext="1"] .chip{font-size:18px;padding:6px 16px}
+[data-bigtext="1"] .privacy{font-size:16px}
+[data-bigtext="1"] .dd-btn,[data-bigtext="1"] .dd-menu button{font-size:18px}
+[data-bigtext="1"] .verdict h2{font-size:27px}
+[data-bigtext="1"] .block h3{font-size:19px}
+[data-bigtext="1"] .compare small,[data-bigtext="1"] .srcs a,[data-bigtext="1"] .tags span{font-size:17px}
+[data-bigtext="1"] .compare b{font-size:22px}
+[data-bigtext="1"] :is(.source,summary,.match,.again,.block .note,.opts button){font-size:18px}
+[data-bigtext="1"] .camp .n small{font-size:16px}
+[data-bigtext="1"] :is(.verdict p,.signs li,.steps li){overflow-wrap:anywhere}
 .theme svg{width:20px;height:20px}
 .theme .sun,[data-theme=dark] .theme .moon{display:none}
 [data-theme=dark] .theme .sun{display:block}
@@ -263,6 +284,12 @@ header{position:relative;z-index:10}
 .dd-btn .globe{width:19px;height:19px;transform:none!important}
 @media(max-width:1020px){header .help:not(.theme){padding:0 12px;font-size:14px}}
 @media(max-width:600px){.sitedd .dd-btn{padding:0 11px;gap:0}.sitedd .dd-btn span,.sitedd .dd-btn svg:not(.globe){display:none}header .actions{gap:6px}header a.navlink{padding:0 10px!important}}
+.report{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:start}
+.report select{width:min(100%,340px)}
+.statepick{font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:999px;padding:10px 14px;min-height:44px;max-width:100%;justify-self:start;cursor:pointer}
+.statepick option{color:#111;background:#fff}
+.again,.helpbtn{height:auto;max-width:100%;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:start}
+.helpbtn{padding-left:22px;padding-right:22px}
 </style>
 </head>
 <body>
@@ -275,6 +302,7 @@ header{position:relative;z-index:10}
   <div class="actions">
     <a class="help navlink" href="#radar">Scam radar</a>
     <a class="help" href="tel:1930">Lost money? Call 1930</a>
+    <button type="button" class="help bigtext" id="bigtext" aria-pressed="false" aria-label="Larger text">Aa</button>
     <button type="button" class="help theme" id="theme" aria-label="Switch between light and dark">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
@@ -358,25 +386,29 @@ const T={
  en:{wait:"Reading it with you. This takes a few seconds.",
   h:{red:"Let's not reply to this one",official:"The link matches the official website",unknown:"We can't be sure about this one"},
   signs:"What we noticed",compare:"Where to go instead",where:"Who to contact",theirs:"The message sends you to",real:"The official website",source:"See the official source",
-  urgent:"Already paid or shared an OTP? It's not your fault, and acting now helps.",call:"Call 1930",again:"Check another message",similar:"Similar examples we compared it with",
+  urgent:"Already paid or shared an OTP? It's not your fault, and acting now helps.",call:"Call 1930",again:"Check another message",similar:"Similar examples we compared it with",dangerLine:"The line to worry about",looksTitle:"This looks like a known scam",meaningMatch:"Matched by meaning, even across languages",exampleLabel:"Synthetic example",
+  warn:"Warn my family",warnText:"I got a message that looks like a scam. Please don't tap any links or share an OTP or PIN if you get one. If money is gone, call 1930.",
   careful:"Be careful with this one",before:"Before you reply",tip:"Call the person or office on a number you already know, not one from this message.",
   f:{asks_for_code:"It's trying to get a code from your phone. That code is the key to your account.",pushes_app:"It wants you to install something or let someone control your phone.",demands_payment:"It's pushing you to pay a fee or fine right now.",too_good:"It promises money, a prize or a job that's too good to be true.",loan_or_blackmail:"It sounds like a loan trap or blackmail.",threatens_cutoff:"It threatens to cut something off to make you hurry.",fake_police:"It sounds like a fake police or government call. There is no such thing as a digital arrest.",fake_family:"It sounds like someone pretending to be family. Call them on their old number first.",otp_or_pin_request:"It asks for your OTP or PIN. No real office needs that.",apk_install_request:"It wants you to install an app.",upi_transfer_request:"It asks you to send money over UPI.",personal_mobile_number:"It gives a personal mobile number to contact.",domain_not_allowlisted:"The link is not one of the official websites we know.",lookalike_domain:"The link is made to look like an official website.",punycode_domain:"The link uses disguised letters.",shortened_link:"The link is shortened, so you can't see where it goes."}},
  hi:{wait:"हम इसे आपके साथ पढ़ रहे हैं। कुछ सेकंड लगेंगे।",
   h:{red:"इसका जवाब न दें",official:"लिंक आधिकारिक वेबसाइट से मेल खाता है",unknown:"हम इसके बारे में पक्का नहीं कह सकते"},
   signs:"हमने क्या देखा",compare:"इसकी जगह यहाँ जाएँ",where:"किससे संपर्क करें",theirs:"संदेश आपको यहाँ भेज रहा है",real:"आधिकारिक वेबसाइट",source:"आधिकारिक स्रोत देखें",
-  urgent:"पैसे भेज दिए या OTP बता दिया? इसमें आपकी गलती नहीं है, और अभी कदम उठाने से मदद मिलेगी।",call:"1930 पर कॉल करें",again:"दूसरा संदेश जाँचें",similar:"मिलते-जुलते उदाहरण",
+  urgent:"पैसे भेज दिए या OTP बता दिया? इसमें आपकी गलती नहीं है, और अभी कदम उठाने से मदद मिलेगी।",call:"1930 पर कॉल करें",again:"दूसरा संदेश जाँचें",similar:"मिलते-जुलते उदाहरण",dangerLine:"चिंता वाली पंक्ति",looksTitle:"यह एक जाने-पहचाने ठगी संदेश जैसा है",meaningMatch:"भाषा अलग होने पर भी, मतलब से मेल मिला",exampleLabel:"काल्पनिक उदाहरण",
+  warn:"परिवार को सावधान करें",warnText:"मुझे एक मैसेज मिला है जो स्कैम जैसा लगता है। ऐसा कोई मैसेज आए तो लिंक पर टैप न करें और OTP या PIN न बताएँ। पैसे कट जाएँ तो 1930 पर कॉल करें।",
   careful:"इससे सावधान रहें",before:"जवाब देने से पहले",tip:"उस व्यक्ति या दफ़्तर को उस नंबर पर कॉल करें जो आप पहले से जानते हैं, इस मैसेज वाले पर नहीं।",
   f:{asks_for_code:"यह आपके फोन पर आया कोड लेना चाहता है। वही कोड आपके खाते की चाबी है।",pushes_app:"यह आपसे कुछ इंस्टॉल करवाना या फोन का कंट्रोल लेना चाहता है।",demands_payment:"यह आप पर अभी फीस या जुर्माना भरने का दबाव डाल रहा है।",too_good:"यह ऐसा पैसा, इनाम या नौकरी दे रहा है जो सच होने के लिए बहुत अच्छा है।",loan_or_blackmail:"यह लोन का जाल या ब्लैकमेल लगता है।",threatens_cutoff:"यह कुछ बंद करने की धमकी देकर आपसे जल्दी करवाना चाहता है।",fake_police:"यह नकली पुलिस या सरकारी कॉल जैसा है। डिजिटल अरेस्ट जैसी कोई चीज़ नहीं होती।",fake_family:"लगता है कोई घरवाला बनकर बात कर रहा है। पहले उन्हें उनके पुराने नंबर पर कॉल करें।",otp_or_pin_request:"यह आपका OTP या PIN माँग रहा है। किसी असली दफ़्तर को यह नहीं चाहिए।",apk_install_request:"यह आपसे ऐप इंस्टॉल करवाना चाहता है।",upi_transfer_request:"यह UPI से पैसे भेजने को कह रहा है।",personal_mobile_number:"इसमें संपर्क के लिए निजी मोबाइल नंबर है।",domain_not_allowlisted:"यह लिंक हमारी जानी हुई आधिकारिक वेबसाइटों में नहीं है।",lookalike_domain:"यह लिंक आधिकारिक वेबसाइट जैसा दिखने के लिए बना है।",punycode_domain:"इस लिंक में छलावे वाले अक्षर हैं।",shortened_link:"लिंक छोटा किया गया है, इसलिए पता नहीं चलता यह कहाँ जाता है।"}},
  ta:{wait:"உங்களுடன் சேர்ந்து படிக்கிறோம். சில விநாடிகள் ஆகும்.",
   h:{red:"இதற்குப் பதிலளிக்க வேண்டாம்",official:"இணைப்பு அதிகாரப்பூர்வ தளத்துடன் பொருந்துகிறது",unknown:"இதைப் பற்றி உறுதியாகச் சொல்ல முடியவில்லை"},
   signs:"நாங்கள் கவனித்தவை",compare:"இதற்குப் பதிலாக இங்கே செல்லுங்கள்",where:"யாரைத் தொடர்புகொள்வது",theirs:"செய்தி உங்களை அனுப்பும் இடம்",real:"அதிகாரப்பூர்வ இணையதளம்",source:"அதிகாரப்பூர்வ மூலத்தைப் பார்க்க",
-  urgent:"பணம் அனுப்பிவிட்டீர்களா அல்லது OTP சொல்லிவிட்டீர்களா? அது உங்கள் தவறு அல்ல. இப்போதே செயல்படுவது உதவும்.",call:"1930 ஐ அழைக்க",again:"மற்றொரு செய்தியைச் சரிபார்க்க",similar:"ஒத்த எடுத்துக்காட்டுகள்",
+  urgent:"பணம் அனுப்பிவிட்டீர்களா அல்லது OTP சொல்லிவிட்டீர்களா? அது உங்கள் தவறு அல்ல. இப்போதே செயல்படுவது உதவும்.",call:"1930 ஐ அழைக்க",again:"மற்றொரு செய்தியைச் சரிபார்க்க",similar:"ஒத்த எடுத்துக்காட்டுகள்",dangerLine:"கவலைப்பட வேண்டிய வரி",looksTitle:"இது அறியப்பட்ட மோசடி செய்தியைப் போல் உள்ளது",meaningMatch:"மொழி வேறாக இருந்தாலும் பொருளின் அடிப்படையில் பொருந்தியது",exampleLabel:"கற்பனை எடுத்துக்காட்டு",
+  warn:"குடும்பத்தினரை எச்சரிக்கவும்",warnText:"எனக்கு மோசடி போலத் தோன்றும் ஒரு செய்தி வந்தது. அப்படி வந்தால் இணைப்புகளைத் தட்டாதீர்கள், OTP அல்லது PIN பகிராதீர்கள். பணம் போனால் 1930 ஐ அழையுங்கள்.",
   careful:"இதில் கவனமாக இருங்கள்",before:"பதிலளிக்கும் முன்",tip:"இந்தச் செய்தியில் உள்ள எண்ணில் அல்ல, உங்களுக்கு ஏற்கனவே தெரிந்த எண்ணில் அந்த நபரையோ அலுவலகத்தையோ அழையுங்கள்.",
   f:{asks_for_code:"இது உங்கள் போனுக்கு வந்த குறியீட்டைப் பெற முயல்கிறது. அதுவே உங்கள் கணக்கின் சாவி.",pushes_app:"இது எதையோ நிறுவச் சொல்கிறது அல்லது உங்கள் போனைக் கட்டுப்படுத்த விரும்புகிறது.",demands_payment:"இது உடனே கட்டணம் அல்லது அபராதம் செலுத்த அழுத்தம் தருகிறது.",too_good:"இது நம்ப முடியாத பணம், பரிசு அல்லது வேலையை வாக்களிக்கிறது.",loan_or_blackmail:"இது கடன் பொறி அல்லது மிரட்டல் போலத் தெரிகிறது.",threatens_cutoff:"உங்களை அவசரப்படுத்த எதையோ துண்டிப்பதாக மிரட்டுகிறது.",fake_police:"இது போலி காவல்துறை அல்லது அரசு அழைப்பு போல உள்ளது. டிஜிட்டல் கைது என்று எதுவும் இல்லை.",fake_family:"யாரோ குடும்பத்தினர் போல நடிப்பதாகத் தெரிகிறது. முதலில் அவர்களின் பழைய எண்ணில் அழையுங்கள்.",otp_or_pin_request:"இது உங்கள் OTP அல்லது PIN கேட்கிறது. உண்மையான அலுவலகம் இதைக் கேட்காது.",apk_install_request:"இது ஒரு செயலியை நிறுவச் சொல்கிறது.",upi_transfer_request:"இது UPI மூலம் பணம் அனுப்பச் சொல்கிறது.",personal_mobile_number:"இதில் தனிப்பட்ட கைபேசி எண் உள்ளது.",domain_not_allowlisted:"இந்த இணைப்பு எங்களுக்குத் தெரிந்த அதிகாரப்பூர்வ தளங்களில் இல்லை.",lookalike_domain:"இந்த இணைப்பு அதிகாரப்பூர்வ தளம் போலத் தோன்றும்படி உள்ளது.",punycode_domain:"இந்த இணைப்பில் மாறுவேட எழுத்துகள் உள்ளன.",shortened_link:"இணைப்பு சுருக்கப்பட்டுள்ளதால் அது எங்கே செல்கிறது என்று தெரியாது."}},
  hinglish:{wait:"Aapke saath padh rahe hain. Bas kuch second.",
   h:{red:"Iska reply mat kijiye",official:"Link official website se match karta hai",unknown:"Iske baare mein hum pakka nahi keh sakte"},
   signs:"Humne kya notice kiya",compare:"Iski jagah yahan jaaiye",where:"Kisse contact karein",theirs:"Message aapko yahan bhej raha hai",real:"Official website",source:"Official source dekhein",
-  urgent:"Paise bhej diye ya OTP bata diya? Aapki galti nahi hai, aur abhi action lene se help milegi.",call:"1930 call karein",again:"Doosra message check karein",similar:"Milte-julte examples",
+  urgent:"Paise bhej diye ya OTP bata diya? Aapki galti nahi hai, aur abhi action lene se help milegi.",call:"1930 call karein",again:"Doosra message check karein",similar:"Milte-julte examples",dangerLine:"Is line se savdhaan rahein",looksTitle:"Yeh ek pehchaane scam jaisa lagta hai",meaningMatch:"Language alag ho tab bhi meaning se match hua",exampleLabel:"Banaya hua example",
+  warn:"Family ko warn karein",warnText:"Mujhe ek message aaya hai jo scam jaisa lagta hai. Aisa message aaye to link mat tap karna aur OTP ya PIN mat batana. Paise chale jaayein to 1930 pe call karna.",
   careful:"Isse careful raho",before:"Reply karne se pehle",tip:"Us insaan ya office ko us number pe call karo jo tum pehle se jaante ho, is message wale pe nahi.",
   f:{asks_for_code:"Yeh tumhare phone pe aaya code lena chahta hai. Wahi code tumhare account ki chaabi hai.",pushes_app:"Yeh tumse kuch install karwana ya phone ka control lena chahta hai.",demands_payment:"Yeh abhi fee ya fine bharne ka pressure daal raha hai.",too_good:"Yeh aisa paisa, prize ya job de raha hai jo sach hone ke liye too good hai.",loan_or_blackmail:"Yeh loan trap ya blackmail lag raha hai.",threatens_cutoff:"Yeh kuch band karne ki dhamki deke tumse jaldi karwana chahta hai.",fake_police:"Yeh fake police ya sarkari call jaisa hai. Digital arrest jaisa kuch nahi hota.",fake_family:"Lagta hai koi ghar wala bankar baat kar raha hai. Pehle unhe purane number pe call karo.",otp_or_pin_request:"Yeh aapka OTP ya PIN maang raha hai. Kisi asli office ko yeh nahi chahiye.",apk_install_request:"Yeh aapse app install karwana chahta hai.",upi_transfer_request:"Yeh UPI se paise bhejne ko bol raha hai.",personal_mobile_number:"Isme contact ke liye personal mobile number hai.",domain_not_allowlisted:"Yeh link humari pata official websites mein nahi hai.",lookalike_domain:"Yeh link official website jaisa dikhne ke liye bana hai.",punycode_domain:"Is link mein disguised letters hain.",shortened_link:"Link short kiya hua hai, to pata nahi yeh kahan jaata hai."}}
 };
@@ -392,6 +424,19 @@ const R={
  ta:["பெயரின்றி மற்றவர்களை எச்சரிக்கவும்","ஒரு நிமிடம்.","ரேடாரில் சேர்க்கப்பட்டது","இந்த மோசடிக்கு # புகார்கள். ரேடாரைப் பார்க்க","சேர்க்க முடியவில்லை. மீண்டும் தட்டவும்"],
  hinglish:["Dusron ko warn karo, anonymously","Ek second.","Scam radar mein add ho gaya","Is scam ki # reports. Radar dekho","Add nahi hua. Dobara tap karo"]
 };
+const STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+const L={en:{pick:"Your state (optional)",all:"All India",none:"Nothing reported from here yet."},
+ hi:{pick:"आपका राज्य (ज़रूरी नहीं)",all:"पूरा भारत",none:"यहाँ से अभी कोई रिपोर्ट नहीं।"},
+ ta:{pick:"உங்கள் மாநிலம் (விருப்பம்)",all:"இந்தியா முழுவதும்",none:"இங்கிருந்து இன்னும் புகார் இல்லை."},
+ hinglish:{pick:"Aapka state (optional)",all:"Poora India",none:"Yahan se abhi koi report nahi."}};
+function stateSelect(parent,first,value,names){const s=el(parent,'select','statepick');
+  el(s,'option','',first).value='';names.forEach(n=>{el(s,'option','',n).value=n});
+  s.value=names.includes(value)?value:'';s.setAttribute('aria-label',first);return s}
+const E={
+ en:{title:"We couldn't check this just now",offline:"We couldn't reach the checker. Check your internet and try again.",busy:"That's a lot of checks in a row. Wait a minute and try again.",failed:"The checker isn't available right now. Please try again in a moment.",until:"Until then, don't tap links or share codes from the message."},
+ hi:{title:"हम इसे अभी जाँच नहीं पाए",offline:"चेकर से संपर्क नहीं हो पाया। इंटरनेट देखें और फिर कोशिश करें।",busy:"आपने लगातार कई मैसेज जाँचे। एक मिनट रुककर फिर कोशिश करें।",failed:"चेकर अभी उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।",until:"तब तक मैसेज के लिंक न खोलें और कोई कोड न बताएं।"},
+ ta:{title:"இப்போது இதைச் சரிபார்க்க முடியவில்லை",offline:"இணைப்பு கிடைக்கவில்லை. இணையத்தைப் பார்த்து மீண்டும் முயலுங்கள்.",busy:"தொடர்ந்து பல செய்திகளைச் சரிபார்த்துள்ளீர்கள். ஒரு நிமிடம் கழித்து முயலுங்கள்.",failed:"இப்போது சரிபார்ப்பு கிடைக்கவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.",until:"அதுவரை செய்தியில் உள்ள இணைப்புகளைத் தட்டாதீர்கள், குறியீடுகளைப் பகிராதீர்கள்."},
+ hinglish:{title:"Abhi yeh check nahi ho paaya",offline:"Checker tak nahi pahunch paaye. Internet dekho aur dobara try karo.",busy:"Lagataar kaafi checks ho gaye. Ek minute ruk ke try karo.",failed:"Checker abhi available nahi hai. Thodi der mein try karo.",until:"Tab tak message ke links mat kholo aur koi code mat batao."}};
 const IDS=['otp_shared','money_sent','apk_installed','remote_access','unauthorized_debit','phishing_link'];
 function madad(m,lg){
   const box=el(sheet,'div','madad');
@@ -420,30 +465,38 @@ const icons={
 };
 const $=id=>document.getElementById(id);
 const form=$('form'),input=$('message'),go=$('go'),sheet=$('sheet'),lang=$('language');
-let ctrl=null;
+let ctrl=null,radarState='';
 function el(parent,tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
 function chatting(on){document.body.classList.toggle('chatting',on)}
 function count(){$('count').textContent=input.value.length+' / 2000'}
 
 
-function bubble(parent,text,needles){
+function bubble(parent,text,needles,dangerLine){
   const b=el(parent,'div','bubble');b.dir='auto';
   const spans=[];
-  for(const n of needles){if(!n)continue;const at=text.indexOf(n);if(at>=0&&!spans.some(s=>at<s[1]&&at+n.length>s[0]))spans.push([at,at+n.length])}
-  spans.sort((a,b)=>a[0]-b[0]);
-  let p=0;
-  spans.forEach(([s,e],i)=>{b.append(text.slice(p,s));el(b,'mark','',text.slice(s,e)).style.setProperty('--i',i);p=e});
-  b.append(text.slice(p));
+  for(const n of needles){if(!n)continue;let from=0,at;while((at=text.indexOf(n,from))>=0){spans.push({s:at,e:at+n.length,kind:'mark'});from=at+n.length}}
+  if(dangerLine){const at=text.indexOf(dangerLine);if(at>=0)spans.push({s:at,e:at+dangerLine.length,kind:'danger'})}
+  const points=[...new Set([0,text.length,...spans.flatMap(s=>[s.s,s.e])])].sort((a,b)=>a-b);
+  let markIndex=0;
+  for(let i=0;i<points.length-1;i++){
+    const s=points[i],e=points[i+1];if(e<=s)continue;
+    const covered=spans.filter(x=>x.s<e&&x.e>s);const part=document.createTextNode(text.slice(s,e));
+    if(covered.some(x=>x.kind==='danger')){const mark=covered.some(x=>x.kind==='mark');const node=el(b,mark?'mark':'span',mark?'danger-highlight':'danger-highlight');node.classList.toggle('danger-mark',mark);node.textContent=part.textContent;if(mark)node.style.setProperty('--i',markIndex++)}
+    else if(covered.some(x=>x.kind==='mark')){const mark=el(b,'mark','',part.textContent);mark.style.setProperty('--i',markIndex++)}
+    else b.append(part);
+  }
 }
 function render(data,text,t){
   sheet.className='sheet';sheet.replaceChildren();
   const state=data.verdict==='red flags found'?'red':data.verdict==='matches official channels'?'official':'unknown';
-  bubble(sheet,text,state==='red'?[...(data.urls||[]).map(u=>u.raw),...(data.phone_numbers||[]),...(data.upi_ids||[])]:[]);
+  bubble(sheet,text,state==='red'?[...(data.urls||[]).map(u=>u.raw),...(data.phone_numbers||[]),...(data.upi_ids||[])]:[],data.danger_line);
+  if(data.danger_line)el(sheet,'div','danger-caption',t.dangerLine);
   let n=2;const step=(tag,cls)=>{const e=el(sheet,tag,cls+' step');e.style.setProperty('--n',n++);return e};
   const v=step('div','verdict '+state);
   const h=el(v,'h2');h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 40 43" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[state]+'</svg>');
   el(h,'span','',state==='unknown'&&data.red_flags?.length?t.careful:t.h[state]);el(v,'p','',data.message);
   if(data.red_flags?.length){const b=step('div','block');el(b,'h3','',t.signs);const ul=el(b,'ul','signs');data.red_flags.forEach(f=>el(ul,'li','',t.f[f]||f.replaceAll('_',' ')))}
+  if(data.looks_like&&(state==='red'||state==='unknown'&&data.red_flags?.length)){const b=step('div','block');el(b,'h3','',t.looksTitle);el(b,'div','known-example','“'+data.looks_like.text+'”');el(b,'small','known-meta',data.looks_like.script_or_language+' · '+t.meaningMatch+' · '+t.exampleLabel)}
   if(state==='unknown'){const b=step('div','block');el(b,'h3','',t.before);el(b,'div','',t.tip)}
   if(data.official_domain&&(state!=='unknown'||data.red_flags?.length)){const b=step('div','block');el(b,'h3','',state==='red'?t.compare:t.where);const c=el(b,'div','compare');
     if(state==='red'&&data.urls?.length){const d=el(c,'div','theirs');el(d,'small','',t.theirs);el(d,'b','',data.urls.map(u=>u.host).join(', '))}
@@ -452,9 +505,12 @@ function render(data,text,t){
     if(/^https:\/\//i.test(data.source_url||'')){const a=el(b,'a','source',t.source);a.href=data.source_url;a.target='_blank';a.rel='noopener noreferrer'}}
   if(state!=='official'){const u=step('div','block urgent');el(u,'span','',t.urgent);const a=el(u,'a','call',t.call);a.href='tel:1930'}
   if(state!=='official'){const b=el(step('div',''),'button','helpbtn',M[lang.value].open);b.type='button';b.onclick=()=>{b.parentElement.remove();madad(M[lang.value],lang.value)}}
-  if(state==='red'){const lg=lang.value,b=el(step('div',''),'button','again',R[lg][0]);b.type='button';
+  if(state==='red'||(state==='unknown'&&data.red_flags?.length)){const a=el(step('div',''),'a','again',t.warn);a.href='https://wa.me/?text='+encodeURIComponent(t.warnText);a.target='_blank';a.rel='noopener noreferrer'}
+  if(state==='red'){const lg=lang.value,w=step('div','report'),b=el(w,'button','again',R[lg][0]);b.type='button';
+    let saved='';try{saved=localStorage.getItem('state')||''}catch(e){}
+    const sp=stateSelect(w,L[lg].pick,saved,STATES);
     b.onclick=async()=>{b.disabled=true;b.textContent=R[lg][1];
-      try{const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw 0;const c=await r.json();
+      try{const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,state:sp.value})});if(!r.ok)throw 0;const c=await r.json();try{localStorage.setItem('state',sp.value)}catch(e){}sp.remove();
         b.textContent=c.count>1?R[lg][3].replace('#',c.count):R[lg][2];b.disabled=false;b.onclick=()=>location.hash='#radar'}
       catch(e){b.textContent=R[lg][4];b.disabled=false}}}
   if(data.top_matches?.length){const d=step('details','');el(d,'summary','',t.similar);data.top_matches.forEach(m=>{const r=el(d,'div','match',m.example);el(r,'small','',m.label+', similarity '+m.score)})}
@@ -476,13 +532,13 @@ form.addEventListener('submit',async e=>{
   try{
     const res=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,language:lang.value}),signal:ctrl.signal});
     const data=await res.json().catch(()=>({}));
-    if(!res.ok||!data.verdict)throw new Error(data.error||'The check could not be completed. Please try again in a moment.');
+    if(!res.ok||!data.verdict)throw new Error(res.status===429?'busy':'failed');
     render(data,text,t);
   }catch(err){
     if(err.name==='AbortError')return;
     input.value=text;count();sheet.className='sheet lit';sheet.replaceChildren();bubble(sheet,text,[]);
-    const v=el(sheet,'div','verdict');el(el(v,'h2'),'span','',"We couldn't check this just now");
-    el(v,'p','',(err instanceof TypeError?"We couldn't reach the checker. Check your internet and try again.":err.message)+" Until then, don't tap links or share codes from the message.");
+    const v=el(sheet,'div','verdict');el(el(v,'h2'),'span','',E[lang.value].title);
+    el(v,'p','',E[lang.value][err instanceof TypeError?'offline':err.message==='busy'?'busy':'failed']+' '+E[lang.value].until);
     const u=el(sheet,'div','block urgent');el(u,'span','',t.urgent);const a=el(u,'a','call',t.call);a.href='tel:1930';
   }finally{go.disabled=false}
 });
@@ -513,8 +569,12 @@ async function loadRadar(){
   const box=$('camps');
   try{const list=await (await fetch('/api/campaigns')).json();box.replaceChildren();
     if(!list.length){el(box,'div','glass empty',X.empty[site]);return}
-    list.sort((a,b)=>b.count-a.count).forEach(c=>{const d=el(box,'div','glass camp');
-      const n=el(d,'div','n',String(c.count));el(n,'small','',(c.count===1?X.report:X.reports)[site]);
+    const names=[...new Set(list.flatMap(c=>Object.keys(c.states||{})))].sort();
+    if(!names.includes(radarState))radarState='';
+    if(names.length){const s=stateSelect(box,L[site].all,radarState,names);s.onchange=()=>{radarState=s.value;loadRadar()}}
+    const num=c=>radarState?(c.states||{})[radarState]||0:c.count;
+    list.filter(c=>num(c)).sort((a,b)=>num(b)-num(a)).forEach(c=>{const d=el(box,'div','glass camp');
+      const n=el(d,'div','n',String(num(c)));el(n,'small','',(num(c)===1?X.report:X.reports)[site]);
       const t=el(d,'div');
       if(c.example){const q=el(t,'q','',c.example);q.dir='auto'}else el(t,'span','hidden-text',X.hidden[site]);
       const g=el(t,'div','tags');c.scripts.forEach(x=>el(g,'span','',x));if(c.demo)el(g,'span','',X.demo[site])});
@@ -523,6 +583,8 @@ async function loadRadar(){
 const route=()=>{const app=location.hash==='#check',rad=location.hash==='#radar';document.body.classList.toggle('radar-on',rad);if(rad)loadRadar();document.body.classList.toggle('app',app);window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 $('theme').onclick=()=>{const d=document.documentElement.dataset,t=d.theme==='dark'?'light':'dark';d.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+const bt=$('bigtext'),syncBt=()=>bt.setAttribute('aria-pressed',document.documentElement.dataset.bigtext==='1'?'true':'false');
+syncBt();bt.onclick=()=>{const d=document.documentElement.dataset,on=d.bigtext!=='1';if(on)d.bigtext='1';else delete d.bigtext;try{localStorage.setItem('bigtext',on?'1':'0')}catch(e){}syncBt()};
 const hellos=[['Hinglish','Ruko zara, sabar karo.'],['हिन्दी','रुको ज़रा, सब्र करो।'],['English','Wait a second. Be patient.'],['தமிழ்','கொஞ்சம் நில், பொறுமையா இரு.'],['বাংলা','একটু থামো, সবুর করো।'],['తెలుగు','కాస్త ఆగు, ఓపిక పట్టు.'],['मराठी','जरा थांब, धीर धर.'],['ગુજરાતી','જરા થોભો, ધીરજ રાખો.'],['ಕನ್ನಡ','ಸ್ವಲ್ಪ ನಿಲ್ಲು, ತಾಳ್ಮೆ ಇರಲಿ.'],['മലയാളം','ഒന്ന് നിൽക്കൂ, ക്ഷമിക്കൂ.'],['ਪੰਜਾਬੀ','ਰੁਕੋ ਜ਼ਰਾ, ਸਬਰ ਕਰੋ।'],['ଓଡ଼ିଆ','ଟିକେ ରୁହ, ଧୈର୍ଯ୍ୟ ଧର।']];
 const morph=$('morph'),langname=$('langname');let hi=0;
 function setHello(i){morph.textContent=hellos[i][1];langname.textContent=hellos[i][0];
@@ -533,7 +595,7 @@ setInterval(()=>{if(document.hidden||document.body.classList.contains('app'))ret
   morph.classList.add('out');langname.classList.add('out');
   setTimeout(()=>{for(let n=0;n<hellos.length;n++){hi=(hi+1)%hellos.length;if(setHello(hi))break}
     morph.classList.remove('out');langname.classList.remove('out')},650)},2800);
-const I18N={".chip:nth-child(5)": {"en": "Fake police call, English", "hi": "नकली पुलिस कॉल, अंग्रेज़ी", "ta": "போலி போலீஸ் அழைப்பு, ஆங்கிலம்", "hinglish": "Fake police call, English"}, ".cta a.tg span": {"en": "Add bot on Telegram", "hi": "Telegram पर बॉट जोड़ें", "ta": "Telegram-இல் bot சேர்க்க", "hinglish": "Telegram pe bot add karo"}, ".navlink": {"en": "Scam radar", "hi": "स्कैम रडार", "ta": "மோசடி ரேடார்", "hinglish": "Scam radar"}, "header a.help:not(.navlink)|.cta a[href^=\"tel\"]": {"en": "Lost money? Call 1930", "hi": "पैसे गए? 1930 पर कॉल करें", "ta": "பணம் போனதா? 1930", "hinglish": "Paise gaye? 1930 call karo"}, ".pitch h1": {"en": "Savdhaan rahiye,\nsatark rahiye.", "hi": "सावधान रहिए,\nसतर्क रहिए।", "ta": "கவனமாக இருங்கள்,\nவிழிப்பாக இருங்கள்.", "hinglish": "Savdhaan rahiye,\nsatark rahiye."}, ".pitch p": {"en": "Got a message that feels off? Paste it in. We'll tell you what's wrong with it, before you tap or pay.", "hi": "कोई मैसेज अजीब लग रहा है? यहाँ डालिए। टैप या पेमेंट से पहले हम बताएँगे कि इसमें क्या गड़बड़ है।", "ta": "ஒரு செய்தி சரியில்லை என்று தோன்றுகிறதா? இங்கே ஒட்டுங்கள். தட்டும் அல்லது பணம் கட்டும் முன் அதில் என்ன தவறு என்று சொல்கிறோம்.", "hinglish": "Koi message ajeeb lag raha hai? Yahan paste karo. Tap ya pay karne se pehle bata denge isme kya gadbad hai."}, ".cta a[href=\"#check\"]": {"en": "Check a message", "hi": "मैसेज जाँचें", "ta": "செய்தியைச் சரிபார்க்க", "hinglish": "Message check karo"}, ".minitext": {"en": "Paste it here", "hi": "यहाँ पेस्ट करें", "ta": "இங்கே ஒட்டுங்கள்", "hinglish": "Yahan paste karo"}, "main .hero h1": {"en": "Show me the message.", "hi": "मैसेज दिखाइए।", "ta": "செய்தியைக் காட்டுங்கள்.", "hinglish": "Message dikhao."}, ".lede": {"en": "Paste what scared you. We'll look at it together, before you tap or pay anything.", "hi": "जिससे डर लगा, वो यहाँ डालिए। कुछ भी टैप या पे करने से पहले साथ में देखते हैं।", "ta": "உங்களைப் பயமுறுத்தியதை ஒட்டுங்கள். எதையும் தட்டும் முன் சேர்ந்து பார்ப்போம்.", "hinglish": "Jisse darr laga, woh paste karo. Kuch bhi tap ya pay karne se pehle saath mein dekhte hain."}, "#message@placeholder": {"en": "Paste an SMS, WhatsApp or email", "hi": "SMS, WhatsApp या ईमेल यहाँ पेस्ट करें", "ta": "SMS, WhatsApp அல்லது மின்னஞ்சலை ஒட்டுங்கள்", "hinglish": "SMS, WhatsApp ya email paste karo"}, ".chip:nth-child(1)": {"en": "Power cut threat, Hindi", "hi": "बिजली कटने की धमकी, हिंदी", "ta": "மின்வெட்டு மிரட்டல், இந்தி", "hinglish": "Bijli katne ki dhamki, Hindi"}, ".chip:nth-child(2)": {"en": "Power cut threat, Tamil", "hi": "बिजली कटने की धमकी, तमिल", "ta": "மின்வெட்டு மிரட்டல், தமிழ்", "hinglish": "Bijli katne ki dhamki, Tamil"}, ".chip:nth-child(3)": {"en": "Bill receipt, English", "hi": "बिल की रसीद, अंग्रेज़ी", "ta": "பில் ரசீது, ஆங்கிலம்", "hinglish": "Bill receipt, English"}, ".chip:nth-child(4)": {"en": "Normal chat, Hinglish", "hi": "आम बातचीत, हिंग्लिश", "ta": "சாதாரண பேச்சு, ஹிங்கிலிஷ்", "hinglish": "Normal chat, Hinglish"}, ".privacy": {"en": "Your message is sent to BharatGen's Param 2 to be compared with known examples. Remove any real OTP, PIN or password first. We never open the links in it.", "hi": "आपका मैसेज जाने-पहचाने उदाहरणों से तुलना के लिए BharatGen के Param 2 को भेजा जाता है। असली OTP, PIN या पासवर्ड पहले हटा दें। हम इसके लिंक कभी नहीं खोलते।", "ta": "உங்கள் செய்தி எடுத்துக்காட்டுகளுடன் ஒப்பிட BharatGen-இன் Param 2-க்கு அனுப்பப்படும். உண்மையான OTP, PIN, கடவுச்சொல்லை முதலில் நீக்குங்கள். அதில் உள்ள இணைப்புகளை நாங்கள் திறக்க மாட்டோம்.", "hinglish": "Tumhara message known examples se compare karne ke liye BharatGen ke Param 2 ko jaata hai. Asli OTP, PIN ya password pehle hata do. Hum iske links kabhi nahi kholte."}, ".more section:nth-child(1) h2": {"en": "How it works", "hi": "यह कैसे काम करता है", "ta": "இது எப்படி வேலை செய்கிறது", "hinglish": "Yeh kaise kaam karta hai"}, ".tile:nth-child(1) b": {"en": "Paste it", "hi": "पेस्ट करें", "ta": "ஒட்டுங்கள்", "hinglish": "Paste karo"}, ".tile:nth-child(1) span": {"en": "Any SMS, WhatsApp or email, in the words it came in.", "hi": "कोई भी SMS, WhatsApp या ईमेल, जैसा आया वैसा ही।", "ta": "எந்த SMS, WhatsApp அல்லது மின்னஞ்சலும், வந்த மாதிரியே.", "hinglish": "Koi bhi SMS, WhatsApp ya email, jaisa aaya waisa hi."}, ".tile:nth-child(2) b": {"en": "We read it", "hi": "हम पढ़ते हैं", "ta": "நாங்கள் படிக்கிறோம்", "hinglish": "Hum padhte hain"}, ".tile:nth-child(2) span": {"en": "Param 2 compares its meaning with known examples, and we check its links and numbers.", "hi": "Param 2 इसके मतलब की तुलना उदाहरणों से करता है, और हम इसके लिंक और नंबर जाँचते हैं।", "ta": "Param 2 அதன் பொருளை எடுத்துக்காட்டுகளுடன் ஒப்பிடுகிறது; இணைப்புகளையும் எண்களையும் நாங்கள் சரிபார்க்கிறோம்.", "hinglish": "Param 2 iska meaning examples se compare karta hai, aur hum links aur numbers check karte hain."}, ".tile:nth-child(3) b": {"en": "You decide", "hi": "फ़ैसला आपका", "ta": "முடிவு உங்களுடையது", "hinglish": "Decide tum karo"}, ".tile:nth-child(3) span": {"en": "You see what looked wrong and where the official website is.", "hi": "आप देखते हैं कि क्या गड़बड़ थी और आधिकारिक वेबसाइट कौन-सी है।", "ta": "எது தவறாக இருந்தது, அதிகாரப்பூர்வ இணையதளம் எது என்று பார்க்கிறீர்கள்.", "hinglish": "Tumhe dikhta hai kya galat tha aur official website kaunsi hai."}, ".more section:nth-child(2) h2": {"en": "Three things worth remembering", "hi": "तीन बातें याद रखें", "ta": "நினைவில் வைக்க மூன்று விஷயங்கள்", "hinglish": "Teen baatein yaad rakho"}, ".never p:nth-child(1)": {"en": "Nobody real needs your OTP or PIN.", "hi": "किसी असली इंसान को आपका OTP या PIN नहीं चाहिए।", "ta": "உண்மையான யாருக்கும் உங்கள் OTP அல்லது PIN தேவையில்லை.", "hinglish": "Kisi asli insaan ko tumhara OTP ya PIN nahi chahiye."}, ".never p:nth-child(2)": {"en": "You never have to install an app to keep your electricity on.", "hi": "बिजली चालू रखने के लिए कभी कोई ऐप नहीं डालना पड़ता।", "ta": "மின்சாரம் தொடர எந்தச் செயலியையும் நிறுவ வேண்டியதில்லை.", "hinglish": "Bijli chalu rakhne ke liye kabhi koi app nahi daalna padta."}, ".never p:nth-child(3)": {"en": "If a message rushes you, that's your cue to slow down.", "hi": "मैसेज जल्दी करवाए, तो समझिए रुकने का समय है।", "ta": "ஒரு செய்தி உங்களை அவசரப்படுத்தினால், அதுவே நிதானிக்க வேண்டிய நேரம்.", "hinglish": "Message jaldi karwaye, to samjho rukne ka time hai."}, "footer p": {"en": "Ruko points out warning signs. It can't promise a message is safe or prove who sent it. Examples are made up.", "hi": "रुको ख़तरे के संकेत बताता है। यह वादा नहीं कर सकता कि मैसेज सुरक्षित है, न साबित कर सकता है कि किसने भेजा। उदाहरण बनाए हुए हैं।", "ta": "Ruko எச்சரிக்கை அறிகுறிகளைக் காட்டுகிறது. செய்தி பாதுகாப்பானது என்று உறுதியளிக்கவோ, யார் அனுப்பினார் என்று நிரூபிக்கவோ முடியாது. எடுத்துக்காட்டுகள் கற்பனை.", "hinglish": "Ruko warning signs batata hai. Yeh promise nahi kar sakta ki message safe hai, na prove ki kisne bheja. Examples banaye hue hain."}, ".radar h1": {"en": "Batao: what's going around", "hi": "बताओ: आजकल क्या चल रहा है", "ta": "Batao: இப்போது என்ன பரவுகிறது", "hinglish": "Batao: aajkal kya chal raha hai"}, ".radar>p": {"en": "The same scam, sent in different languages, shows up here as one. Message text appears once three people have reported it.", "hi": "एक ही स्कैम, अलग-अलग भाषाओं में, यहाँ एक दिखता है। तीन लोग रिपोर्ट करें तब मैसेज दिखता है।", "ta": "வெவ்வேறு மொழிகளில் வரும் ஒரே மோசடி இங்கே ஒன்றாகத் தெரியும். மூன்று பேர் புகாரளித்த பின் செய்தி காட்டப்படும்.", "hinglish": "Same scam, alag languages mein, yahan ek dikhta hai. Teen log report karein tab message dikhta hai."}};
+const I18N={"#bigtext@aria-label": {"en": "Larger text", "hi": "बड़ा टेक्स्ट", "ta": "பெரிய எழுத்து", "hinglish": "Bada text"}, ".chip:nth-child(5)": {"en": "Fake police call, English", "hi": "नकली पुलिस कॉल, अंग्रेज़ी", "ta": "போலி போலீஸ் அழைப்பு, ஆங்கிலம்", "hinglish": "Fake police call, English"}, ".cta a.tg span": {"en": "Add bot on Telegram", "hi": "Telegram पर बॉट जोड़ें", "ta": "Telegram-இல் bot சேர்க்க", "hinglish": "Telegram pe bot add karo"}, ".navlink": {"en": "Scam radar", "hi": "स्कैम रडार", "ta": "மோசடி ரேடார்", "hinglish": "Scam radar"}, "header a.help:not(.navlink)|.cta a[href^=\"tel\"]": {"en": "Lost money? Call 1930", "hi": "पैसे गए? 1930 पर कॉल करें", "ta": "பணம் போனதா? 1930", "hinglish": "Paise gaye? 1930 call karo"}, ".pitch h1": {"en": "Savdhaan rahiye,\nsatark rahiye.", "hi": "सावधान रहिए,\nसतर्क रहिए।", "ta": "கவனமாக இருங்கள்,\nவிழிப்பாக இருங்கள்.", "hinglish": "Savdhaan rahiye,\nsatark rahiye."}, ".pitch p": {"en": "Got a message that feels off? Paste it in. We'll tell you what's wrong with it, before you tap or pay.", "hi": "कोई मैसेज अजीब लग रहा है? यहाँ डालिए। टैप या पेमेंट से पहले हम बताएँगे कि इसमें क्या गड़बड़ है।", "ta": "ஒரு செய்தி சரியில்லை என்று தோன்றுகிறதா? இங்கே ஒட்டுங்கள். தட்டும் அல்லது பணம் கட்டும் முன் அதில் என்ன தவறு என்று சொல்கிறோம்.", "hinglish": "Koi message ajeeb lag raha hai? Yahan paste karo. Tap ya pay karne se pehle bata denge isme kya gadbad hai."}, ".cta a[href=\"#check\"]": {"en": "Check a message", "hi": "मैसेज जाँचें", "ta": "செய்தியைச் சரிபார்க்க", "hinglish": "Message check karo"}, ".minitext": {"en": "Paste it here", "hi": "यहाँ पेस्ट करें", "ta": "இங்கே ஒட்டுங்கள்", "hinglish": "Yahan paste karo"}, "main .hero h1": {"en": "Show me the message.", "hi": "मैसेज दिखाइए।", "ta": "செய்தியைக் காட்டுங்கள்.", "hinglish": "Message dikhao."}, ".lede": {"en": "Paste what scared you. We'll look at it together, before you tap or pay anything.", "hi": "जिससे डर लगा, वो यहाँ डालिए। कुछ भी टैप या पे करने से पहले साथ में देखते हैं।", "ta": "உங்களைப் பயமுறுத்தியதை ஒட்டுங்கள். எதையும் தட்டும் முன் சேர்ந்து பார்ப்போம்.", "hinglish": "Jisse darr laga, woh paste karo. Kuch bhi tap ya pay karne se pehle saath mein dekhte hain."}, "#message@placeholder": {"en": "Paste an SMS, WhatsApp or email", "hi": "SMS, WhatsApp या ईमेल यहाँ पेस्ट करें", "ta": "SMS, WhatsApp அல்லது மின்னஞ்சலை ஒட்டுங்கள்", "hinglish": "SMS, WhatsApp ya email paste karo"}, ".chip:nth-child(1)": {"en": "Power cut threat, Hindi", "hi": "बिजली कटने की धमकी, हिंदी", "ta": "மின்வெட்டு மிரட்டல், இந்தி", "hinglish": "Bijli katne ki dhamki, Hindi"}, ".chip:nth-child(2)": {"en": "Power cut threat, Tamil", "hi": "बिजली कटने की धमकी, तमिल", "ta": "மின்வெட்டு மிரட்டல், தமிழ்", "hinglish": "Bijli katne ki dhamki, Tamil"}, ".chip:nth-child(3)": {"en": "Bill receipt, English", "hi": "बिल की रसीद, अंग्रेज़ी", "ta": "பில் ரசீது, ஆங்கிலம்", "hinglish": "Bill receipt, English"}, ".chip:nth-child(4)": {"en": "Normal chat, Hinglish", "hi": "आम बातचीत, हिंग्लिश", "ta": "சாதாரண பேச்சு, ஹிங்கிலிஷ்", "hinglish": "Normal chat, Hinglish"}, ".privacy": {"en": "Your message is sent to BharatGen's Param 2 to be compared with known examples. Remove any real OTP, PIN or password first. We never open the links in it.", "hi": "आपका मैसेज जाने-पहचाने उदाहरणों से तुलना के लिए BharatGen के Param 2 को भेजा जाता है। असली OTP, PIN या पासवर्ड पहले हटा दें। हम इसके लिंक कभी नहीं खोलते।", "ta": "உங்கள் செய்தி எடுத்துக்காட்டுகளுடன் ஒப்பிட BharatGen-இன் Param 2-க்கு அனுப்பப்படும். உண்மையான OTP, PIN, கடவுச்சொல்லை முதலில் நீக்குங்கள். அதில் உள்ள இணைப்புகளை நாங்கள் திறக்க மாட்டோம்.", "hinglish": "Tumhara message known examples se compare karne ke liye BharatGen ke Param 2 ko jaata hai. Asli OTP, PIN ya password pehle hata do. Hum iske links kabhi nahi kholte."}, ".more section:nth-child(1) h2": {"en": "How it works", "hi": "यह कैसे काम करता है", "ta": "இது எப்படி வேலை செய்கிறது", "hinglish": "Yeh kaise kaam karta hai"}, ".tile:nth-child(1) b": {"en": "Paste it", "hi": "पेस्ट करें", "ta": "ஒட்டுங்கள்", "hinglish": "Paste karo"}, ".tile:nth-child(1) span": {"en": "Any SMS, WhatsApp or email, in the words it came in.", "hi": "कोई भी SMS, WhatsApp या ईमेल, जैसा आया वैसा ही।", "ta": "எந்த SMS, WhatsApp அல்லது மின்னஞ்சலும், வந்த மாதிரியே.", "hinglish": "Koi bhi SMS, WhatsApp ya email, jaisa aaya waisa hi."}, ".tile:nth-child(2) b": {"en": "We read it", "hi": "हम पढ़ते हैं", "ta": "நாங்கள் படிக்கிறோம்", "hinglish": "Hum padhte hain"}, ".tile:nth-child(2) span": {"en": "Param 2 compares its meaning with known examples, and we check its links and numbers.", "hi": "Param 2 इसके मतलब की तुलना उदाहरणों से करता है, और हम इसके लिंक और नंबर जाँचते हैं।", "ta": "Param 2 அதன் பொருளை எடுத்துக்காட்டுகளுடன் ஒப்பிடுகிறது; இணைப்புகளையும் எண்களையும் நாங்கள் சரிபார்க்கிறோம்.", "hinglish": "Param 2 iska meaning examples se compare karta hai, aur hum links aur numbers check karte hain."}, ".tile:nth-child(3) b": {"en": "You decide", "hi": "फ़ैसला आपका", "ta": "முடிவு உங்களுடையது", "hinglish": "Decide tum karo"}, ".tile:nth-child(3) span": {"en": "You see what looked wrong and where the official website is.", "hi": "आप देखते हैं कि क्या गड़बड़ थी और आधिकारिक वेबसाइट कौन-सी है।", "ta": "எது தவறாக இருந்தது, அதிகாரப்பூர்வ இணையதளம் எது என்று பார்க்கிறீர்கள்.", "hinglish": "Tumhe dikhta hai kya galat tha aur official website kaunsi hai."}, ".more section:nth-child(2) h2": {"en": "Three things worth remembering", "hi": "तीन बातें याद रखें", "ta": "நினைவில் வைக்க மூன்று விஷயங்கள்", "hinglish": "Teen baatein yaad rakho"}, ".never p:nth-child(1)": {"en": "Nobody real needs your OTP or PIN.", "hi": "किसी असली इंसान को आपका OTP या PIN नहीं चाहिए।", "ta": "உண்மையான யாருக்கும் உங்கள் OTP அல்லது PIN தேவையில்லை.", "hinglish": "Kisi asli insaan ko tumhara OTP ya PIN nahi chahiye."}, ".never p:nth-child(2)": {"en": "You never have to install an app to keep your electricity on.", "hi": "बिजली चालू रखने के लिए कभी कोई ऐप नहीं डालना पड़ता।", "ta": "மின்சாரம் தொடர எந்தச் செயலியையும் நிறுவ வேண்டியதில்லை.", "hinglish": "Bijli chalu rakhne ke liye kabhi koi app nahi daalna padta."}, ".never p:nth-child(3)": {"en": "If a message rushes you, that's your cue to slow down.", "hi": "मैसेज जल्दी करवाए, तो समझिए रुकने का समय है।", "ta": "ஒரு செய்தி உங்களை அவசரப்படுத்தினால், அதுவே நிதானிக்க வேண்டிய நேரம்.", "hinglish": "Message jaldi karwaye, to samjho rukne ka time hai."}, "footer p": {"en": "Ruko points out warning signs. It can't promise a message is safe or prove who sent it. Examples are made up.", "hi": "रुको ख़तरे के संकेत बताता है। यह वादा नहीं कर सकता कि मैसेज सुरक्षित है, न साबित कर सकता है कि किसने भेजा। उदाहरण बनाए हुए हैं।", "ta": "Ruko எச்சரிக்கை அறிகுறிகளைக் காட்டுகிறது. செய்தி பாதுகாப்பானது என்று உறுதியளிக்கவோ, யார் அனுப்பினார் என்று நிரூபிக்கவோ முடியாது. எடுத்துக்காட்டுகள் கற்பனை.", "hinglish": "Ruko warning signs batata hai. Yeh promise nahi kar sakta ki message safe hai, na prove ki kisne bheja. Examples banaye hue hain."}, ".radar h1": {"en": "Batao: what's going around", "hi": "बताओ: आजकल क्या चल रहा है", "ta": "Batao: இப்போது என்ன பரவுகிறது", "hinglish": "Batao: aajkal kya chal raha hai"}, ".radar>p": {"en": "The same scam, sent in different languages, shows up here as one. Message text appears once three people have reported it.", "hi": "एक ही स्कैम, अलग-अलग भाषाओं में, यहाँ एक दिखता है। तीन लोग रिपोर्ट करें तब मैसेज दिखता है।", "ta": "வெவ்வேறு மொழிகளில் வரும் ஒரே மோசடி இங்கே ஒன்றாகத் தெரியும். மூன்று பேர் புகாரளித்த பின் செய்தி காட்டப்படும்.", "hinglish": "Same scam, alag languages mein, yahan ek dikhta hai. Teen log report karein tab message dikhta hai."}};
 const X={"empty": {"en": "Nothing reported yet. Check a suspicious message, then tap \"Warn others\".", "hi": "अभी कोई रिपोर्ट नहीं। कोई संदिग्ध मैसेज जाँचें, फिर \"दूसरों को सावधान करें\" दबाएँ।", "ta": "இன்னும் புகார் இல்லை. ஒரு செய்தியைச் சரிபார்த்து, மற்றவர்களை எச்சரிக்கவும்.", "hinglish": "Abhi koi report nahi. Message check karo, phir \"Dusron ko warn karo\" dabao."}, "report": {"en": "report", "hi": "रिपोर्ट", "ta": "புகார்", "hinglish": "report"}, "reports": {"en": "reports", "hi": "रिपोर्टें", "ta": "புகார்கள்", "hinglish": "reports"}, "hidden": {"en": "Message text is hidden until three people report this.", "hi": "तीन रिपोर्ट आने तक मैसेज छिपा है।", "ta": "மூன்று பேர் புகாரளிக்கும் வரை செய்தி மறைக்கப்பட்டுள்ளது.", "hinglish": "Teen reports aane tak message hidden hai."}, "demo": {"en": "demo data", "hi": "डेमो डेटा", "ta": "டெமோ தரவு", "hinglish": "demo data"}, "loadfail": {"en": "Couldn't load the radar. Refresh to try again.", "hi": "रडार लोड नहीं हुआ। रिफ़्रेश करें।", "ta": "ரேடாரை ஏற்ற முடியவில்லை. புதுப்பிக்கவும்.", "hinglish": "Radar load nahi hua. Refresh karo."}};
 let site='en';try{site=localStorage.getItem('site-lang')||'en'}catch(e){}
 if(!T[site])site='en';

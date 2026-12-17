@@ -190,7 +190,7 @@ class JaanchEngine:
             raise ValueError("Enter a message to check.")
         if len(text) > 2000:
             raise ValueError("Message is too long. Limit: 2000 characters.")
-        if language not in MESSAGES:
+        if not isinstance(language, str) or language not in MESSAGES:
             language = "en"
         flags, urls, numbers, upi_ids = red_flags(text)
         vector = self.client.embed([text])[0]

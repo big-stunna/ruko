@@ -69,9 +69,11 @@ body.chatting .thread{grid-template-rows:1fr;opacity:1;visibility:visible;transi
 @keyframes dot{0%,100%{opacity:.25;transform:translateY(0)}45%{opacity:.9;transform:translateY(-4px)}}
 mark{color:inherit;border-radius:7px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(rgba(255,120,130,.55),rgba(255,120,130,.55)) left/0% 100% no-repeat;transition:background-size 1100ms var(--ease);transition-delay:calc(350ms + var(--i)*450ms)}
 .lit mark{background-size:100% 100%}
-.danger-highlight{background:linear-gradient(rgba(255,190,65,.55),rgba(255,190,65,.55));border-radius:4px}
+.danger-highlight,.lit mark.danger-highlight{background:rgba(255,190,65,.55);color:inherit;padding:2px 0;border-radius:0;-webkit-box-decoration-break:slice;box-decoration-break:slice;transition:none}
+mark.danger-highlight{text-decoration:underline;text-decoration-color:rgba(255,150,160,.95);text-decoration-thickness:2px;text-underline-offset:3px}
 .danger-caption{align-self:flex-end;max-width:88%;margin:-8px 4px 4px;color:var(--soft);font-size:13px}
 .known-example{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.5}
+.known-meta{display:block;margin-top:8px;font-size:.85em;color:var(--soft)}
 
 .verdict,.block,details.step{border-radius:24px;padding:18px 20px;max-width:94%}
 .verdict{border-radius:24px 24px 24px 7px;color:var(--amber);background:var(--amber-bg)}
@@ -282,9 +284,12 @@ header{position:relative;z-index:10}
 .dd-btn .globe{width:19px;height:19px;transform:none!important}
 @media(max-width:1020px){header .help:not(.theme){padding:0 12px;font-size:14px}}
 @media(max-width:600px){.sitedd .dd-btn{padding:0 11px;gap:0}.sitedd .dd-btn span,.sitedd .dd-btn svg:not(.globe){display:none}header .actions{gap:6px}header a.navlink{padding:0 10px!important}}
-.report{display:grid;gap:8px;justify-items:start}
+.report{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:start}
+.report select{width:min(100%,340px)}
 .statepick{font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:999px;padding:10px 14px;min-height:44px;max-width:100%;justify-self:start;cursor:pointer}
 .statepick option{color:#111;background:#fff}
+.again,.helpbtn{height:auto;max-width:100%;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:start}
+.helpbtn{padding-left:22px;padding-right:22px}
 </style>
 </head>
 <body>
@@ -427,6 +432,11 @@ const L={en:{pick:"Your state (optional)",all:"All India",none:"Nothing reported
 function stateSelect(parent,first,value,names){const s=el(parent,'select','statepick');
   el(s,'option','',first).value='';names.forEach(n=>{el(s,'option','',n).value=n});
   s.value=names.includes(value)?value:'';s.setAttribute('aria-label',first);return s}
+const E={
+ en:{title:"We couldn't check this just now",offline:"We couldn't reach the checker. Check your internet and try again.",busy:"That's a lot of checks in a row. Wait a minute and try again.",failed:"The checker isn't available right now. Please try again in a moment.",until:"Until then, don't tap links or share codes from the message."},
+ hi:{title:"हम इसे अभी जाँच नहीं पाए",offline:"चेकर से संपर्क नहीं हो पाया। इंटरनेट देखें और फिर कोशिश करें।",busy:"आपने लगातार कई मैसेज जाँचे। एक मिनट रुककर फिर कोशिश करें।",failed:"चेकर अभी उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।",until:"तब तक मैसेज के लिंक न खोलें और कोई कोड न बताएं।"},
+ ta:{title:"இப்போது இதைச் சரிபார்க்க முடியவில்லை",offline:"இணைப்பு கிடைக்கவில்லை. இணையத்தைப் பார்த்து மீண்டும் முயலுங்கள்.",busy:"தொடர்ந்து பல செய்திகளைச் சரிபார்த்துள்ளீர்கள். ஒரு நிமிடம் கழித்து முயலுங்கள்.",failed:"இப்போது சரிபார்ப்பு கிடைக்கவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.",until:"அதுவரை செய்தியில் உள்ள இணைப்புகளைத் தட்டாதீர்கள், குறியீடுகளைப் பகிராதீர்கள்."},
+ hinglish:{title:"Abhi yeh check nahi ho paaya",offline:"Checker tak nahi pahunch paaye. Internet dekho aur dobara try karo.",busy:"Lagataar kaafi checks ho gaye. Ek minute ruk ke try karo.",failed:"Checker abhi available nahi hai. Thodi der mein try karo.",until:"Tab tak message ke links mat kholo aur koi code mat batao."}};
 const IDS=['otp_shared','money_sent','apk_installed','remote_access','unauthorized_debit','phishing_link'];
 function madad(m,lg){
   const box=el(sheet,'div','madad');
@@ -485,8 +495,8 @@ function render(data,text,t){
   const v=step('div','verdict '+state);
   const h=el(v,'h2');h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 40 43" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[state]+'</svg>');
   el(h,'span','',state==='unknown'&&data.red_flags?.length?t.careful:t.h[state]);el(v,'p','',data.message);
-  if(data.looks_like&&(state==='red'||state==='unknown'&&data.red_flags?.length)){const b=step('div','block');el(b,'h3','',t.looksTitle);el(b,'div','known-example','“'+data.looks_like.text+'”');el(b,'p','',data.looks_like.script_or_language+' · '+t.meaningMatch+' · '+t.exampleLabel)}
   if(data.red_flags?.length){const b=step('div','block');el(b,'h3','',t.signs);const ul=el(b,'ul','signs');data.red_flags.forEach(f=>el(ul,'li','',t.f[f]||f.replaceAll('_',' ')))}
+  if(data.looks_like&&(state==='red'||state==='unknown'&&data.red_flags?.length)){const b=step('div','block');el(b,'h3','',t.looksTitle);el(b,'div','known-example','“'+data.looks_like.text+'”');el(b,'small','known-meta',data.looks_like.script_or_language+' · '+t.meaningMatch+' · '+t.exampleLabel)}
   if(state==='unknown'){const b=step('div','block');el(b,'h3','',t.before);el(b,'div','',t.tip)}
   if(data.official_domain&&(state!=='unknown'||data.red_flags?.length)){const b=step('div','block');el(b,'h3','',state==='red'?t.compare:t.where);const c=el(b,'div','compare');
     if(state==='red'&&data.urls?.length){const d=el(c,'div','theirs');el(d,'small','',t.theirs);el(d,'b','',data.urls.map(u=>u.host).join(', '))}
@@ -522,13 +532,13 @@ form.addEventListener('submit',async e=>{
   try{
     const res=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,language:lang.value}),signal:ctrl.signal});
     const data=await res.json().catch(()=>({}));
-    if(!res.ok||!data.verdict)throw new Error(data.error||'The check could not be completed. Please try again in a moment.');
+    if(!res.ok||!data.verdict)throw new Error(res.status===429?'busy':'failed');
     render(data,text,t);
   }catch(err){
     if(err.name==='AbortError')return;
     input.value=text;count();sheet.className='sheet lit';sheet.replaceChildren();bubble(sheet,text,[]);
-    const v=el(sheet,'div','verdict');el(el(v,'h2'),'span','',"We couldn't check this just now");
-    el(v,'p','',(err instanceof TypeError?"We couldn't reach the checker. Check your internet and try again.":err.message)+" Until then, don't tap links or share codes from the message.");
+    const v=el(sheet,'div','verdict');el(el(v,'h2'),'span','',E[lang.value].title);
+    el(v,'p','',E[lang.value][err instanceof TypeError?'offline':err.message==='busy'?'busy':'failed']+' '+E[lang.value].until);
     const u=el(sheet,'div','block urgent');el(u,'span','',t.urgent);const a=el(u,'a','call',t.call);a.href='tel:1930';
   }finally{go.disabled=false}
 });
