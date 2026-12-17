@@ -72,7 +72,11 @@ mark{color:inherit;border-radius:7px;padding:1px 4px;-webkit-box-decoration-brea
 .lit mark{background-size:100% 100%}
 .danger-highlight,.lit mark.danger-highlight{background:rgba(255,66,82,.5);color:inherit;padding:2px 0;border-radius:0;-webkit-box-decoration-break:slice;box-decoration-break:slice;transition:none}
 mark.danger-highlight{text-decoration:underline;text-decoration-color:rgba(255,150,160,.95);text-decoration-thickness:2px;text-underline-offset:3px}
-.danger-caption{align-self:flex-end;max-width:88%;margin:-8px 4px 4px;color:var(--soft);font-size:13px}
+.danger-caption{align-self:stretch;display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 10px;max-width:100%;margin:0 0 14px;padding:14px 16px;border:1px solid rgba(255,66,82,.4);border-left:4px solid #ff4252;border-radius:18px;background:var(--glass);color:var(--ink);font-size:16px;line-height:1.4}
+.danger-icon{grid-row:1 / span 2;width:22px;height:22px;color:#e33545}
+.danger-label{color:#d52e3d;font-weight:650}
+.danger-quote{grid-column:2;display:block;overflow-wrap:anywhere}
+[data-theme="dark"] .danger-label,.danger-icon{color:#ff737f}
 .known-example{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.5}
 .known-meta{display:block;margin-top:8px;font-size:.85em;color:var(--soft)}
 
@@ -515,7 +519,7 @@ function render(data,text,t){
   sheet.className='sheet';sheet.replaceChildren();
   const state=data.verdict==='red flags found'?'red':data.verdict==='matches official channels'?'official':'unknown';
   bubble(sheet,text,state==='red'?[...(data.urls||[]).map(u=>u.raw),...(data.phone_numbers||[]),...(data.upi_ids||[])]:[],data.danger_line);
-  if(data.danger_line)el(sheet,'div','danger-caption',t.dangerLine);
+  if(data.danger_line){const c=el(sheet,'div','danger-caption');c.setAttribute('role','note');const icon=el(c,'svg','danger-icon');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','2');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');icon.innerHTML='<path d="M10.3 3.9 1.8 19a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/>';el(c,'span','danger-label',t.dangerLine);el(c,'q','danger-quote',data.danger_line)}
   let n=2;const step=(tag,cls)=>{const e=el(sheet,tag,cls+' step');e.style.setProperty('--n',n++);return e};
   const v=step('div','verdict '+state);
   const h=el(v,'h2');h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 40 43" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[state]+'</svg>');
