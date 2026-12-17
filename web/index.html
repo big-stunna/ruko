@@ -69,6 +69,9 @@ body.chatting .thread{grid-template-rows:1fr;opacity:1;visibility:visible;transi
 @keyframes dot{0%,100%{opacity:.25;transform:translateY(0)}45%{opacity:.9;transform:translateY(-4px)}}
 mark{color:inherit;border-radius:7px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(rgba(255,120,130,.55),rgba(255,120,130,.55)) left/0% 100% no-repeat;transition:background-size 1100ms var(--ease);transition-delay:calc(350ms + var(--i)*450ms)}
 .lit mark{background-size:100% 100%}
+.danger-highlight{background:linear-gradient(rgba(255,190,65,.55),rgba(255,190,65,.55));border-radius:4px}
+.danger-caption{align-self:flex-end;max-width:88%;margin:-8px 4px 4px;color:var(--soft);font-size:13px}
+.known-example{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.5}
 
 .verdict,.block,details.step{border-radius:24px;padding:18px 20px;max-width:94%}
 .verdict{border-radius:24px 24px 24px 7px;color:var(--amber);background:var(--amber-bg)}
@@ -358,25 +361,25 @@ const T={
  en:{wait:"Reading it with you. This takes a few seconds.",
   h:{red:"Let's not reply to this one",official:"The link matches the official website",unknown:"We can't be sure about this one"},
   signs:"What we noticed",compare:"Where to go instead",where:"Who to contact",theirs:"The message sends you to",real:"The official website",source:"See the official source",
-  urgent:"Already paid or shared an OTP? It's not your fault, and acting now helps.",call:"Call 1930",again:"Check another message",similar:"Similar examples we compared it with",
+  urgent:"Already paid or shared an OTP? It's not your fault, and acting now helps.",call:"Call 1930",again:"Check another message",similar:"Similar examples we compared it with",dangerLine:"The line to worry about",looksTitle:"This looks like a known scam",meaningMatch:"Matched by meaning, even across languages",exampleLabel:"Synthetic example",
   careful:"Be careful with this one",before:"Before you reply",tip:"Call the person or office on a number you already know, not one from this message.",
   f:{asks_for_code:"It's trying to get a code from your phone. That code is the key to your account.",pushes_app:"It wants you to install something or let someone control your phone.",demands_payment:"It's pushing you to pay a fee or fine right now.",too_good:"It promises money, a prize or a job that's too good to be true.",loan_or_blackmail:"It sounds like a loan trap or blackmail.",threatens_cutoff:"It threatens to cut something off to make you hurry.",fake_police:"It sounds like a fake police or government call. There is no such thing as a digital arrest.",fake_family:"It sounds like someone pretending to be family. Call them on their old number first.",otp_or_pin_request:"It asks for your OTP or PIN. No real office needs that.",apk_install_request:"It wants you to install an app.",upi_transfer_request:"It asks you to send money over UPI.",personal_mobile_number:"It gives a personal mobile number to contact.",domain_not_allowlisted:"The link is not one of the official websites we know.",lookalike_domain:"The link is made to look like an official website.",punycode_domain:"The link uses disguised letters.",shortened_link:"The link is shortened, so you can't see where it goes."}},
  hi:{wait:"हम इसे आपके साथ पढ़ रहे हैं। कुछ सेकंड लगेंगे।",
   h:{red:"इसका जवाब न दें",official:"लिंक आधिकारिक वेबसाइट से मेल खाता है",unknown:"हम इसके बारे में पक्का नहीं कह सकते"},
   signs:"हमने क्या देखा",compare:"इसकी जगह यहाँ जाएँ",where:"किससे संपर्क करें",theirs:"संदेश आपको यहाँ भेज रहा है",real:"आधिकारिक वेबसाइट",source:"आधिकारिक स्रोत देखें",
-  urgent:"पैसे भेज दिए या OTP बता दिया? इसमें आपकी गलती नहीं है, और अभी कदम उठाने से मदद मिलेगी।",call:"1930 पर कॉल करें",again:"दूसरा संदेश जाँचें",similar:"मिलते-जुलते उदाहरण",
+  urgent:"पैसे भेज दिए या OTP बता दिया? इसमें आपकी गलती नहीं है, और अभी कदम उठाने से मदद मिलेगी।",call:"1930 पर कॉल करें",again:"दूसरा संदेश जाँचें",similar:"मिलते-जुलते उदाहरण",dangerLine:"चिंता वाली पंक्ति",looksTitle:"यह एक जाने-पहचाने ठगी संदेश जैसा है",meaningMatch:"भाषा अलग होने पर भी, मतलब से मेल मिला",exampleLabel:"काल्पनिक उदाहरण",
   careful:"इससे सावधान रहें",before:"जवाब देने से पहले",tip:"उस व्यक्ति या दफ़्तर को उस नंबर पर कॉल करें जो आप पहले से जानते हैं, इस मैसेज वाले पर नहीं।",
   f:{asks_for_code:"यह आपके फोन पर आया कोड लेना चाहता है। वही कोड आपके खाते की चाबी है।",pushes_app:"यह आपसे कुछ इंस्टॉल करवाना या फोन का कंट्रोल लेना चाहता है।",demands_payment:"यह आप पर अभी फीस या जुर्माना भरने का दबाव डाल रहा है।",too_good:"यह ऐसा पैसा, इनाम या नौकरी दे रहा है जो सच होने के लिए बहुत अच्छा है।",loan_or_blackmail:"यह लोन का जाल या ब्लैकमेल लगता है।",threatens_cutoff:"यह कुछ बंद करने की धमकी देकर आपसे जल्दी करवाना चाहता है।",fake_police:"यह नकली पुलिस या सरकारी कॉल जैसा है। डिजिटल अरेस्ट जैसी कोई चीज़ नहीं होती।",fake_family:"लगता है कोई घरवाला बनकर बात कर रहा है। पहले उन्हें उनके पुराने नंबर पर कॉल करें।",otp_or_pin_request:"यह आपका OTP या PIN माँग रहा है। किसी असली दफ़्तर को यह नहीं चाहिए।",apk_install_request:"यह आपसे ऐप इंस्टॉल करवाना चाहता है।",upi_transfer_request:"यह UPI से पैसे भेजने को कह रहा है।",personal_mobile_number:"इसमें संपर्क के लिए निजी मोबाइल नंबर है।",domain_not_allowlisted:"यह लिंक हमारी जानी हुई आधिकारिक वेबसाइटों में नहीं है।",lookalike_domain:"यह लिंक आधिकारिक वेबसाइट जैसा दिखने के लिए बना है।",punycode_domain:"इस लिंक में छलावे वाले अक्षर हैं।",shortened_link:"लिंक छोटा किया गया है, इसलिए पता नहीं चलता यह कहाँ जाता है।"}},
  ta:{wait:"உங்களுடன் சேர்ந்து படிக்கிறோம். சில விநாடிகள் ஆகும்.",
   h:{red:"இதற்குப் பதிலளிக்க வேண்டாம்",official:"இணைப்பு அதிகாரப்பூர்வ தளத்துடன் பொருந்துகிறது",unknown:"இதைப் பற்றி உறுதியாகச் சொல்ல முடியவில்லை"},
   signs:"நாங்கள் கவனித்தவை",compare:"இதற்குப் பதிலாக இங்கே செல்லுங்கள்",where:"யாரைத் தொடர்புகொள்வது",theirs:"செய்தி உங்களை அனுப்பும் இடம்",real:"அதிகாரப்பூர்வ இணையதளம்",source:"அதிகாரப்பூர்வ மூலத்தைப் பார்க்க",
-  urgent:"பணம் அனுப்பிவிட்டீர்களா அல்லது OTP சொல்லிவிட்டீர்களா? அது உங்கள் தவறு அல்ல. இப்போதே செயல்படுவது உதவும்.",call:"1930 ஐ அழைக்க",again:"மற்றொரு செய்தியைச் சரிபார்க்க",similar:"ஒத்த எடுத்துக்காட்டுகள்",
+  urgent:"பணம் அனுப்பிவிட்டீர்களா அல்லது OTP சொல்லிவிட்டீர்களா? அது உங்கள் தவறு அல்ல. இப்போதே செயல்படுவது உதவும்.",call:"1930 ஐ அழைக்க",again:"மற்றொரு செய்தியைச் சரிபார்க்க",similar:"ஒத்த எடுத்துக்காட்டுகள்",dangerLine:"கவலைப்பட வேண்டிய வரி",looksTitle:"இது அறியப்பட்ட மோசடி செய்தியைப் போல் உள்ளது",meaningMatch:"மொழி வேறாக இருந்தாலும் பொருளின் அடிப்படையில் பொருந்தியது",exampleLabel:"கற்பனை எடுத்துக்காட்டு",
   careful:"இதில் கவனமாக இருங்கள்",before:"பதிலளிக்கும் முன்",tip:"இந்தச் செய்தியில் உள்ள எண்ணில் அல்ல, உங்களுக்கு ஏற்கனவே தெரிந்த எண்ணில் அந்த நபரையோ அலுவலகத்தையோ அழையுங்கள்.",
   f:{asks_for_code:"இது உங்கள் போனுக்கு வந்த குறியீட்டைப் பெற முயல்கிறது. அதுவே உங்கள் கணக்கின் சாவி.",pushes_app:"இது எதையோ நிறுவச் சொல்கிறது அல்லது உங்கள் போனைக் கட்டுப்படுத்த விரும்புகிறது.",demands_payment:"இது உடனே கட்டணம் அல்லது அபராதம் செலுத்த அழுத்தம் தருகிறது.",too_good:"இது நம்ப முடியாத பணம், பரிசு அல்லது வேலையை வாக்களிக்கிறது.",loan_or_blackmail:"இது கடன் பொறி அல்லது மிரட்டல் போலத் தெரிகிறது.",threatens_cutoff:"உங்களை அவசரப்படுத்த எதையோ துண்டிப்பதாக மிரட்டுகிறது.",fake_police:"இது போலி காவல்துறை அல்லது அரசு அழைப்பு போல உள்ளது. டிஜிட்டல் கைது என்று எதுவும் இல்லை.",fake_family:"யாரோ குடும்பத்தினர் போல நடிப்பதாகத் தெரிகிறது. முதலில் அவர்களின் பழைய எண்ணில் அழையுங்கள்.",otp_or_pin_request:"இது உங்கள் OTP அல்லது PIN கேட்கிறது. உண்மையான அலுவலகம் இதைக் கேட்காது.",apk_install_request:"இது ஒரு செயலியை நிறுவச் சொல்கிறது.",upi_transfer_request:"இது UPI மூலம் பணம் அனுப்பச் சொல்கிறது.",personal_mobile_number:"இதில் தனிப்பட்ட கைபேசி எண் உள்ளது.",domain_not_allowlisted:"இந்த இணைப்பு எங்களுக்குத் தெரிந்த அதிகாரப்பூர்வ தளங்களில் இல்லை.",lookalike_domain:"இந்த இணைப்பு அதிகாரப்பூர்வ தளம் போலத் தோன்றும்படி உள்ளது.",punycode_domain:"இந்த இணைப்பில் மாறுவேட எழுத்துகள் உள்ளன.",shortened_link:"இணைப்பு சுருக்கப்பட்டுள்ளதால் அது எங்கே செல்கிறது என்று தெரியாது."}},
  hinglish:{wait:"Aapke saath padh rahe hain. Bas kuch second.",
   h:{red:"Iska reply mat kijiye",official:"Link official website se match karta hai",unknown:"Iske baare mein hum pakka nahi keh sakte"},
   signs:"Humne kya notice kiya",compare:"Iski jagah yahan jaaiye",where:"Kisse contact karein",theirs:"Message aapko yahan bhej raha hai",real:"Official website",source:"Official source dekhein",
-  urgent:"Paise bhej diye ya OTP bata diya? Aapki galti nahi hai, aur abhi action lene se help milegi.",call:"1930 call karein",again:"Doosra message check karein",similar:"Milte-julte examples",
+  urgent:"Paise bhej diye ya OTP bata diya? Aapki galti nahi hai, aur abhi action lene se help milegi.",call:"1930 call karein",again:"Doosra message check karein",similar:"Milte-julte examples",dangerLine:"Is line se savdhaan rahein",looksTitle:"Yeh ek pehchaane scam jaisa lagta hai",meaningMatch:"Language alag ho tab bhi meaning se match hua",exampleLabel:"Banaya hua example",
   careful:"Isse careful raho",before:"Reply karne se pehle",tip:"Us insaan ya office ko us number pe call karo jo tum pehle se jaante ho, is message wale pe nahi.",
   f:{asks_for_code:"Yeh tumhare phone pe aaya code lena chahta hai. Wahi code tumhare account ki chaabi hai.",pushes_app:"Yeh tumse kuch install karwana ya phone ka control lena chahta hai.",demands_payment:"Yeh abhi fee ya fine bharne ka pressure daal raha hai.",too_good:"Yeh aisa paisa, prize ya job de raha hai jo sach hone ke liye too good hai.",loan_or_blackmail:"Yeh loan trap ya blackmail lag raha hai.",threatens_cutoff:"Yeh kuch band karne ki dhamki deke tumse jaldi karwana chahta hai.",fake_police:"Yeh fake police ya sarkari call jaisa hai. Digital arrest jaisa kuch nahi hota.",fake_family:"Lagta hai koi ghar wala bankar baat kar raha hai. Pehle unhe purane number pe call karo.",otp_or_pin_request:"Yeh aapka OTP ya PIN maang raha hai. Kisi asli office ko yeh nahi chahiye.",apk_install_request:"Yeh aapse app install karwana chahta hai.",upi_transfer_request:"Yeh UPI se paise bhejne ko bol raha hai.",personal_mobile_number:"Isme contact ke liye personal mobile number hai.",domain_not_allowlisted:"Yeh link humari pata official websites mein nahi hai.",lookalike_domain:"Yeh link official website jaisa dikhne ke liye bana hai.",punycode_domain:"Is link mein disguised letters hain.",shortened_link:"Link short kiya hua hai, to pata nahi yeh kahan jaata hai."}}
 };
@@ -426,23 +429,31 @@ function chatting(on){document.body.classList.toggle('chatting',on)}
 function count(){$('count').textContent=input.value.length+' / 2000'}
 
 
-function bubble(parent,text,needles){
+function bubble(parent,text,needles,dangerLine){
   const b=el(parent,'div','bubble');b.dir='auto';
   const spans=[];
-  for(const n of needles){if(!n)continue;const at=text.indexOf(n);if(at>=0&&!spans.some(s=>at<s[1]&&at+n.length>s[0]))spans.push([at,at+n.length])}
-  spans.sort((a,b)=>a[0]-b[0]);
-  let p=0;
-  spans.forEach(([s,e],i)=>{b.append(text.slice(p,s));el(b,'mark','',text.slice(s,e)).style.setProperty('--i',i);p=e});
-  b.append(text.slice(p));
+  for(const n of needles){if(!n)continue;let from=0,at;while((at=text.indexOf(n,from))>=0){spans.push({s:at,e:at+n.length,kind:'mark'});from=at+n.length}}
+  if(dangerLine){const at=text.indexOf(dangerLine);if(at>=0)spans.push({s:at,e:at+dangerLine.length,kind:'danger'})}
+  const points=[...new Set([0,text.length,...spans.flatMap(s=>[s.s,s.e])])].sort((a,b)=>a-b);
+  let markIndex=0;
+  for(let i=0;i<points.length-1;i++){
+    const s=points[i],e=points[i+1];if(e<=s)continue;
+    const covered=spans.filter(x=>x.s<e&&x.e>s);const part=document.createTextNode(text.slice(s,e));
+    if(covered.some(x=>x.kind==='danger')){const mark=covered.some(x=>x.kind==='mark');const node=el(b,mark?'mark':'span',mark?'danger-highlight':'danger-highlight');node.classList.toggle('danger-mark',mark);node.textContent=part.textContent;if(mark)node.style.setProperty('--i',markIndex++)}
+    else if(covered.some(x=>x.kind==='mark')){const mark=el(b,'mark','',part.textContent);mark.style.setProperty('--i',markIndex++)}
+    else b.append(part);
+  }
 }
 function render(data,text,t){
   sheet.className='sheet';sheet.replaceChildren();
   const state=data.verdict==='red flags found'?'red':data.verdict==='matches official channels'?'official':'unknown';
-  bubble(sheet,text,state==='red'?[...(data.urls||[]).map(u=>u.raw),...(data.phone_numbers||[]),...(data.upi_ids||[])]:[]);
+  bubble(sheet,text,state==='red'?[...(data.urls||[]).map(u=>u.raw),...(data.phone_numbers||[]),...(data.upi_ids||[])]:[],data.danger_line);
+  if(data.danger_line)el(sheet,'div','danger-caption',t.dangerLine);
   let n=2;const step=(tag,cls)=>{const e=el(sheet,tag,cls+' step');e.style.setProperty('--n',n++);return e};
   const v=step('div','verdict '+state);
   const h=el(v,'h2');h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 40 43" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[state]+'</svg>');
   el(h,'span','',state==='unknown'&&data.red_flags?.length?t.careful:t.h[state]);el(v,'p','',data.message);
+  if(data.looks_like&&(state==='red'||state==='unknown'&&data.red_flags?.length)){const b=step('div','block');el(b,'h3','',t.looksTitle);el(b,'div','known-example','“'+data.looks_like.text+'”');el(b,'p','',data.looks_like.script_or_language+' · '+t.meaningMatch+' · '+t.exampleLabel)}
   if(data.red_flags?.length){const b=step('div','block');el(b,'h3','',t.signs);const ul=el(b,'ul','signs');data.red_flags.forEach(f=>el(ul,'li','',t.f[f]||f.replaceAll('_',' ')))}
   if(state==='unknown'){const b=step('div','block');el(b,'h3','',t.before);el(b,'div','',t.tip)}
   if(data.official_domain&&(state!=='unknown'||data.red_flags?.length)){const b=step('div','block');el(b,'h3','',state==='red'?t.compare:t.where);const c=el(b,'div','compare');
