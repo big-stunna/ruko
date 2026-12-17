@@ -18,7 +18,7 @@
 @font-face{font-family:Anek;src:url(/fonts/anek-devanagari.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+20B9,U+A8E0-A8FF}
 @font-face{font-family:Anek;src:url(/fonts/anek-tamil.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0964-0965,U+0B82-0BFA}
 :root{color-scheme:light;
-  --ink:#12141c;--soft:#535a6b;--accent:#3b4bdb;
+  --ink:#12141c;--soft:#535a6b;--accent:#3b4bdb;--bg:#f1f3f9;
   --glass:rgba(255,255,255,.55);--glass-hi:rgba(255,255,255,.78);--edge:rgba(255,255,255,.85);
   --red:#98292f;--red-bg:rgba(255,226,226,.66);--red-mark:rgba(244,150,150,.42);
   --green:#1e5c3c;--green-bg:rgba(218,242,227,.68);--amber:#704d07;--amber-bg:rgba(252,239,200,.7);
@@ -38,7 +38,7 @@ body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--i
 a{color:inherit;text-underline-offset:4px}
 .glass,.composer,.help,.chip,.verdict,.block,.again,details.step{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 #fff,0 18px 44px -28px rgba(40,50,110,.38)}
 
-header{display:flex;align-items:center;justify-content:space-between;width:min(1080px,100% - 28px);margin:0 auto;padding:18px 0}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;width:min(1080px,100% - 28px);margin:0 auto;padding:14px 16px;border-radius:0 0 22px 22px;background:color-mix(in srgb,var(--bg) 76%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid color-mix(in srgb,var(--edge) 65%,transparent)}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:550}
 .brand svg{width:30px;height:30px}
 .help{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;transition:background var(--mid) var(--ease)}
@@ -203,13 +203,13 @@ body.app main{animation:page var(--slow) var(--ease) both}
 
 :root{--btn:#12141c;--btn-ink:#fff;--bezel:#101218}
 [data-theme=dark]{color-scheme:dark;
-  --ink:#eef0f8;--soft:#b9bfd3;--accent:#6b7cf5;
-  --glass:rgba(255,255,255,.075);--glass-hi:rgba(255,255,255,.13);--edge:rgba(255,255,255,.14);
-  --red:#ffb3b7;--red-bg:rgba(226,92,104,.19);
-  --green:#a4e6c2;--green-bg:rgba(70,180,125,.17);--amber:#f2d58e;--amber-bg:rgba(220,175,70,.16);
-  --btn:#eef0f8;--btn-ink:#1b2030;--bezel:#0f121c}
-[data-theme=dark] body{background:#242a3b}
-[data-theme=dark] .aura i{opacity:.3}
+  --ink:#f3f5fc;--soft:#b8c0d8;--accent:#7a8bff;--bg:#0b0e17;
+  --glass:rgba(18,22,36,.72);--glass-hi:rgba(28,34,54,.84);--edge:rgba(255,255,255,.11);
+  --red:#ffb3b7;--red-bg:rgba(226,92,104,.22);
+  --green:#a4e6c2;--green-bg:rgba(70,180,125,.2);--amber:#f2d58e;--amber-bg:rgba(220,175,70,.19);
+  --btn:#f3f5fc;--btn-ink:#0b0e17;--bezel:#070910}
+[data-theme=dark] body{background:#0b0e17}
+[data-theme=dark] .aura i{opacity:.13}
 [data-theme=dark] .aura i:nth-child(1){background:#5566c8}
 [data-theme=dark] .aura i:nth-child(2){background:#2f8f86}
 [data-theme=dark] .aura i:nth-child(3){background:#8d5f9a}
@@ -268,10 +268,9 @@ textarea:focus-visible{outline:none}
 .dd.open .dd-menu button{opacity:1;transform:none;transition-delay:0s,0s,calc(var(--i)*45ms),calc(var(--i)*45ms)}
 .dd-menu button:hover,.dd-menu button:focus-visible{background:rgba(59,75,219,.1);outline:none}
 .dd-menu button[aria-selected=true]{background:var(--accent);color:#fff}
-[data-theme=dark] .dd-btn{background:#343c53}
-[data-theme=dark] .dd-menu{background:#2d3447;box-shadow:0 22px 50px -22px rgba(0,0,0,.7)}
+[data-theme=dark] .dd-btn{background:#181d2e}
+[data-theme=dark] .dd-menu{background:rgba(18,22,36,.96);border-color:rgba(255,255,255,.12);box-shadow:0 22px 50px -22px rgba(0,0,0,.85)}
 [data-theme=dark] .dd-menu button:hover,[data-theme=dark] .dd-menu button:focus-visible{background:rgba(255,255,255,.09)}
-header{position:relative;z-index:10}
 .sitedd .dd-btn{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
 [data-theme=dark] .sitedd .dd-btn{background:var(--glass);box-shadow:none}
 .sitedd .dd-menu{left:auto;right:0;transform-origin:calc(100% - 28px) top}
@@ -279,9 +278,12 @@ header{position:relative;z-index:10}
 @media(max-width:1020px){header .help:not(.theme){padding:0 12px;font-size:14px}}
 @media(max-width:600px){.sitedd .dd-btn{padding:0 11px;gap:0}.sitedd .dd-btn span,.sitedd .dd-btn svg:not(.globe){display:none}header .actions{gap:6px}header a.navlink{padding:0 10px!important}}
 .report{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:start}
-.report select{width:min(100%,340px)}
-.statepick{font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:999px;padding:10px 14px;min-height:44px;max-width:100%;justify-self:start;cursor:pointer}
-.statepick option{color:#111;background:#fff}
+.report .statepick-dd{width:min(100%,340px)}
+.statepick-dd{position:relative;display:inline-block;max-width:100%;justify-self:start}
+.statepick-dd .dd-btn{width:100%;justify-content:space-between;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);min-height:44px;padding:0 14px;text-align:start}
+.statepick-dd .dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.statepick-dd .dd-menu{min-width:100%;width:max-content;max-width:min(340px,calc(100vw - 48px));max-height:260px;overflow-y:auto;z-index:30}
+.statepick-dd .dd-menu button{width:100%;text-align:start}
 .again,.helpbtn{height:auto;max-width:100%;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:start}
 .helpbtn{padding-left:22px;padding-right:22px}
 [data-bigtext="1"] main{min-height:calc(100dvh / var(--z) - 80px)}
@@ -428,9 +430,32 @@ const L={en:{pick:"Your state (optional)",all:"All India",none:"Nothing reported
  hi:{pick:"आपका राज्य (ज़रूरी नहीं)",all:"पूरा भारत",none:"यहाँ से अभी कोई रिपोर्ट नहीं।"},
  ta:{pick:"உங்கள் மாநிலம் (விருப்பம்)",all:"இந்தியா முழுவதும்",none:"இங்கிருந்து இன்னும் புகார் இல்லை."},
  hinglish:{pick:"Aapka state (optional)",all:"Poora India",none:"Yahan se abhi koi report nahi."}};
-function stateSelect(parent,first,value,names){const s=el(parent,'select','statepick');
-  el(s,'option','',first).value='';names.forEach(n=>{el(s,'option','',n).value=n});
-  s.value=names.includes(value)?value:'';s.setAttribute('aria-label',first);return s}
+function stateSelect(parent,first,value,names){
+  const wrap=el(parent,'div','dd statepick-dd');
+  let cur=names.includes(value)?value:'';
+  const btn=el(wrap,'button','dd-btn');btn.type='button';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label',first);
+  const lbl=el(btn,'span','',cur||first);
+  btn.insertAdjacentHTML('beforeend','<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5L6 7.5 9 4.5"/></svg>');
+  const menu=el(wrap,'div','dd-menu');menu.setAttribute('role','listbox');
+  const opts=[['',first],...names.map(n=>[n,n])].map(([v,t])=>{
+    const o=el(menu,'button','',t);o.type='button';o.setAttribute('role','option');o.setAttribute('aria-selected',String(v===cur));
+    o.onclick=()=>{const prev=cur;cur=v;lbl.textContent=t;opts.forEach(([ov,ob])=>ob.setAttribute('aria-selected',String(ov===cur)));close();btn.focus();if(prev!==cur&&typeof wrap.onchange==='function')wrap.onchange()};
+    return [v,o];
+  });
+  function open(){wrap.classList.add('open');btn.setAttribute('aria-expanded','true');const sel=opts.find(([v])=>v===cur)?.[1]||opts[0][1];sel.focus()}
+  function close(){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+  btn.onclick=e=>{e.stopPropagation();wrap.classList.contains('open')?close():open()};
+  wrap.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&wrap.classList.contains('open')){e.preventDefault();close();btn.focus()}
+    else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&wrap.classList.contains('open')){
+      e.preventDefault();const btns=opts.map(x=>x[1]);const i=btns.indexOf(document.activeElement);
+      const next=e.key==='ArrowDown'?(i+1)%btns.length:(i-1+btns.length)%btns.length;btns[next].focus();
+    }
+  });
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))close()});
+  Object.defineProperty(wrap,'value',{get:()=>cur,set:v=>{cur=names.includes(v)?v:'';lbl.textContent=cur||first;opts.forEach(([ov,ob])=>ob.setAttribute('aria-selected',String(ov===cur)))}});
+  return wrap;
+}
 const E={
  en:{title:"We couldn't check this just now",offline:"We couldn't reach the checker. Check your internet and try again.",busy:"That's a lot of checks in a row. Wait a minute and try again.",failed:"The checker isn't available right now. Please try again in a moment.",until:"Until then, don't tap links or share codes from the message."},
  hi:{title:"हम इसे अभी जाँच नहीं पाए",offline:"चेकर से संपर्क नहीं हो पाया। इंटरनेट देखें और फिर कोशिश करें।",busy:"आपने लगातार कई मैसेज जाँचे। एक मिनट रुककर फिर कोशिश करें।",failed:"चेकर अभी उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।",until:"तब तक मैसेज के लिंक न खोलें और कोई कोड न बताएं।"},
