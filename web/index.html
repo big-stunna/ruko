@@ -525,7 +525,6 @@ function render(data,text,t){
   const h=el(v,'h2');h.insertAdjacentHTML('beforeend','<svg viewBox="0 0 40 43" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[state]+'</svg>');
   el(h,'span','',state==='unknown'&&data.red_flags?.length?t.careful:t.h[state]);el(v,'p','',data.message);
   if(data.red_flags?.length){const b=step('div','block');el(b,'h3','',t.signs);const ul=el(b,'ul','signs');data.red_flags.forEach(f=>el(ul,'li','',t.f[f]||f.replaceAll('_',' ')))}
-  if(data.looks_like&&(state==='red'||state==='unknown'&&data.red_flags?.length)){const b=step('div','block');el(b,'h3','',t.looksTitle);el(b,'div','known-example','“'+data.looks_like.text+'”');el(b,'small','known-meta',data.looks_like.script_or_language+' · '+t.meaningMatch+' · '+t.exampleLabel)}
   if(state==='unknown'){const b=step('div','block');el(b,'h3','',t.before);el(b,'div','',t.tip)}
   if(data.official_domain&&(state!=='unknown'||data.red_flags?.length)){const b=step('div','block');el(b,'h3','',state==='red'?t.compare:t.where);const c=el(b,'div','compare');
     if(state==='red'&&data.urls?.length){const d=el(c,'div','theirs');el(d,'small','',t.theirs);el(d,'b','',data.urls.map(u=>u.host).join(', '))}
@@ -543,6 +542,7 @@ function render(data,text,t){
         b.textContent=c.count>1?R[lg][3].replace('#',c.count):R[lg][2];b.disabled=false;b.onclick=()=>location.hash='#radar'}
       catch(e){b.textContent=R[lg][4];b.disabled=false}}}
   if(data.top_matches?.length){const d=step('details','');el(d,'summary','',t.similar);data.top_matches.forEach(m=>{const r=el(d,'div','match',m.example);el(r,'small','',m.label+', similarity '+m.score)})}
+  if(data.looks_like&&(state==='red'||state==='unknown'&&data.red_flags?.length)){const b=step('div','block');el(b,'h3','',t.looksTitle);el(b,'div','known-example','“'+data.looks_like.text+'”');el(b,'small','known-meta',data.looks_like.script_or_language+' · '+t.meaningMatch+' · '+t.exampleLabel)}
   const again=el(step('div',''),'button','again',t.again);again.type='button';
   again.onclick=()=>{input.value='';count();ctrl?.abort();chatting(false);window.scrollTo({top:0,behavior:'smooth'});input.focus({preventScroll:true})};
   sheet.getBoundingClientRect();
