@@ -52,7 +52,7 @@ python3 evaluate_jaanch.py data/test2.jsonl data/final.jsonl
 
 - **Sambhalo:** "I shared my OTP" style descriptions were matched correctly in spot checks in English, Hindi, Tamil and Hinglish. This was not measured on a labelled set.
 - **Batao (radar):** 9 of 9 hand-written reports were grouped into the right campaigns across languages. This is a small spot check.
-- 46 automated tests cover the rules, API routes, bot and report redaction (they run offline).
+- 54 automated tests cover the rules, API routes, bot and report redaction (they run offline).
 
 ## Limits of this evaluation
 

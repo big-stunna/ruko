@@ -52,6 +52,10 @@ The only other network service is the Telegram Bot API (`telegram_bot.py`), used
 
 On a fresh set of 38 messages: **15 of 16 scams marked red**, 20 of 22 normal messages left without a warning. With the model switched off, our rules alone catch 0 of the 16. Details, failures and limits are in [EVALUATION.md](EVALUATION.md).
 
+## Languages tested
+
+English, Hindi, Tamil, Bengali, Marathi and Hinglish (Hindi in Latin script) appear in the evaluation sets. The interface is in English, Hindi, Tamil and Hinglish. We have not tested the other languages Param 2 supports.
+
 ## Run it
 
 Python 3.10+. No packages to install.
