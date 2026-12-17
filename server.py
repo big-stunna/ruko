@@ -1,8 +1,10 @@
 """Small WSGI server for the Jaanch website and same-origin API."""
 from __future__ import annotations
 
+import hmac
 import json
 import os
+import threading
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -13,6 +15,7 @@ from socketserver import ThreadingMixIn
 import admin
 import madad
 import nazar
+import telegram_bot
 from jaanch_engine import JaanchEngine
 
 ROOT = Path(__file__).parent
@@ -22,6 +25,26 @@ WINDOW_SECONDS = 60
 MAX_REQUESTS_PER_WINDOW = 10
 requests: dict[str, deque[float]] = defaultdict(deque)
 request_lock = Lock()
+webhook_seen: deque[int] = deque(maxlen=2048)
+webhook_chats: dict[int, dict] = {}
+webhook_lock = Lock()
+
+def _telegram_webhook_config():
+    return os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_WEBHOOK_SECRET", "")
+
+def _process_telegram_update(token: str, update: dict) -> None:
+    try:
+        with webhook_lock:
+            actions = telegram_bot.handle_update(
+                update,
+                engine=ENGINE,
+                seen_updates=webhook_seen,
+                chats=webhook_chats,
+            )
+        for action in actions:
+            telegram_bot._telegram_api(token, action["method"], action["payload"])
+    except Exception as exc:
+        print(f"Telegram webhook error: {type(exc).__name__}", flush=True)
 
 class ThreadedWSGIServer(ThreadingMixIn, WSGIServer):
     daemon_threads = True
@@ -67,6 +90,27 @@ def application(environ, start_response):
         return respond(start_response, "200 OK", {"status":"ok"})
     if method == "GET" and path == "/api/campaigns":
         return respond(start_response, "200 OK", [public_campaign(c) for c in nazar.campaigns()])
+    if method == "POST" and path == "/telegram/webhook":
+        token, secret = _telegram_webhook_config()
+        if not token or not secret:
+            return respond(start_response, "404 Not Found", {"error": "Not found."})
+        provided = environ.get("HTTP_X_TELEGRAM_BOT_API_SECRET_TOKEN", "")
+        if not provided or not hmac.compare_digest(provided, secret):
+            return respond(start_response, "403 Forbidden", {"error": "Forbidden."})
+        try:
+            size = int(environ.get("CONTENT_LENGTH") or "0")
+        except ValueError:
+            size = 0
+        if size <= 0 or size > 65536:
+            return respond(start_response, "413 Payload Too Large", {"error": "Request size is invalid."})
+        try:
+            payload = json.loads(environ["wsgi.input"].read(size))
+            if not isinstance(payload, dict):
+                raise ValueError("Expected an object.")
+        except (json.JSONDecodeError, ValueError):
+            return respond(start_response, "400 Bad Request", {"error": "Request body must be valid JSON."})
+        threading.Thread(target=_process_telegram_update, args=(token, payload), daemon=True).start()
+        return respond(start_response, "200 OK", {"ok": True})
     if method != "POST" or path not in ("/api/check", "/api/help", "/api/report") and not (path == "/api/admin/key" and admin.enabled()):
         return respond(start_response, "404 Not Found", {"error":"Not found."})
     try:
