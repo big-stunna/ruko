@@ -4,14 +4,14 @@
 **Ruko** (*Savdhaan rahiye, satark rahiye.*)
 
 ## One-line pitch
-A multilingual scam checker, recovery guide, and state-level scam radar for India, powered solely by BharatGen's Param 2 Embedding model.
+A multilingual scam checker, recovery guide, and scam radar for India, powered solely by BharatGen's Param 2 Embedding model.
 
 ## Description (~150 words)
 Scam messages in India arrive in many languages and rarely use the same words twice. **Ruko** helps people pause before they pay, across a web app and a Telegram bot (`@ruko_scam_bot`), in English, Hindi, Tamil, and Hinglish.
 
-1. **Ruko (Check):** Paste or forward a suspicious message. Param 2 embeds the text and compares it against known scam and normal examples. Ruko gives a clear verdict, highlights the specific line to worry about, shows a similar known scam (even across languages), compares fake links against official domains, and offers a one-tap **Warn my family** WhatsApp share.
+1. **Ruko (Check):** Paste (with the Paste button) or forward a suspicious message. Param 2 embeds the text and compares it against known scam and normal examples. Ruko gives a clear verdict (with a read-aloud button), shows the checked message with the dangerous line highlighted in red, compares fake links against official domains, and offers **Copy complaint text**, **Warn my family** on WhatsApp, and **Warn others, anonymously**.
 2. **Sambhalo (Steady):** If someone already paid or shared an OTP, they can describe what happened in their own words to get immediate recovery steps, **1930**, and **cybercrime.gov.in**.
-3. **Batao (Tell):** Users can report scams anonymously. Similar reports in different languages are grouped into one campaign on the **state radar**.
+3. **Batao (Tell):** Users can report scams anonymously. Similar reports in different languages are grouped into one campaign on the **scam radar**.
 
 ## How it uses Param 2 Embedding
 **`param2-embedding` is the only AI model in Ruko.** No LLMs, other embedding models, or re-rankers are used; all user-facing text is pre-written.

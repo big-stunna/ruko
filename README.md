@@ -4,9 +4,9 @@
 
 Three things, on a website and a Telegram bot:
 
-- **Ruko** (wait): paste or forward a message that feels off. Ruko says whether it reads like a scam, highlights **the line to worry about**, shows a **known-scam match** (even across languages), and lets you **warn my family** on WhatsApp.
+- **Ruko** (wait): paste (with the Paste button) or forward a message that feels off. Ruko shows the verdict, displays the checked message with the **dangerous line highlighted in red**, reads the verdict aloud, and offers **Copy complaint text**, **Warn my family** on WhatsApp, and **Warn others, anonymously**.
 - **Sambhalo** (steady): already paid or shared an OTP? Describe what happened and get the right steps, with 1930 and cybercrime.gov.in.
-- **Batao** (tell): report a scam anonymously. The same scam in different languages is grouped into one campaign on the **state radar** (optional state filter).
+- **Batao** (tell): report a scam anonymously. The same scam in different languages is grouped into one campaign on the **scam radar**.
 
 Interface in English, Hindi, Tamil and Hinglish, with a **Big text (`Aa`)** toggle for easier reading. Telegram: [@ruko_scam_bot](https://telegram.me/ruko_scam_bot)
 
