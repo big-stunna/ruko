@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Ruko admin</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100dvh;margin:0;padding:20px;box-sizing:border-box}
+form{display:grid;gap:14px;width:min(380px,100%)}
+h1{font-size:1.4rem;margin:0}p{margin:0;opacity:.75}
+label{display:grid;gap:6px}
+input,button{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 25%,transparent);background:transparent;color:inherit}
+button{cursor:pointer}
+output{min-height:1.5em}
+</style>
+<form id="f">
+<h1>Replace the Param 2 API key</h1>
+<p>The key is tested first and saved only if it works. It is never shown back.</p>
+<label>Admin password<input id="p" type="password" required autocomplete="off"></label>
+<label>New API key<input id="k" type="password" required autocomplete="off"></label>
+<button value="test">Test key</button>
+<button value="save">Test and save</button>
+<output id="o" role="status"></output>
+</form>
+<script>
+f.onsubmit=async e=>{e.preventDefault();o.textContent='Checking...';
+  try{const r=await fetch('/api/admin/key',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p.value,key:k.value,action:e.submitter.value})});
+    const d=await r.json();o.textContent=d.message||d.error}
+  catch(x){o.textContent='Could not reach the server.'}};
+</script>
+</html>

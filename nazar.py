@@ -200,7 +200,16 @@ def _embed(client: Any, text: str) -> list[float]:
     return [float(value) for value in vectors[0]]
 
 
-def add_report(text: str, client=None) -> dict:
+STATES = (
+    "Andaman and Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh",
+    "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu and Kashmir",
+    "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya",
+    "Mizoram", "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+    "Uttar Pradesh", "Uttarakhand", "West Bengal",
+)
+
+
+def add_report(text: str, client=None, state: str | None = None) -> dict:
     """Redact, deduplicate, and cluster one report; return its public campaign."""
     safe_text = redact(text)
     digest = _fingerprint(safe_text)
@@ -239,6 +248,9 @@ def add_report(text: str, client=None) -> dict:
                 "examples": [safe_text], "demo": False, "embedding": vector,
             }
             store["campaigns"].append(campaign)
+        if state in STATES:
+            states = campaign.setdefault("states", {})
+            states[state] = states.get(state, 0) + 1
         store["reports"].append({"fingerprint": digest, "campaign_id": campaign["id"]})
         _atomic_save(store)
         return _public(campaign)
