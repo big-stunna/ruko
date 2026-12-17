@@ -26,7 +26,7 @@
   interpolate-size:allow-keywords}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:400 17px/1.55 Anek,system-ui,sans-serif;background:#f1f3f9;-webkit-font-smoothing:antialiased}
+body{margin:0;padding-top:80px;min-height:calc(100dvh - 80px);display:flex;flex-direction:column;color:var(--ink);font:400 17px/1.55 Anek,system-ui,sans-serif;background:#f1f3f9;-webkit-font-smoothing:antialiased}
 .aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .aura i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(70px);opacity:.62;animation:drift 34s ease-in-out infinite alternate}
 .aura i:nth-child(1){background:#c3cdfa;left:-18vmax;top:-22vmax}
@@ -38,7 +38,8 @@ body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--i
 a{color:inherit;text-underline-offset:4px}
 .glass,.composer,.help,.chip,.verdict,.block,.again,details.step{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:inset 0 1px 0 #fff,0 18px 44px -28px rgba(40,50,110,.38)}
 
-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;width:min(1080px,100% - 28px);margin:0 auto;padding:14px 16px;border-radius:0 0 22px 22px;background:color-mix(in srgb,var(--bg) 76%,transparent);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border-bottom:1px solid color-mix(in srgb,var(--edge) 65%,transparent)}
+header{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;justify-content:space-between;width:min(1080px,100% - 28px);margin:0;padding:18px 0}
+header::before{content:"";position:fixed;z-index:-1;top:0;left:50%;width:100vw;height:132px;transform:translateX(-50%);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);mask-image:linear-gradient(to bottom,#000 0%,#000 35%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 35%,transparent 100%);pointer-events:none}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:550}
 .brand svg{width:30px;height:30px}
 .help{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;transition:background var(--mid) var(--ease)}
@@ -157,7 +158,7 @@ body.chatting .more{display:none}
 /* Big text scales the whole interface together, so type, buttons and cards keep their proportions. */
 [data-bigtext="1"]{--z:1.18}
 @media(max-width:700px){[data-bigtext="1"]{--z:1.12}}
-[data-bigtext="1"] body{zoom:var(--z);min-height:calc(100dvh / var(--z))}
+[data-bigtext="1"] body{zoom:var(--z);padding-top:80px;min-height:calc(100dvh / var(--z) - 80px / var(--z))}
 .theme svg{width:20px;height:20px}
 .theme .sun,[data-theme=dark] .theme .moon{display:none}
 [data-theme=dark] .theme .sun{display:block}
@@ -286,11 +287,11 @@ textarea:focus-visible{outline:none}
 .statepick-dd .dd-menu button{width:100%;text-align:start}
 .again,.helpbtn{height:auto;max-width:100%;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:start}
 .helpbtn{padding-left:22px;padding-right:22px}
-[data-bigtext="1"] main{min-height:calc(100dvh / var(--z) - 80px)}
-[data-bigtext="1"] .home{min-height:calc(100dvh / var(--z) - 82px)}
-[data-bigtext="1"] .radar{min-height:calc(100dvh / var(--z) - 180px)}
+[data-bigtext="1"] main{min-height:calc(100dvh / var(--z) - 80px / var(--z) - 80px / var(--z))}
+[data-bigtext="1"] .home{min-height:calc(100dvh / var(--z) - 80px / var(--z) - 82px / var(--z))}
+[data-bigtext="1"] .radar{min-height:calc(100dvh / var(--z) - 80px / var(--z) - 180px / var(--z))}
 [data-bigtext="1"] .phone{zoom:calc(.95 / var(--z))}
-@media(max-width:700px){[data-bigtext="1"] header{flex-wrap:wrap;row-gap:10px}[data-bigtext="1"] header .actions{flex-wrap:wrap;margin-left:auto}}
+@media(max-width:700px){[data-bigtext="1"] header{flex-wrap:nowrap}[data-bigtext="1"] header .actions{flex-wrap:nowrap;margin-left:auto;gap:3px}[data-bigtext="1"] header a.navlink{padding:0 6px!important}.brand{gap:6px}}
 </style>
 </head>
 <body>
