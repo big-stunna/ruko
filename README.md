@@ -1,5 +1,7 @@
 # Ruko
 
+**Live demo: https://ruko-scam-check.onrender.com** (free hosting: the first visit after a quiet period can take up to a minute to load)
+
 **Savdhaan rahiye, satark rahiye.** A scam checker for India, built on BharatGen's Param 2 Embedding model for Embeddathon 2026 (Problem Statement 1).
 
 Three things, on a website and a Telegram bot:
