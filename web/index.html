@@ -297,12 +297,6 @@ textarea:focus-visible{outline:none}
 @media(max-width:1020px){header .help:not(.theme){padding:0 12px;font-size:14px}}
 @media(max-width:600px){.sitedd .dd-btn{padding:0 11px;gap:0}.sitedd .dd-btn span,.sitedd .dd-btn svg:not(.globe){display:none}header .actions{gap:6px}header a.navlink{padding:0 10px!important}}
 .report{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:start}
-.report .statepick-dd{width:min(100%,340px)}
-.statepick-dd{position:relative;display:inline-block;max-width:100%;justify-self:start}
-.statepick-dd .dd-btn{width:100%;justify-content:space-between;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);min-height:44px;padding:0 14px;text-align:start}
-.statepick-dd .dd-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.statepick-dd .dd-menu{min-width:100%;width:max-content;max-width:min(340px,calc(100vw - 48px));max-height:260px;overflow-y:auto;z-index:30}
-.statepick-dd .dd-menu button{width:100%;text-align:start}
 .again,.helpbtn{height:auto;max-width:100%;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:start}
 .helpbtn{padding-left:22px;padding-right:22px}
 [data-bigtext="1"] main{min-height:calc(100dvh / var(--z) - 80px / var(--z) - 80px / var(--z))}
@@ -446,37 +440,6 @@ const R={
  ta:["பெயரின்றி மற்றவர்களை எச்சரிக்கவும்","ஒரு நிமிடம்.","ரேடாரில் சேர்க்கப்பட்டது","இந்த மோசடிக்கு # புகார்கள். ரேடாரைப் பார்க்க","சேர்க்க முடியவில்லை. மீண்டும் தட்டவும்"],
  hinglish:["Dusron ko warn karo, anonymously","Ek second.","Scam radar mein add ho gaya","Is scam ki # reports. Radar dekho","Add nahi hua. Dobara tap karo"]
 };
-const STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
-const L={en:{pick:"Your state (optional)",all:"All India",none:"Nothing reported from here yet."},
- hi:{pick:"आपका राज्य (ज़रूरी नहीं)",all:"पूरा भारत",none:"यहाँ से अभी कोई रिपोर्ट नहीं।"},
- ta:{pick:"உங்கள் மாநிலம் (விருப்பம்)",all:"இந்தியா முழுவதும்",none:"இங்கிருந்து இன்னும் புகார் இல்லை."},
- hinglish:{pick:"Aapka state (optional)",all:"Poora India",none:"Yahan se abhi koi report nahi."}};
-function stateSelect(parent,first,value,names){
-  const wrap=el(parent,'div','dd statepick-dd');
-  let cur=names.includes(value)?value:'';
-  const btn=el(wrap,'button','dd-btn');btn.type='button';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label',first);
-  const lbl=el(btn,'span','',cur||first);
-  btn.insertAdjacentHTML('beforeend','<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5L6 7.5 9 4.5"/></svg>');
-  const menu=el(wrap,'div','dd-menu');menu.setAttribute('role','listbox');
-  const opts=[['',first],...names.map(n=>[n,n])].map(([v,t])=>{
-    const o=el(menu,'button','',t);o.type='button';o.setAttribute('role','option');o.setAttribute('aria-selected',String(v===cur));
-    o.onclick=()=>{const prev=cur;cur=v;lbl.textContent=t;opts.forEach(([ov,ob])=>ob.setAttribute('aria-selected',String(ov===cur)));close();btn.focus();if(prev!==cur&&typeof wrap.onchange==='function')wrap.onchange()};
-    return [v,o];
-  });
-  function open(){wrap.classList.add('open');btn.setAttribute('aria-expanded','true');const sel=opts.find(([v])=>v===cur)?.[1]||opts[0][1];sel.focus()}
-  function close(){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false')}
-  btn.onclick=e=>{e.stopPropagation();wrap.classList.contains('open')?close():open()};
-  wrap.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&wrap.classList.contains('open')){e.preventDefault();close();btn.focus()}
-    else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&wrap.classList.contains('open')){
-      e.preventDefault();const btns=opts.map(x=>x[1]);const i=btns.indexOf(document.activeElement);
-      const next=e.key==='ArrowDown'?(i+1)%btns.length:(i-1+btns.length)%btns.length;btns[next].focus();
-    }
-  });
-  document.addEventListener('click',e=>{if(!wrap.contains(e.target))close()});
-  Object.defineProperty(wrap,'value',{get:()=>cur,set:v=>{cur=names.includes(v)?v:'';lbl.textContent=cur||first;opts.forEach(([ov,ob])=>ob.setAttribute('aria-selected',String(ov===cur)))}});
-  return wrap;
-}
 const E={
  en:{title:"We couldn't check this just now",offline:"We couldn't reach the checker. Check your internet and try again.",busy:"That's a lot of checks in a row. Wait a minute and try again.",failed:"The checker isn't available right now. Please try again in a moment.",until:"Until then, don't tap links or share codes from the message."},
  hi:{title:"हम इसे अभी जाँच नहीं पाए",offline:"चेकर से संपर्क नहीं हो पाया। इंटरनेट देखें और फिर कोशिश करें।",busy:"आपने लगातार कई मैसेज जाँचे। एक मिनट रुककर फिर कोशिश करें।",failed:"चेकर अभी उपलब्ध नहीं है। थोड़ी देर में फिर कोशिश करें।",until:"तब तक मैसेज के लिंक न खोलें और कोई कोड न बताएं।"},
@@ -510,7 +473,7 @@ const icons={
 };
 const $=id=>document.getElementById(id);
 const form=$('form'),input=$('message'),go=$('go'),sheet=$('sheet'),lang=$('language');
-let ctrl=null,radarState='';
+let ctrl=null;
 function el(parent,tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;parent.appendChild(e);return e}
 function chatting(on){document.body.classList.toggle('chatting',on)}
 function count(){$('count').textContent=input.value.length+' / 2000'}
@@ -579,8 +542,8 @@ function render(data,text,t){
   if(data.top_matches?.length){const d=details(t.similar);data.top_matches.forEach(m=>{const r=el(d,'div','match',m.example);el(r,'small','',m.label+', similarity '+m.score)})}
   let options=null;
   if(state==='red'||(state==='unknown'&&data.red_flags?.length)){options=details(t.moreOptions);const warn=el(options,'button','again',t.warn);warn.type='button';const share=el(options,'div','share-options');share.hidden=true;const wa=el(share,'a','again',t.openWhatsApp);wa.href='https://wa.me/?text='+encodeURIComponent(t.warnText);wa.target='_blank';wa.rel='noopener noreferrer';const copy=el(share,'button','again',t.copyMessage);copy.type='button';copy.setAttribute('aria-live','polite');warn.onclick=()=>{if(typeof navigator.share==='function')navigator.share({text:t.warnText}).catch(e=>{if(e.name!=='AbortError')share.hidden=false});else share.hidden=false};copy.onclick=async()=>{let ok=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(t.warnText);ok=true}}catch(e){}if(!ok){const input=el(share,'textarea','copy-buffer');input.value=t.warnText;input.setAttribute('aria-hidden','true');input.tabIndex=-1;input.select();try{ok=document.execCommand('copy')}catch(e){}input.remove()}if(ok)copy.textContent=t.copied};}
-  if(state==='red'){const d=options||details(t.moreOptions),lg=lang.value,b=el(d,'button','again',R[lg][0]);b.type='button';let saved='';try{saved=localStorage.getItem('state')||''}catch(e){}const sp=stateSelect(d,L[lg].pick,saved,STATES);
-    b.onclick=async()=>{b.disabled=true;b.textContent=R[lg][1];try{const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,state:sp.value})});if(!r.ok)throw 0;const c=await r.json();try{localStorage.setItem('state',sp.value)}catch(e){}sp.remove();b.textContent=c.count>1?R[lg][3].replace('#',c.count):R[lg][2];b.disabled=false;b.onclick=()=>location.hash='#radar'}catch(e){b.textContent=R[lg][4];b.disabled=false}}}
+  if(state==='red'){const d=options||details(t.moreOptions),lg=lang.value,b=el(d,'button','again',R[lg][0]);b.type='button';
+    b.onclick=async()=>{b.disabled=true;b.textContent=R[lg][1];try{const r=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});if(!r.ok)throw 0;const c=await r.json();b.textContent=c.count>1?R[lg][3].replace('#',c.count):R[lg][2];b.disabled=false;b.onclick=()=>location.hash='#radar'}catch(e){b.textContent=R[lg][4];b.disabled=false}}}
   sheet.getBoundingClientRect();
   requestAnimationFrame(()=>sheet.classList.add('lit'));
 }
@@ -635,12 +598,8 @@ async function loadRadar(){
   const box=$('camps');
   try{const list=await (await fetch('/api/campaigns')).json();box.replaceChildren();
     if(!list.length){el(box,'div','glass empty',X.empty[site]);return}
-    const names=[...new Set(list.flatMap(c=>Object.keys(c.states||{})))].sort();
-    if(!names.includes(radarState))radarState='';
-    if(names.length){const s=stateSelect(box,L[site].all,radarState,names);s.onchange=()=>{radarState=s.value;loadRadar()}}
-    const num=c=>radarState?(c.states||{})[radarState]||0:c.count;
-    list.filter(c=>num(c)).sort((a,b)=>num(b)-num(a)).forEach(c=>{const d=el(box,'div','glass camp');
-      const n=el(d,'div','n',String(num(c)));el(n,'small','',(num(c)===1?X.report:X.reports)[site]);
+    list.sort((a,b)=>b.count-a.count).forEach(c=>{const d=el(box,'div','glass camp');
+      const n=el(d,'div','n',String(c.count));el(n,'small','',(c.count===1?X.report:X.reports)[site]);
       const t=el(d,'div');
       if(c.example){const q=el(t,'q','',c.example);q.dir='auto'}else el(t,'span','hidden-text',X.hidden[site]);
       const g=el(t,'div','tags');c.scripts.forEach(x=>el(g,'span','',x));if(c.demo)el(g,'span','',X.demo[site])});
