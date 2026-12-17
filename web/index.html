@@ -173,12 +173,15 @@ body.app main{animation:page var(--slow) var(--ease) both}
 @keyframes page{from{opacity:0;filter:blur(8px)}}
 .pitch h1{white-space:pre-line;font-size:clamp(46px,6.6vw,84px);line-height:1;letter-spacing:-.038em}
 .pitch p{margin:22px 0 32px;font-size:21px;color:var(--soft);max-width:25em;text-wrap:balance}
+@media(min-width:861px){.pitch{align-self:start;display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 82px)}[data-bigtext="1"] .pitch{min-height:calc(100dvh / var(--z) - 82px)}}
 .pitch>*{animation:rise 1100ms var(--ease) both}
 .pitch>p{animation-delay:140ms}.pitch>.cta{animation-delay:280ms}
 @keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
 .cta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;text-decoration:none;font-weight:500;transition:transform var(--fast) var(--ease),background var(--mid) var(--ease)}
 .cta a:first-child{background:var(--btn);color:var(--btn-ink)}
+.cta a[href="tel:1930"]{border:1px solid rgba(100,110,130,.24);background:rgba(100,110,130,.07)}
+.cta a[href="tel:1930"]:hover{background:rgba(100,110,130,.13)}
 .cta a.tg{gap:9px;color:#1c7fb8;border:1px solid rgba(34,158,217,.35);background:rgba(34,158,217,.09)}
 :root[data-theme=dark] .cta a.tg{color:#6cc4f0}
 .cta a.tg:hover{background:rgba(34,158,217,.17)}
@@ -186,7 +189,7 @@ body.app main{animation:page var(--slow) var(--ease) both}
 .stagebox{display:flex;justify-content:center;padding:28px 0}
 .phone{position:relative;width:min(340px,78vw);aspect-ratio:340/700;border-radius:56px;border:9px solid var(--bezel);background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:0 60px 110px -42px rgba(43,55,138,.75),0 0 0 1px var(--edge);transform:rotate(-3deg);animation:glide 1500ms var(--ease) 250ms both}
 @keyframes glide{from{transform:translateX(70vw) rotate(12deg);opacity:0}}
-.island{position:absolute;top:13px;left:50%;width:98px;height:28px;margin-left:-49px;border-radius:99px;background:var(--bezel)}
+.punch{position:absolute;top:16px;left:50%;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;background:var(--bezel)}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:30% 22px 0;text-align:center}
 .screen .orb{width:96px;height:96px;margin:0 0 26px}
 .morph{height:112px;width:100%;display:grid;place-items:center}
@@ -314,7 +317,7 @@ satark rahiye.</h1>
   </div>
   <div class="stagebox">
     <div class="phone">
-      <div class="island"></div>
+      <div class="punch"></div>
       <div class="screen">
         <div class="orb" aria-hidden="true"></div>
         <div class="morph"><span id="morph">Ruko zara, sabar karo.</span></div>
