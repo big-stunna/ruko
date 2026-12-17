@@ -120,6 +120,57 @@ def cosine(left: list[float], right: list[float]) -> float:
     denom = math.sqrt(sum(x*x for x in left)) * math.sqrt(sum(x*x for x in right))
     return dot / denom if denom else 0.0
 
+def split_sentences(text: str) -> list[str]:
+    """Split message prose while preserving exact trimmed substrings."""
+    boundaries = []
+    urls = [m.span() for m in URL_RE.finditer(text)]
+    for i, char in enumerate(text):
+        if char not in ".!?\n\u0964\u0965":
+            continue
+        if any(start <= i < end for start, end in urls):
+            continue
+        if char == "." and i and i + 1 < len(text) and text[i-1].isdigit() and text[i+1].isdigit():
+            continue
+        if char == "." and re.search(r"(?:\bRs|\bMr|\bMrs|\bDr|\bMs)\.$", text[max(0, i-8):i+1], re.I):
+            continue
+        boundaries.append(i + 1)
+    parts, start = [], 0
+    for end in boundaries + [len(text)]:
+        raw = text[start:end]
+        part = raw.strip()
+        if part:
+            parts.append(part)
+        start = end
+    # Attach tiny fragments (e.g. an abbreviation or one-word greeting) to a neighbor.
+    merged = []
+    for part in parts:
+        if merged and len(part) < 18:
+            merged[-1] += " " + part
+        else:
+            merged.append(part)
+    if len(merged) > 8:
+        merged = merged[:7] + [" ".join(merged[7:])]
+    return merged
+
+def detect_script(text: str) -> str:
+    counts = {"hi": 0, "ta": 0, "bn": 0, "te": 0, "kn": 0, "ml": 0, "gu": 0, "pa": 0, "en": 0}
+    ranges = (("hi", 0x0900, 0x097F), ("ta", 0x0B80, 0x0BFF), ("bn", 0x0980, 0x09FF),
+              ("te", 0x0C00, 0x0C7F), ("kn", 0x0C80, 0x0CFF), ("ml", 0x0D00, 0x0D7F),
+              ("gu", 0x0A80, 0x0AFF), ("pa", 0x0A00, 0x0A7F))
+    for char in text:
+        code = ord(char)
+        matched = False
+        for name, low, high in ranges:
+            if low <= code <= high:
+                counts[name] += 1
+                matched = True
+                break
+        if not matched and char.isalpha() and code < 0x0250:
+            counts["en"] += 1
+    return max(counts, key=counts.get) if max(counts.values()) else "en"
+
+LANGUAGE_NAMES = {"en":"English", "hi":"Hindi", "ta":"Tamil", "bn":"Bengali", "te":"Telugu", "kn":"Kannada", "ml":"Malayalam", "gu":"Gujarati", "pa":"Punjabi", "mr":"Marathi", "hinglish":"Hinglish"}
+
 class JaanchEngine:
     def __init__(self, client: Param2Client | None = None, threshold: float = 0.73,
                  scam_threshold: float = 0.70, scam_margin: float = 0.06, caution_margin: float = 0.01):
@@ -170,10 +221,37 @@ class JaanchEngine:
             verdict, message = "matches official channels", MESSAGES[language]["official"]
         else:
             verdict, message = "can't verify", MESSAGES[language]["uncertain"]
+        danger_line = None
+        looks_like = None
+        if by_meaning or caution:
+            scam_rows = [(s, row) for s, row in ranked if row["label"] == "scam"]
+            closest_scam_score, closest_scam = scam_rows[0]
+            user_script = detect_script(text)
+            matching = [(s, row) for s, row in scam_rows
+                        if row["intent"] == closest_scam["intent"] and closest_scam_score - s <= 0.05]
+            different = [(s, row) for s, row in matching
+                         if detect_script(row["text"]) != user_script]
+            ref_score, ref = (different or matching or [(closest_scam_score, closest_scam)])[0]
+            looks_like = {"text": ref["text"], "script_or_language": LANGUAGE_NAMES.get(
+                ref.get("language") or detect_script(ref["text"]), "Other"), "score": round(ref_score, 4),
+                "synthetic": bool(ref.get("synthetic", True))}
+            sentences = split_sentences(text)
+            if len(sentences) >= 2:
+                try:
+                    sentence_vectors = self.client.embed(sentences)
+                    if len(sentence_vectors) == len(sentences):
+                        ranked_danger = []
+                        for sentence, sentence_vector in zip(sentences, sentence_vectors):
+                            sentence_scam, sentence_safe, _ = self.semantic(sentence_vector)
+                            ranked_danger.append((sentence_scam - sentence_safe, sentence))
+                        danger_line = max(ranked_danger, key=lambda item: item[0])[1]
+                except Exception:
+                    danger_line = None
         top_matches = [{"score": round(s, 4), "label": row["label"], "intent": row["intent"], "example": row["text"]}
                        for s, row in ranked[:3]]
         return {"verdict": verdict, "message": message, "claimed_service": service["name"] if service else None,
                 "official_domain": official_domain, "official_channel": service["official_channel"] if service else None,
                 "source_url": service["source_url"] if service else None, "red_flags": flags,
                 "urls": urls, "phone_numbers": numbers, "upi_ids": upi_ids, "top_matches": top_matches,
-                "similarity": round(score, 4), "api_calls": self.client.api_calls}
+                "similarity": round(score, 4), "api_calls": self.client.api_calls,
+                "danger_line": danger_line, "looks_like": looks_like}
