@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: embeddathon-jaanch
+    name: ruko-scam-check
     runtime: python
     plan: free
     buildCommand: python -m compileall -q jaanch_engine.py server.py embedding_client.py
